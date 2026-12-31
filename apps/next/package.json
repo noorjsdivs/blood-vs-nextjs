@@ -1,0 +1,26 @@
+{
+  "name": "livevote-next",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "shared": "mkdir -p public/fonts data && cp ../../shared/fonts/*.woff2 public/fonts/ && cp ../../shared/schema.sql ../../shared/seed.sql data/",
+    "dev": "npm run shared && next dev --port ${PORT:-4200} --hostname 127.0.0.1",
+    "build": "npm run shared && next build && cp -R public .next/standalone/apps/next/ && cp -R .next/static .next/standalone/apps/next/.next/",
+    "start": "LIVEVOTE_DB=${LIVEVOTE_DB:-$PWD/livevote.db} PORT=${PORT:-4200} HOSTNAME=127.0.0.1 node .next/standalone/apps/next/server.js",
+    "typecheck": "next typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.1.2"
+  }
+}
