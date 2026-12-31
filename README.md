@@ -1,8 +1,10 @@
 # LiveVote: Blood vs Next.js
 
-The same live voting app, built twice and measured fairly. **Status: Phase 0 done (feasibility). The apps are not built yet.**
+The same live voting app, built twice and measured fairly. **Status: Phase 1 done (spec and design preview). The apps are not built yet.**
 
 - [FEASIBILITY.md](FEASIBILITY.md): what works in Blood, with proof
+- [shared/SPEC.md](shared/SPEC.md) and [shared/API.md](shared/API.md): what both apps must do
+- [design/screenshots/](design/screenshots/): preview of the poll page
 - [DIARY.md](DIARY.md): errors, workarounds and surprises
 - [docs/](docs/): notes for each video chapter
 

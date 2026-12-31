@@ -1,0 +1,15 @@
+{
+  "about": "Source for seed.sql. Both apps load the generated seed.sql, never this file.",
+  "polls": [
+    { "id": 1, "question": "Which state do most apps get wrong?", "closed": false,
+      "options": [ { "label": "Loading", "votes": 118 }, { "label": "Empty", "votes": 207 }, { "label": "Error", "votes": 243 }, { "label": "Offline", "votes": 116 } ] },
+    { "id": 2, "question": "Tabs or spaces?", "closed": false,
+      "options": [ { "label": "Tabs", "votes": 239 }, { "label": "Spaces", "votes": 273 } ] },
+    { "id": 3, "question": "If your team had one quiet week with no meetings, no support tickets and no deadlines, what would you fix first?", "closed": false,
+      "options": [ { "label": "Slow tests", "votes": 104 }, { "label": "Old dependencies", "votes": 71 }, { "label": "Missing documentation", "votes": 88 }, { "label": "The build pipeline", "votes": 62 }, { "label": "Accessibility bugs", "votes": 57 }, { "label": "That one file nobody wants to open", "votes": 49 } ] },
+    { "id": 4, "question": "Where should the next meetup be?", "closed": true,
+      "options": [ { "label": "Dhaka", "votes": 171 }, { "label": "Berlin", "votes": 109 }, { "label": "Online", "votes": 93 } ] },
+    { "id": 5, "question": "When should the next stream start?", "closed": false,
+      "options": [ { "label": "Morning", "votes": 0 }, { "label": "Afternoon", "votes": 0 }, { "label": "Evening", "votes": 0 } ] }
+  ]
+}

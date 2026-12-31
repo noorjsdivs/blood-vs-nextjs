@@ -1,0 +1,235 @@
+/*
+ * LiveVote design tokens. Both apps import this one file, so they can't drift apart.
+ *
+ *   @import "tailwindcss" source(none);
+ *   @import "../../shared/theme.css";
+ *
+ * Fonts are served by both apps from /fonts/.
+ */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Archivo Narrow";
+  src: url("/fonts/archivo-narrow.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+/* ---- Theme values. Dark is the base; the system setting or the toggle can change it. ---- */
+
+:root {
+  color-scheme: dark;
+  --page: #0b0c0a;
+  --text: #f4f5f0;
+  --muted: #a9aea1;
+  --rule: #34382e;
+  --hover: #191b16;
+  --bar: #7c8275;
+  --slab: #23261e;
+  --on-slab: #f4f5f0;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"], :has([data-theme="dark"])) {
+    color-scheme: light;
+    --page: #f4f5f0;
+    --text: #0b0c0a;
+    --muted: #565b50;
+    --rule: #c5c9bc;
+    --hover: #e6e8df;
+    --bar: #7a8072;
+    --slab: #0b0c0a;
+    --on-slab: #f4f5f0;
+  }
+}
+
+/* Same values again for the manual toggle. CSS has no way to share one block between
+   a media query and a selector, so keep these two lists identical. */
+:root:is([data-theme="light"], :has([data-theme="light"])) {
+  color-scheme: light;
+  --page: #f4f5f0;
+  --text: #0b0c0a;
+  --muted: #565b50;
+  --rule: #c5c9bc;
+  --hover: #e6e8df;
+  --bar: #7a8072;
+  --slab: #0b0c0a;
+  --on-slab: #f4f5f0;
+}
+
+/* `dark:` follows the same rules as the values above. */
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"], :has([data-theme="light"])) & { @slot; }
+  }
+  :root:is([data-theme="dark"], :has([data-theme="dark"])) & { @slot; }
+}
+
+/* ---- Tokens ---- */
+
+@theme {
+  /* Only the names below exist. Tailwind's default palette and type scale are off. */
+  --color-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --ease-*: initial;
+  --breakpoint-*: initial;
+  --container-*: initial;
+
+  /* Lime marks the leading option and the main button. Nothing else. */
+  --color-lime: #c8ff3d;
+  --color-lime-press: #b4ea2c;
+  --color-ink: #0b0c0a;
+
+  --font-sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Archivo Narrow", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+
+  /* Interface text */
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.4;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.5;
+  --text-lg: clamp(1.125rem, 1.04rem + 0.35vw, 1.375rem);
+  --text-lg--line-height: 1.25;
+  --text-title: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
+  --text-title--line-height: 1.08;
+
+  /* Questions. Pick by length: up to 40 characters, up to 90, longer. */
+  --text-question: clamp(2.875rem, 1.45rem + 5.6vw, 7.25rem);
+  --text-question--line-height: 0.94;
+  --text-question--letter-spacing: -0.025em;
+  --text-question-md: clamp(2.375rem, 1.45rem + 3.7vw, 5.5rem);
+  --text-question-md--line-height: 0.97;
+  --text-question-md--letter-spacing: -0.022em;
+  --text-question-sm: clamp(1.875rem, 1.35rem + 2.1vw, 3.75rem);
+  --text-question-sm--line-height: 1.02;
+  --text-question-sm--letter-spacing: -0.018em;
+
+  /* Spacing: Tailwind's 4px steps, plus the few that have a job */
+  --spacing: 0.25rem;
+  --spacing-gutter: clamp(1rem, 0.45rem + 2.4vw, 3.5rem);
+  --spacing-tap: 3rem;
+  --spacing-bar-min: 2.75rem;
+  --spacing-bar-max: clamp(3.5rem, 2.4rem + 5vw, 7.5rem);
+
+  --radius-control: 0.375rem;
+  --radius-full: 999px;
+
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+
+  --container-page: 105rem;
+  --container-prose: 40rem;
+  --container-card: 30rem;
+
+  --ease-board: cubic-bezier(0.2, 0.85, 0.25, 1);
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-hover: var(--hover);
+  --color-bar: var(--bar);
+  --color-slab: var(--slab);
+  --color-on-slab: var(--on-slab);
+}
+
+/* ---- Base ---- */
+
+@layer base {
+  html {
+    background: var(--page);
+    color: var(--text);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+  }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; }
+  :focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 3px;
+  }
+}
+
+/* ---- The results board ----
+ * Each app sets one value per option: style="--share:0.37" (0 to 1).
+ * The leading option also gets data-lead on its row.
+ * Only transforms and colors animate, so the browser never redoes the layout.
+ */
+
+@utility board-row {
+  --lead: 0;
+  &[data-lead] { --lead: 1; }
+}
+
+/* A size container: the figure is as tall as the bar, whatever height the bar gets. */
+@utility board-track {
+  position: relative;
+  container-type: size;
+  flex: 1 0 auto;
+  height: var(--spacing-bar-min);
+  max-height: var(--spacing-bar-max);
+  overflow: hidden;
+  /* The zero line, as tall as a trailing bar. The leader's slab covers it. */
+  background: linear-gradient(var(--rule), var(--rule)) left top / 2px 70% no-repeat;
+}
+
+@utility board-slab {
+  position: absolute;
+  inset: 0;
+  background: var(--slab);
+  transform: scaleY(var(--lead));
+  transform-origin: top;
+  transition: transform 400ms var(--ease-board);
+}
+
+/* The space to the right of the longest bar is kept free for "100%".
+   Trailing bars are as tall as their figure and hang right under their label;
+   the leader fills the whole track. */
+@utility board-fill {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: calc(100% - 200cqb);
+  background: color-mix(in srgb, var(--color-lime) calc(var(--lead) * 100%), var(--bar));
+  transform: scale(var(--share), calc(0.7 + 0.3 * var(--lead)));
+  transform-origin: left top;
+  transition: transform 400ms var(--ease-board), background-color 400ms var(--ease-board);
+}
+
+@utility board-figure {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding-left: 0.12em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 92cqb;
+  line-height: 70cqb;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--on-slab) calc(var(--lead) * 100%), var(--text));
+  transform: translate(calc(var(--share) * (100cqi - 200cqb)), calc(var(--lead) * 15cqb));
+  transition: transform 400ms var(--ease-board), color 400ms var(--ease-board);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}

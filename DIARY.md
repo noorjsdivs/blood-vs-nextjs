@@ -20,6 +20,16 @@ About 12 minutes from the first command to all six points working, including rea
 
 Build times seen (not benchmarks): first server build 22.9 s, WebAssembly 6.3 s. A rebuild in a clean copy, with Blood's cache already filled, took 13.6 s for everything.
 
+## Phase 1: Design and spec, for both apps (31 Dec 2026)
+
+| What happened | Type | Fix | Cost |
+|---|---|---|---|
+| Every percentage was missing on phones, and my layout check still passed | My mistake | The bar's container height came out as 0 when only `min-height` was set. Gave it a real `height`. The check now fails if a number is too small to see | ~1 min |
+| Trailing bars sat closer to the next option's label than to their own | Design mistake | Bars now hang right under their label | <1 min |
+| Grey bars on a hovered row in the light theme had 2.84 contrast, below the needed 3 | Found by the contrast check | Darker grey: 3.29 | <1 min |
+| Blood opens SQLite with `synchronous=NORMAL` | Fairness | The spec requires the same setting in Next.js | - |
+| Blood's SQLite ran our schema, seed and upsert unchanged, with the same counts as Apple's `sqlite3` | Good surprise | - | - |
+
 ## Next.js
 
 Not started.
