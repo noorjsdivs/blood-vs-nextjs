@@ -1,0 +1,140 @@
+/// Spike server: the board in memory, paint requests, and one live update every 50 ms for everybody.
+namespace pixel.server
+
+priv const R_HOME: u32 = 1u32
+priv const R_PAINT: u32 = 2u32
+priv const R_LIVE: u32 = 3u32
+priv const R_ASSET: u32 = 4u32
+priv const MAX_CELLS: u64 = 2000u64
+
+priv struct Wall {
+    pub cells: Vec<u8>
+    /// Painted since the last update.
+    pub fresh: Vec<i64>
+    pub painted: i64
+}
+
+pub shareable service Board {
+    fn paint(cells: Vec<i64>)
+    /// Cells as digits, and the number painted so far.
+    fn all() -> (str, i64)
+    /// Takes the cells painted since the last call.
+    fn take() -> (Vec<i64>, i64)
+}
+
+pub layer Board.Memory: Board {
+    let state: std.sync.Mutex<Wall> = std.sync.Mutex.new(empty_wall())
+    defer drop_wall(move state)
+
+    fn paint(cells: Vec<i64>) {
+        state.with { mut w: Wall =>
+            for i in 0..cells.len() {
+                w.cells[(cells[i] / pixel.COLORS).to_u64()] = '0' + (cells[i] % pixel.COLORS).to_u8()
+                w.fresh.push(cells[i])
+            }
+            w.painted += cells.len().to_i64()
+        }
+    }
+    fn all() -> (str, i64) { state.with { mut w: Wall => (std.text.from_utf8_lossy(w.cells), w.painted) } }
+    fn take() -> (Vec<i64>, i64) { state.with { mut w: Wall => (std.mem.replace(mut w.fresh, []), w.painted) } }
+}
+
+priv fn empty_wall() -> Wall {
+    let cells: Vec<u8> = []
+    for _ in 0i64..(pixel.W * pixel.H) { cells.push('0') }
+    Wall { cells, fresh: [], painted: 0i64 }
+}
+
+priv fn drop_wall(move state: std.sync.Mutex<Wall>) { let _ = std.sync.Mutex.into_inner<Wall>(move state) }
+
+priv fn online() -> i64 needs { http.SseHub } { http.SseHub.subscriber_count("wall").to_i64() }
+
+pub layer Beat: http.Ticker needs { Board, http.SseHub } {
+    fn on_tick(_now_ms: u64) -> http.TickAction {
+        let (cells, painted) = Board.take()
+        if !cells.is_empty() {
+            let data = std.json.encode(pixel.Change { cells, online: online(), painted })
+            let _ = http.SseHub.publish("wall", .{ event: "change", data })
+        }
+        .Continue
+    }
+}
+
+pub layer PixelWar: http.Exchange needs { Board, http.SseHub, std.sys.Fs } {
+    fn routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
+        b.add(.Get, "/", R_HOME)?
+        b.add(.Post, "/api/paint", R_PAINT)?
+        b.add_stream(.Get, "/api/live", R_LIVE)?
+        b.add(.Get, "/assets/{name}", R_ASSET)?
+    }
+
+    fn handle(meta: http.RequestMeta, mut req: http.Request, _body: http.CompletedBody) -> http.Outcome {
+        if http.unmatched_response(req) is .Some(r) { return .Reply(move r) }
+        let rid = meta.route_id
+        if rid == R_LIVE {
+            let out = web.http.sse_subscribe(meta.conn_id, "wall", 15_000u64)
+            if out is .Sse { .. } {
+                let (cells, painted) = Board.all()
+                let data = std.json.encode(pixel.Board { cells, online: online(), painted })
+                let _ = http.SseHub.push_to(meta.conn_id, .{ event: "board", data })
+            }
+            return out
+        }
+        .Reply(reply(rid, req))
+    }
+
+    fn on_close(meta: http.RequestMeta, _reason: http.StreamCloseReason) { http.SseHub.unsubscribe_all(meta.conn_id) }
+}
+
+priv fn paint(req: http.Request) -> http.Response needs { Board } {
+    if !web.http.check_csrf(req) { return http.Response.status(403u16) }
+    let ask = std.json.decode<pixel.Paint>(std.text.from_utf8_lossy(req.body_bytes())) catch { _ => return http.Response.status(400u16) }
+    if ask.cells.len() > MAX_CELLS { return http.Response.status(413u16) }
+    let top = pixel.W * pixel.H * pixel.COLORS
+    for i in 0..ask.cells.len() {
+        if ask.cells[i] < 0i64 || ask.cells[i] >= top { return http.Response.status(422u16) }
+    }
+    Board.paint(ask.cells)
+    http.Response.status(204u16)
+}
+
+priv fn reply(rid: u32, req: http.Request) -> http.Response needs { Board, http.SseHub, std.sys.Fs } {
+    if rid == R_HOME {
+        let h = web.Head { title: "Pixel War spike", viewport: "width=device-width, initial-scale=1", styles: ["/assets/app.css"] }
+        h.preload = "/assets/app.wasm"
+        h.more.push(web.Head.Tag.script("/assets/blood-canvas2d.min.js", true))
+        h.more.push(web.Head.Tag.script(web.runtime.boot_url("/assets", true)))
+        return web.http.page(h, .Island, web.http.accepts_gzip(req)) { v =>
+            v.main { v =>
+                v.h1 { v => v.text("Pixel War") }
+                v.mount(pixel.ui.app().with(pixel.ui.Props { online: online() }), src: "/assets/app.wasm")
+            }
+        }
+    }
+    if rid == R_PAINT { return paint(req) }
+    if web.http.serve_runtime_prefix(req) is .Some(r) { return r }
+    let name = req.param(0u64) ?? ""
+    if !web.http.is_safe_asset_name(name) { return http.Response.status(404u16) }
+    web.http.serve_file_request(req, "target/assets/${name}", true)
+}
+
+pub fn main() -> u8 fails { std.sys.IoError, http.RouteConflict } {
+    provide { std.sys.Host } {
+        std.sys.Process.ignore_sigpipe()
+        let port = std.num.parse_u64(std.sys.Env.var("PORT") ?? "4300") ?? 4300u64
+        provide {
+            Board.Memory,
+            http.SseHub.Memory(.{}),
+            Beat,
+            http.WorkerLane.None,
+            http.PipeLane.None,
+            PixelWar,
+        } {
+            let (srv, handle) = http.BoundServer.bind(.{ addr: http.LOOPBACK, port: port.to_u16(), tick_ms: .Some(50u64) })?
+            defer handle.release()
+            std.sys.Stdio.eprintln("Pixel War spike (Blood) on http://127.0.0.1:${srv.port()}")
+            srv.run()?
+        }
+        0u8
+    }
+}

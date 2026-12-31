@@ -1,0 +1,6 @@
+/// Board size, colours and messages, shared by the server and the browser.
+Package {
+    name: "pixel"
+    src: "."
+    caps: []
+}

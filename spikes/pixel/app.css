@@ -1,0 +1,8 @@
+/* Spike only. The real app gets its own design. */
+:root { color-scheme: dark; background: #0b0c0a; color: #f4f5f0; font: 500 1rem system-ui, sans-serif; }
+main { max-width: 60rem; margin: auto; padding: 1rem; }
+canvas { display: block; width: 100%; aspect-ratio: 8 / 5; image-rendering: pixelated; touch-action: none; cursor: crosshair; background: #161814; }
+.status { display: flex; gap: 1.5rem; font-variant-numeric: tabular-nums; }
+.palette { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.palette button { width: 3rem; height: 3rem; border: 0; border-radius: .5rem; }
+.palette button[aria-pressed="true"] { outline: 3px solid #f4f5f0; outline-offset: 3px; }

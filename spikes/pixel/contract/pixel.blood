@@ -1,0 +1,20 @@
+namespace pixel
+
+pub const W: i64 = 160i64
+pub const H: i64 = 100i64
+pub const COLORS: i64 = 8i64
+
+/// A painted cell is sent as one number: (y * W + x) * COLORS + color.
+@derive(Eq, Show, std.Json)
+pub struct Paint { pub cells: Vec<i64> }
+
+@derive(Eq, Show, std.Json)
+pub struct Change { pub cells: Vec<i64>, pub online: i64, pub painted: i64 }
+
+/// The whole board, one digit per cell.
+@derive(Eq, Show, std.Json)
+pub struct Board { pub cells: str, pub online: i64, pub painted: i64 }
+
+pub fn red(c: i64) -> u8 { if c == 1i64 { 200u8 } else if c == 2i64 { 244u8 } else if c == 3i64 { 255u8 } else if c == 4i64 { 255u8 } else if c == 5i64 { 61u8 } else if c == 6i64 { 157u8 } else if c == 7i64 { 255u8 } else { 22u8 } }
+pub fn green(c: i64) -> u8 { if c == 1i64 { 255u8 } else if c == 2i64 { 245u8 } else if c == 3i64 { 77u8 } else if c == 4i64 { 176u8 } else if c == 5i64 { 139u8 } else if c == 6i64 { 92u8 } else if c == 7i64 { 122u8 } else { 24u8 } }
+pub fn blue(c: i64) -> u8 { if c == 1i64 { 61u8 } else if c == 2i64 { 240u8 } else if c == 3i64 { 77u8 } else if c == 4i64 { 32u8 } else if c == 5i64 { 255u8 } else if c == 6i64 { 255u8 } else if c == 7i64 { 200u8 } else { 20u8 } }

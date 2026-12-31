@@ -1,0 +1,158 @@
+/// The shared canvas. The canvas itself holds the picture, so the state here stays small.
+namespace pixel.ui
+
+@derive(Eq, Show, Default, web.Wire)
+pub struct Props { pub online: i64 = 0i64 }
+
+@derive(Eq, Show, web.Wire)
+pub struct State {
+    pub color: i64
+    pub down: bool
+    pub x: i64
+    pub y: i64
+    pub outbox: Vec<i64>
+    pub sending: bool
+    pub live: bool
+    pub online: i64
+    pub painted: i64
+}
+
+pub enum Msg {
+    Color(i64)
+    Down(web.PointerEvent)
+    Move(web.PointerEvent)
+    Up
+    Sent(Result<web.Response, web.NetError>)
+    Live(web.StreamEvent)
+}
+
+pub fn init(move p: Props) -> State {
+    State { color: 1i64, down: false, x: 0i64, y: 0i64, outbox: [], sending: false, live: false, online: p.online, painted: 0i64 }
+}
+
+priv fn clamp(v: i64, top: i64) -> i64 { if v < 0i64 { 0i64 } else if v >= top { top - 1i64 } else { v } }
+
+priv fn dot(mut cv: web.Canvas2d, cell: i64) {
+    let c = cell % pixel.COLORS
+    let at = cell / pixel.COLORS
+    cv.fill_rgba(pixel.red(c), pixel.green(c), pixel.blue(c), 1.0)
+    cv.fill_rect((at % pixel.W).to_f32(), (at / pixel.W).to_f32(), 1.0, 1.0)
+}
+
+priv fn abs(v: i64) -> i64 { if v < 0i64 { 0i64 - v } else { v } }
+
+/// Paints from the last cell to this one, so a fast stroke has no gaps.
+priv fn stroke(mut s: State, e: web.PointerEvent, first: bool, mut c: web.Cmds<Msg>) {
+    if e.width <= 0.0 || e.height <= 0.0 { return }
+    let x = clamp((e.local_x / e.width * pixel.W.to_f32()).to_i64(), pixel.W)
+    let y = clamp((e.local_y / e.height * pixel.H.to_f32()).to_i64(), pixel.H)
+    if first { s.x = x; s.y = y }
+    let dx = x - s.x
+    let dy = y - s.y
+    let steps = if abs(dx) > abs(dy) { abs(dx) } else { abs(dy) }
+    if steps == 0i64 && !first { return }
+    let cv = web.Canvas2d.new()
+    let i = if first { 0i64 } else { 1i64 }
+    while i <= steps {
+        let px = if steps == 0i64 { x } else { s.x + dx * i / steps }
+        let py = if steps == 0i64 { y } else { s.y + dy * i / steps }
+        let cell = (py * pixel.W + px) * pixel.COLORS + s.color
+        dot(mut cv, cell)
+        s.outbox.push(cell)
+        i += 1i64
+    }
+    s.x = x
+    s.y = y
+    c.canvas2d("#board", cv.to_vec())
+    flush(mut s, mut c)
+}
+
+/// One request at a time. Cells painted meanwhile go in the next one.
+priv fn flush(mut s: State, mut c: web.Cmds<Msg>) {
+    if s.sending || s.outbox.is_empty() { return }
+    s.sending = true
+    let cells = std.mem.replace(mut s.outbox, [])
+    let _ = c.fetch(web.Request.post_json("/api/paint", pixel.Paint { cells }))
+}
+
+priv fn draw_board(b: pixel.Board, mut c: web.Cmds<Msg>) {
+    let rgba: Vec<u8> = []
+    for i in 0..b.cells.len() {
+        let k = (b.cells.byte(i) - '0').to_i64()
+        rgba.push(pixel.red(k)); rgba.push(pixel.green(k)); rgba.push(pixel.blue(k)); rgba.push(255u8)
+    }
+    let cv = web.Canvas2d.new()
+    cv.size(pixel.W.to_f32(), pixel.H.to_f32(), 1.0)
+    cv.put_rgba(0u32, 0u32, pixel.W.to_u32(), pixel.H.to_u32(), rgba)
+    c.canvas2d("#board", cv.to_vec())
+}
+
+pub fn on(mut s: State, move msg: Msg, mut c: web.Cmds<Msg>) {
+    match move msg {
+        .Color(i) => s.color = i,
+        .Down(e) => { s.down = true; stroke(mut s, e, true, mut c) },
+        .Move(e) => {
+            // The button can be released outside the canvas
+            if e.buttons == 0u16 { s.down = false }
+            if s.down { stroke(mut s, e, false, mut c) }
+        },
+        .Up => s.down = false,
+        .Sent(_) => { s.sending = false; flush(mut s, mut c) },
+        .Live(ev) => match ev {
+            .Open => s.live = true,
+            .Event { name, data, .. } => {
+                if name == "board" {
+                    if (try { std.json.decode<pixel.Board>(data)? }) is .Ok(b) {
+                        s.online = b.online; s.painted = b.painted
+                        draw_board(b, mut c)
+                    }
+                } else if (try { std.json.decode<pixel.Change>(data)? }) is .Ok(f) {
+                    s.online = f.online; s.painted = f.painted
+                    let cv = web.Canvas2d.new()
+                    for i in 0..f.cells.len() { dot(mut cv, f.cells[i]) }
+                    c.canvas2d("#board", cv.to_vec())
+                }
+            },
+            .Retrying(_) => s.live = false,
+            .Stopped(_) => s.live = false,
+        },
+    }
+}
+
+pub fn listen(s: State, mut sub: web.Subs<Msg>) {
+    sub.responses { _id, move r => .Sent(move r) }
+    sub.events("live", "/api/live", events: ["board", "change"]) { move ev => .Live(move ev) }
+}
+
+priv fn swatch(c: i64) -> str {
+    "background:rgb(${pixel.red(c)} ${pixel.green(c)} ${pixel.blue(c)})"
+}
+
+pub fn draw(s: State, mut v: web.View<Msg>) {
+    v.p(class: "status") { v =>
+        v.span(id: "state") { v => v.text(if s.live { "Live" } else { "Connecting" }) }
+        v.span(id: "online") { v => v.text("${s.online} watching") }
+        v.span(id: "painted") { v => v.text("${s.painted} pixels painted") }
+    }
+    v.el("canvas", id: "board", label: "Shared canvas") { v =>
+        v.attr("width", "160")
+        v.attr("height", "100")
+        v.on(web.POINTER_DOWN) { e => .Some(.Down(e)) }
+        v.on(web.POINTER_MOVE) { e => .Some(.Move(e)) }
+        v.on(web.POINTER_UP) { _e => .Some(.Up) }
+        v.on(web.POINTER_CANCEL) { _e => .Some(.Up) }
+    }
+    v.div(class: "palette", role: "group", label: "Color") { v =>
+        for i in 1i64..pixel.COLORS {
+            let name = "Color ${i}"
+            v.el("button", label: name) { v =>
+                v.attr("type", "button")
+                v.attr("style", swatch(i))
+                v.aria(.Pressed(s.color == i))
+                v.on_click(.Color(i))
+            }
+        }
+    }
+}
+
+pub fn app() -> web.App<State, Msg, Props> { web.App.from("board", init, draw, on).listen(listen) }
