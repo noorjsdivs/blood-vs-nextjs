@@ -1,0 +1,4 @@
+/* Tailwind scans only .blood files here: nothing else is a source. */
+@import "tailwindcss" source(none);
+@source "./ui/**/*.blood";
+@source "./server/**/*.blood";

@@ -1,0 +1,147 @@
+/// Phase 0 server. Routes: / (SSR + island), /about (static), /api/vote, /live (SSE), /assets/*.
+namespace spike.server
+
+priv const R_HOME: u32 = 1u32
+priv const R_ABOUT: u32 = 2u32
+priv const R_VOTE: u32 = 3u32
+priv const R_LIVE: u32 = 4u32
+priv const R_ASSET: u32 = 5u32
+priv const TOPIC: str = "tally"
+
+@derive(cli.Command)
+pub struct Args {
+    @cli.Command(long: "port", help: "Loopback port", default: "4100")
+    pub port: u16
+    @cli.Command(long: "db", help: "SQLite file", default: "target/spike.db")
+    pub db: str
+    @cli.Command(long: "assets", help: "Folder with app.css and app.wasm", default: "target/assets")
+    pub assets: str
+}
+
+pub shareable service Assets {
+    fn dir() -> str
+}
+
+pub layer Assets.At(path: str): Assets {
+    fn dir() -> str { path.clone() }
+}
+
+priv fn init_db() needs { sql.Db } fails { sql.Error } {
+    sql.exec_script("CREATE TABLE IF NOT EXISTS votes (id INTEGER PRIMARY KEY)")?
+}
+
+priv fn count_votes() -> u64 needs { sql.Db } fails { sql.Error } {
+    sql.scalar<i64>("SELECT count(*) FROM votes", [])?.to_u64()
+}
+
+/// Insert and count inside one BEGIN IMMEDIATE transaction.
+priv fn add_vote() -> u64 needs { sql.Db } fails { sql.Error } {
+    let n: i64 = sql.tx_write { mut tx =>
+        let ins = sql.begin(0u64, 0u64)
+        ins.lit("INSERT INTO votes DEFAULT VALUES")
+        let _ = tx.exec(ins.finish())?
+        let cnt = sql.begin(0u64, 0u64)
+        cnt.lit("SELECT count(*) FROM votes")
+        tx.scalar<i64>(cnt.finish())?
+    }?
+    n.to_u64()
+}
+
+priv fn home(req: http.Request) -> http.Response needs { sql.Db } {
+    let votes = count_votes() catch {
+        _ => return http.Response.text(500u16, "database error"),
+    }
+    let head = web.Head {
+        title: "Spike",
+        styles: ["/assets/app.css"],
+        preload: "/assets/app.wasm",
+        more: [web.Head.Tag.script(web.runtime.boot_url())],
+    }
+    web.http.page(head, .Island, web.http.accepts_gzip(req)) { v =>
+        v.main(class: "mx-auto max-w-3xl p-6") { v =>
+            v.h1(class: "text-3xl font-black") { v => v.text("Which one is live?") }
+            v.mount(spike.ui.app().with(spike.ui.Props { votes }), src: "/assets/app.wasm")
+        }
+    }
+}
+
+priv fn about(req: http.Request) -> http.Response {
+    let head = web.Head { title: "About", styles: ["/assets/app.css"] }
+    web.http.page(head, .Static, web.http.accepts_gzip(req)) { v =>
+        v.main(class: "mx-auto max-w-3xl p-6") { v =>
+            v.h1(class: "text-3xl font-black") { v => v.text("About") }
+            v.p { v => v.text("This page sends no JavaScript.") }
+        }
+    }
+}
+
+priv fn tally_frame(n: u64) -> http.SseFrame {
+    .{ event: "tally", id: "", data: "${n}" }
+}
+
+pub layer SpikeExchange: http.Exchange needs { sql.Db, http.SseHub, Assets, std.sys.Fs, std.sys.Stdio } {
+    fn routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
+        b.add(.Get, "/", R_HOME)?
+        b.add(.Get, "/about", R_ABOUT)?
+        b.add(.Post, spike.ui.VOTE_PATH, R_VOTE)?
+        b.add_stream(.Get, spike.ui.LIVE_PATH, R_LIVE)?
+        b.add(.Get, "/assets/{name}", R_ASSET)?
+    }
+
+    fn handle(meta: http.RequestMeta, mut req: http.Request, _body: http.CompletedBody) -> http.Outcome {
+        if http.unmatched_response(req) is .Some(r) { return .Reply(move r) }
+        let rid = meta.route_id
+        if rid == R_HOME { return .Reply(home(req)) }
+        if rid == R_ABOUT { return .Reply(about(req)) }
+        if rid == R_VOTE {
+            if !web.http.check_csrf(req) { return .Reply(http.Response.status(403u16)) }
+            let n = add_vote() catch {
+                _ => return .Reply(http.Response.text(500u16, "database error")),
+            }
+            let _ = http.SseHub.publish(TOPIC, tally_frame(n))
+            return .Reply(web.http.json_response(200u16, "{\"votes\":${n}}"))
+        }
+        if rid == R_LIVE {
+            let out = web.http.sse_subscribe(meta.conn_id, TOPIC)
+            if out is .Sse { .. } {
+                let n = count_votes() ?? 0u64
+                let _ = http.SseHub.push_to(meta.conn_id, tally_frame(n))
+            }
+            return out
+        }
+        if web.http.serve_runtime_prefix(req) is .Some(r) { return .Reply(move r) }
+        let name = req.param(0u64) ?? ""
+        if !web.http.is_safe_asset_name(name) { return .Reply(http.Response.status(400u16)) }
+        .Reply(web.http.serve_file_request(req, "${Assets.dir()}/${name}", false))
+    }
+
+    fn on_close(meta: http.RequestMeta, _reason: http.StreamCloseReason) {
+        http.SseHub.unsubscribe_all(meta.conn_id)
+    }
+}
+
+pub fn main() -> u8 fails { std.sys.IoError, sql.Error, http.RouteConflict } {
+    provide { std.sys.Host } {
+        std.sys.Process.ignore_sigpipe()
+        let args = cli.parse_self<Args>() catch { u => return cli.report(move u) }
+        for name in ["app.css", "app.wasm"] {
+            let _ = web.http.precompress_file("${args.assets}/${name}")
+        }
+        provide {
+            Assets.At(args.assets.clone()),
+            sql.sqlite.Open(args.db, readers: 2u64, busy_ms: 5000u64),
+            http.SseHub.Memory(.{}),
+            http.Ticker.None,
+            http.WorkerLane.None,
+            http.PipeLane.None,
+            SpikeExchange,
+        } {
+            init_db()?
+            let (srv, handle) = http.BoundServer.bind(.{ addr: http.LOOPBACK, port: args.port })?
+            defer handle.release()
+            std.sys.Stdio.eprintln("spike listening on http://127.0.0.1:${srv.port()}")
+            srv.run()?
+        }
+        0u8
+    }
+}

@@ -1,0 +1,8 @@
+.tools/
+.DS_Store
+node_modules/
+.next/
+**/target/
+*.db
+*.db-wal
+*.db-shm

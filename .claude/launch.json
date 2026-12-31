@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "spike",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["-c", "cd \"$(git rev-parse --show-toplevel)/spikes\" && exec ./target/spike-server --port 4100 --db target/browser.db"],
+      "port": 4100
+    }
+  ]
+}

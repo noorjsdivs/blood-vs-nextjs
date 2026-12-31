@@ -1,0 +1,33 @@
+1. SSR: number in the HTML before any script
+{"votes":1}
+{"votes":2}
+{"votes":3}
+<output class="text-6xl font-black tabular-nums">3</output>
+2. Island tags on /
+<script type="module" src="/assets/blood-boot-prod.802fe8f1006e.js">
+data-bw-src="/assets/app.wasm"
+data-bw-feat="net"
+3. SQLite survives a restart
+<output class="text-6xl font-black tabular-nums">3</output>
+   system sqlite3 reads the same file: 3 rows, integrity ok
+4. SSE pushes a vote to an open stream
+event: tally
+data: 3
+
+event: tally
+data: 4
+
+5. 200 votes at once
+ 200 200
+   before 4, after 204, page says 204
+6. /about: script tags = 0, wasm refs = 0
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>About</title><link rel="stylesheet" href="/assets/app.css"></head><body><main class="mx-auto max-w-3xl p-6"><h1 class="text-3xl font-black">About</h1><p>This page sends no JavaScript.</p></main></body></html>
+7. Cross-site vote is refused: 403
+8. Bytes on the wire (Accept-Encoding: gzip, br)
+/                                                932 B (uncompressed)
+/about                                           342 B (uncompressed)
+/assets/app.css                                  2230 B Content-Encoding: br
+/assets/app.wasm                                 61769 B Content-Encoding: br
+/assets/blood-boot-prod.802fe8f1006e.js          11896 B Content-Encoding: br
+/assets/blood-net.fbf1ab349b11.js                2735 B Content-Encoding: br
+9. Server memory (RSS):  13984 KB

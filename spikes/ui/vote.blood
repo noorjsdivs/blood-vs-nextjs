@@ -1,0 +1,70 @@
+/// One button, one number. The server renders it, WebAssembly takes over, SSE keeps it live.
+namespace spike.ui
+
+pub const VOTE_PATH: str = "/api/vote"
+pub const LIVE_PATH: str = "/live"
+
+@derive(Eq, Show, Default, web.Wire)
+pub struct Props {
+    pub votes: u64 = 0u64
+}
+
+@derive(Eq, Show, web.Wire)
+pub struct State {
+    pub votes: u64
+    pub live: bool
+    pub sending: bool
+    pub failed: bool
+}
+
+pub enum Msg {
+    Vote
+    Voted(Result<web.Response, web.NetError>)
+    Live(web.StreamEvent)
+}
+
+pub fn init(move p: Props) -> State {
+    State { votes: p.votes, live: false, sending: false, failed: false }
+}
+
+pub fn on(mut s: State, move msg: Msg, mut c: web.Cmds<Msg>) {
+    match move msg {
+        .Vote => {
+            s.sending = true
+            s.failed = false
+            let _ = c.fetch(web.Request.post(VOTE_PATH))
+        },
+        .Voted(r) => {
+            s.sending = false
+            s.failed = r.is_err()
+        },
+        .Live(ev) => match ev {
+            .Open => s.live = true,
+            .Event { data, .. } => {
+                s.live = true
+                s.votes = std.num.parse_u64(data) ?? s.votes
+            },
+            .Retrying(_) => s.live = false,
+            .Stopped(_) => s.live = false,
+        },
+    }
+}
+
+pub fn listen(_s: State, mut sub: web.Subs<Msg>) {
+    sub.events("tally", LIVE_PATH, events: ["tally"]) { move ev => .Live(move ev) }
+    sub.responses { _id, move r => .Voted(move r) }
+}
+
+pub fn draw(s: State, mut v: web.View<Msg>) {
+    v.div(class: "grid gap-4 md:grid-cols-2") { v =>
+        v.cls_text("output", "text-6xl font-black tabular-nums", "${s.votes}")
+        v.button("vote", "Vote", .Vote,
+            class: "min-h-12 rounded-md bg-lime-300 px-6 font-bold text-black hover:bg-lime-200 focus-visible:outline-4 dark:bg-lime-400",
+            disabled: s.sending)
+        v.cls_text("p", "text-sm", if s.failed { "Vote failed" } else if s.live { "Live" } else { "Connecting" })
+    }
+}
+
+pub fn app() -> web.App<State, Msg, Props> {
+    web.App.from("vote", init, draw, on).listen(listen)
+}

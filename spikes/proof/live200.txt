@@ -1,0 +1,4 @@
+RSS idle:  12912 KB
+RSS with 200 streams:  13920 KB
+{"votes":1}
+streams that got the vote: 200
