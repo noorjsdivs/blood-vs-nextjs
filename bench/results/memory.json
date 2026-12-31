@@ -1,0 +1,279 @@
+{
+ "about": "Resident memory (ps rss) in MB, server and all child processes.",
+ "date": "2026-12-31T16:33:19.056Z",
+ "machine": {
+  "cpu": "Apple M4 Pro",
+  "cores": 14,
+  "memoryGB": 48,
+  "macOS": "27.2.1",
+  "kernel": "27.2.0",
+  "node": "v26.12.1",
+  "chrome": "Google Chrome 159.0.8154.113",
+  "power": "Now drawing from 'AC Power'",
+  "loadAverageBefore": 13.51171875,
+  "loadAverageAfter": 33.5576171875,
+  "openApps": 7
+ },
+ "rows": [
+  {
+   "app": "blood",
+   "run": 1,
+   "idle": {
+    "processes": 1,
+    "rssMB": 15.703125
+   },
+   "live": {
+    "processes": 1,
+    "rssMB": 15.96875
+   },
+   "connections": 200
+  },
+  {
+   "app": "next",
+   "run": 1,
+   "idle": {
+    "processes": 1,
+    "rssMB": 110.734375
+   },
+   "live": {
+    "processes": 1,
+    "rssMB": 139.609375
+   },
+   "connections": 200
+  },
+  {
+   "app": "next",
+   "run": 2,
+   "idle": {
+    "processes": 1,
+    "rssMB": 109.265625
+   },
+   "live": {
+    "processes": 1,
+    "rssMB": 134.390625
+   },
+   "connections": 200
+  },
+  {
+   "app": "blood",
+   "run": 2,
+   "idle": {
+    "processes": 1,
+    "rssMB": 15.515625
+   },
+   "live": {
+    "processes": 1,
+    "rssMB": 15.78125
+   },
+   "connections": 200
+  },
+  {
+   "app": "blood",
+   "run": 3,
+   "idle": {
+    "processes": 1,
+    "rssMB": 15.375
+   },
+   "live": {
+    "processes": 1,
+    "rssMB": 15.640625
+   },
+   "connections": 200
+  },
+  {
+   "app": "next",
+   "run": 3,
+   "idle": {
+    "processes": 1,
+    "rssMB": 108.4375
+   },
+   "live": {
+    "processes": 1,
+    "rssMB": 133.5
+   },
+   "connections": 200
+  },
+  {
+   "app": "next",
+   "run": 4,
+   "idle": {
+    "processes": 1,
+    "rssMB": 108.140625
+   },
+   "live": {
+    "processes": 1,
+    "rssMB": 139.875
+   },
+   "connections": 200
+  },
+  {
+   "app": "blood",
+   "run": 4,
+   "idle": {
+    "processes": 1,
+    "rssMB": 14.703125
+   },
+   "live": {
+    "processes": 1,
+    "rssMB": 14.9375
+   },
+   "connections": 200
+  },
+  {
+   "app": "blood",
+   "run": 5,
+   "idle": {
+    "processes": 1,
+    "rssMB": 16.890625
+   },
+   "live": {
+    "processes": 1,
+    "rssMB": 17.15625
+   },
+   "connections": 200
+  },
+  {
+   "app": "next",
+   "run": 5,
+   "idle": {
+    "processes": 1,
+    "rssMB": 108.625
+   },
+   "live": {
+    "processes": 1,
+    "rssMB": 138.75
+   },
+   "connections": 200
+  },
+  {
+   "app": "next",
+   "run": 6,
+   "idle": {
+    "processes": 1,
+    "rssMB": 108.21875
+   },
+   "live": {
+    "processes": 1,
+    "rssMB": 133.40625
+   },
+   "connections": 200
+  },
+  {
+   "app": "blood",
+   "run": 6,
+   "idle": {
+    "processes": 1,
+    "rssMB": 15.890625
+   },
+   "live": {
+    "processes": 1,
+    "rssMB": 16.140625
+   },
+   "connections": 200
+  },
+  {
+   "app": "blood",
+   "run": 7,
+   "idle": {
+    "processes": 1,
+    "rssMB": 16.5
+   },
+   "live": {
+    "processes": 1,
+    "rssMB": 16.78125
+   },
+   "connections": 200
+  },
+  {
+   "app": "next",
+   "run": 7,
+   "idle": {
+    "processes": 1,
+    "rssMB": 106.78125
+   },
+   "live": {
+    "processes": 1,
+    "rssMB": 134.703125
+   },
+   "connections": 200
+  },
+  {
+   "app": "next",
+   "run": 8,
+   "idle": {
+    "processes": 1,
+    "rssMB": 108.4375
+   },
+   "live": {
+    "processes": 1,
+    "rssMB": 136.5625
+   },
+   "connections": 200
+  },
+  {
+   "app": "blood",
+   "run": 8,
+   "idle": {
+    "processes": 1,
+    "rssMB": 14.796875
+   },
+   "live": {
+    "processes": 1,
+    "rssMB": 15.03125
+   },
+   "connections": 200
+  },
+  {
+   "app": "blood",
+   "run": 9,
+   "idle": {
+    "processes": 1,
+    "rssMB": 15.875
+   },
+   "live": {
+    "processes": 1,
+    "rssMB": 16.1875
+   },
+   "connections": 200
+  },
+  {
+   "app": "next",
+   "run": 9,
+   "idle": {
+    "processes": 1,
+    "rssMB": 107.96875
+   },
+   "live": {
+    "processes": 1,
+    "rssMB": 135.828125
+   },
+   "connections": 200
+  },
+  {
+   "app": "next",
+   "run": 10,
+   "idle": {
+    "processes": 1,
+    "rssMB": 108.421875
+   },
+   "live": {
+    "processes": 1,
+    "rssMB": 134.1875
+   },
+   "connections": 200
+  },
+  {
+   "app": "blood",
+   "run": 10,
+   "idle": {
+    "processes": 1,
+    "rssMB": 15.21875
+   },
+   "live": {
+    "processes": 1,
+    "rssMB": 15.46875
+   },
+   "connections": 200
+  }
+ ]
+}

@@ -1,0 +1,179 @@
+{
+ "about": "200 votes at once on new connections: accepted, refused, saved, and ms until all are answered.",
+ "date": "2026-12-31T16:46:06.010Z",
+ "machine": {
+  "cpu": "Apple M4 Pro",
+  "cores": 14,
+  "memoryGB": 48,
+  "macOS": "27.2.1",
+  "kernel": "27.2.0",
+  "node": "v26.12.1",
+  "chrome": "Google Chrome 159.0.8154.113",
+  "power": "Now drawing from 'AC Power'",
+  "loadAverageBefore": 28.7490234375,
+  "loadAverageAfter": 32.8310546875,
+  "openApps": 7
+ },
+ "rows": [
+  {
+   "app": "blood",
+   "run": 1,
+   "accepted": 200,
+   "refused": 0,
+   "saved": 200,
+   "ms": 267.46804199999997
+  },
+  {
+   "app": "next",
+   "run": 1,
+   "accepted": 200,
+   "refused": 0,
+   "saved": 200,
+   "ms": 1734.317833
+  },
+  {
+   "app": "next",
+   "run": 2,
+   "accepted": 143,
+   "refused": 57,
+   "saved": 143,
+   "ms": 940.2343339999998
+  },
+  {
+   "app": "blood",
+   "run": 2,
+   "accepted": 200,
+   "refused": 0,
+   "saved": 200,
+   "ms": 255.07095899999968
+  },
+  {
+   "app": "blood",
+   "run": 3,
+   "accepted": 200,
+   "refused": 0,
+   "saved": 200,
+   "ms": 389.2491250000003
+  },
+  {
+   "app": "next",
+   "run": 3,
+   "accepted": 200,
+   "refused": 0,
+   "saved": 200,
+   "ms": 1713.4307089999984
+  },
+  {
+   "app": "next",
+   "run": 4,
+   "accepted": 168,
+   "refused": 32,
+   "saved": 168,
+   "ms": 1591.6777920000004
+  },
+  {
+   "app": "blood",
+   "run": 4,
+   "accepted": 200,
+   "refused": 0,
+   "saved": 200,
+   "ms": 256.0672910000012
+  },
+  {
+   "app": "blood",
+   "run": 5,
+   "accepted": 200,
+   "refused": 0,
+   "saved": 200,
+   "ms": 331.1818749999984
+  },
+  {
+   "app": "next",
+   "run": 5,
+   "accepted": 132,
+   "refused": 68,
+   "saved": 132,
+   "ms": 2338.527374999998
+  },
+  {
+   "app": "next",
+   "run": 6,
+   "accepted": 200,
+   "refused": 0,
+   "saved": 200,
+   "ms": 997.2125000000015
+  },
+  {
+   "app": "blood",
+   "run": 6,
+   "accepted": 200,
+   "refused": 0,
+   "saved": 200,
+   "ms": 150.60591600000043
+  },
+  {
+   "app": "blood",
+   "run": 7,
+   "accepted": 200,
+   "refused": 0,
+   "saved": 200,
+   "ms": 130.77383399999962
+  },
+  {
+   "app": "next",
+   "run": 7,
+   "accepted": 200,
+   "refused": 0,
+   "saved": 200,
+   "ms": 1264.5040829999998
+  },
+  {
+   "app": "next",
+   "run": 8,
+   "accepted": 142,
+   "refused": 58,
+   "saved": 142,
+   "ms": 1346.8429579999938
+  },
+  {
+   "app": "blood",
+   "run": 8,
+   "accepted": 200,
+   "refused": 0,
+   "saved": 200,
+   "ms": 230.00487499999872
+  },
+  {
+   "app": "blood",
+   "run": 9,
+   "accepted": 200,
+   "refused": 0,
+   "saved": 200,
+   "ms": 382.135374999998
+  },
+  {
+   "app": "next",
+   "run": 9,
+   "accepted": 200,
+   "refused": 0,
+   "saved": 200,
+   "ms": 1412.3983329999974
+  },
+  {
+   "app": "next",
+   "run": 10,
+   "accepted": 137,
+   "refused": 63,
+   "saved": 137,
+   "ms": 2060.4895000000033
+  },
+  {
+   "app": "blood",
+   "run": 10,
+   "accepted": 200,
+   "refused": 0,
+   "saved": 200,
+   "ms": 298.61816700000054
+  }
+ ]
+}

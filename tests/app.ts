@@ -1,5 +1,5 @@
 // Gives every test its own server, port and freshly seeded database.
-import { test as base, type Page } from "@playwright/test";
+import { type Page, test as base } from "@playwright/test";
 import { type ChildProcess, spawn } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
 import { createServer } from "node:net";
@@ -55,6 +55,10 @@ export class App {
     throw new Error(`${this.stack} did not start:\n${this.log}`);
   }
 
+  get pid() {
+    return this.child?.pid;
+  }
+
   async stop() {
     const child = this.child;
     if (!child || child.exitCode !== null || child.signalCode !== null) return;
@@ -98,7 +102,7 @@ export const test = base.extend<Options & { app: App }>({
   baseURL: async ({ app }, use) => use(app.url),
 });
 
-export { expect } from "@playwright/test";
+export { chromium, expect, type Browser, type Page } from "@playwright/test";
 
 /** One option's button on the poll page. */
 export const option = (page: Page, label: string) => page.getByRole("button", { name: new RegExp(`^${label}\\b`) });

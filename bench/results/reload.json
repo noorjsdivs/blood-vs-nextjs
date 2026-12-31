@@ -1,0 +1,159 @@
+{
+ "about": "ms from saving a file: client (poll page updates by itself), page (/about, seen on the next load), css (poll page updates by itself).",
+ "date": "2026-12-31T16:29:36.267Z",
+ "machine": {
+  "cpu": "Apple M4 Pro",
+  "cores": 14,
+  "memoryGB": 48,
+  "macOS": "27.2.1",
+  "kernel": "27.2.0",
+  "node": "v26.12.1",
+  "chrome": "Google Chrome 159.0.8154.113",
+  "power": "Now drawing from 'AC Power'",
+  "loadAverageBefore": 11.798828125,
+  "loadAverageAfter": 21.78125,
+  "openApps": 7
+ },
+ "rows": [
+  {
+   "app": "blood",
+   "run": 1,
+   "clientMs": 779.9121250000007,
+   "pageMs": 2050.1939999999995,
+   "cssMs": 100.11591600000247
+  },
+  {
+   "app": "next",
+   "run": 1,
+   "clientMs": 75.4151669999992,
+   "pageMs": 186.6858749999992,
+   "cssMs": 81.80483399999866
+  },
+  {
+   "app": "next",
+   "run": 2,
+   "clientMs": 55.73175000000265,
+   "pageMs": 93.6908340000009,
+   "cssMs": 72.49312499999724
+  },
+  {
+   "app": "blood",
+   "run": 2,
+   "clientMs": 789.1800829999993,
+   "pageMs": 2187.014708999999,
+   "cssMs": 74.34841600000073
+  },
+  {
+   "app": "blood",
+   "run": 3,
+   "clientMs": 508.83262499999546,
+   "pageMs": 3129.397624999998,
+   "cssMs": 84.40391600000294
+  },
+  {
+   "app": "next",
+   "run": 3,
+   "clientMs": 53.49929199999315,
+   "pageMs": 78.11149999999907,
+   "cssMs": 90.59345900000335
+  },
+  {
+   "app": "next",
+   "run": 4,
+   "clientMs": 49.163582999994105,
+   "pageMs": 109.8993330000012,
+   "cssMs": 66.27820799999608
+  },
+  {
+   "app": "blood",
+   "run": 4,
+   "clientMs": 638.1893339999951,
+   "pageMs": 2507.542542000003,
+   "cssMs": 98.69599999999627
+  },
+  {
+   "app": "blood",
+   "run": 5,
+   "clientMs": 656.322917000005,
+   "pageMs": 2181.9008749999994,
+   "cssMs": 84.21095799999603
+  },
+  {
+   "app": "next",
+   "run": 5,
+   "clientMs": 47.73404199999641,
+   "pageMs": 57.34558399999514,
+   "cssMs": 66.71295800000371
+  },
+  {
+   "app": "next",
+   "run": 6,
+   "clientMs": 50.87924999999814,
+   "pageMs": 58.33870800001023,
+   "cssMs": 65.36758299999929
+  },
+  {
+   "app": "blood",
+   "run": 6,
+   "clientMs": 630.9222920000029,
+   "pageMs": 3001.6665420000063,
+   "cssMs": 80.82645799999591
+  },
+  {
+   "app": "blood",
+   "run": 7,
+   "clientMs": 740.1830000000045,
+   "pageMs": 3194.2884579999954,
+   "cssMs": 83.88262499999837
+  },
+  {
+   "app": "next",
+   "run": 7,
+   "clientMs": 43.24291600000288,
+   "pageMs": 115.32895800001279,
+   "cssMs": 86.4390420000127
+  },
+  {
+   "app": "next",
+   "run": 8,
+   "clientMs": 71.01537500000268,
+   "pageMs": 638.9325409999874,
+   "cssMs": 84.71349999999802
+  },
+  {
+   "app": "blood",
+   "run": 8,
+   "clientMs": 1631.4037499999977,
+   "pageMs": 5428.525624999995,
+   "cssMs": 85.36979100000462
+  },
+  {
+   "app": "blood",
+   "run": 9,
+   "clientMs": 1796.6398749999935,
+   "pageMs": 5381.748333999989,
+   "cssMs": 84.31483299999672
+  },
+  {
+   "app": "next",
+   "run": 9,
+   "clientMs": 56.166333999994094,
+   "pageMs": 336.1252499999973,
+   "cssMs": 81.34341600000334
+  },
+  {
+   "app": "next",
+   "run": 10,
+   "clientMs": 58.2412500000064,
+   "pageMs": 156.02612500000396,
+   "cssMs": 72.96858400000201
+  },
+  {
+   "app": "blood",
+   "run": 10,
+   "clientMs": 1095.230792000002,
+   "pageMs": 5723.880791999996,
+   "cssMs": 113.0091249999823
+  }
+ ]
+}

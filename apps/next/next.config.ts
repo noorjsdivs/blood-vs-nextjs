@@ -7,6 +7,7 @@ const root = join(import.meta.dirname, "../..");
 const config: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
+  agentRules: false, // or "next dev" writes an AGENTS.md here
   turbopack: { root },
   outputFileTracingRoot: root,
   outputFileTracingIncludes: { "/*": ["./data/*.sql"] },

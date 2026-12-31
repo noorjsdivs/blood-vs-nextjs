@@ -1,0 +1,395 @@
+{
+ "about": "Lines of code per file, without blank lines and comments.",
+ "date": "2026-12-31T16:51:16.054Z",
+ "machine": {
+  "cpu": "Apple M4 Pro",
+  "cores": 14,
+  "memoryGB": 48,
+  "macOS": "27.2.1",
+  "kernel": "27.2.0",
+  "node": "v26.12.1",
+  "chrome": "Google Chrome 159.0.8154.113",
+  "power": "Now drawing from 'AC Power'",
+  "loadAverageBefore": 38.71630859375,
+  "loadAverageAfter": 38.09814453125,
+  "openApps": 7
+ },
+ "rows": [
+  {
+   "app": "blood",
+   "group": "config",
+   "type": "sh",
+   "file": "apps/blood/build.sh",
+   "lines": 14,
+   "characters": 526
+  },
+  {
+   "app": "blood",
+   "group": "config",
+   "type": "blood",
+   "file": "apps/blood/contract/package.blood",
+   "lines": 8,
+   "characters": 210
+  },
+  {
+   "app": "blood",
+   "group": "app",
+   "type": "blood",
+   "file": "apps/blood/contract/types.blood",
+   "lines": 60,
+   "characters": 1466
+  },
+  {
+   "app": "blood",
+   "group": "app",
+   "type": "blood",
+   "file": "apps/blood/contract/validate.blood",
+   "lines": 57,
+   "characters": 1834
+  },
+  {
+   "app": "blood",
+   "group": "hot reload setup",
+   "type": "sh",
+   "file": "apps/blood/dev.sh",
+   "lines": 13,
+   "characters": 486
+  },
+  {
+   "app": "blood",
+   "group": "hot reload setup",
+   "type": "blood",
+   "file": "apps/blood/dev/main.blood",
+   "lines": 29,
+   "characters": 1036
+  },
+  {
+   "app": "blood",
+   "group": "hot reload setup",
+   "type": "blood",
+   "file": "apps/blood/dev/package.blood",
+   "lines": 10,
+   "characters": 412
+  },
+  {
+   "app": "blood",
+   "group": "config",
+   "type": "sh",
+   "file": "apps/blood/env.sh",
+   "lines": 6,
+   "characters": 274
+  },
+  {
+   "app": "blood",
+   "group": "app",
+   "type": "blood",
+   "file": "apps/blood/server/db.blood",
+   "lines": 98,
+   "characters": 4548
+  },
+  {
+   "app": "blood",
+   "group": "app",
+   "type": "blood",
+   "file": "apps/blood/server/main.blood",
+   "lines": 221,
+   "characters": 9296
+  },
+  {
+   "app": "blood",
+   "group": "config",
+   "type": "blood",
+   "file": "apps/blood/server/package.blood",
+   "lines": 16,
+   "characters": 982
+  },
+  {
+   "app": "blood",
+   "group": "app",
+   "type": "blood",
+   "file": "apps/blood/server/pages.blood",
+   "lines": 142,
+   "characters": 7228
+  },
+  {
+   "app": "blood",
+   "group": "app",
+   "type": "css",
+   "file": "apps/blood/styles.css",
+   "lines": 4,
+   "characters": 127
+  },
+  {
+   "app": "blood",
+   "group": "app",
+   "type": "blood",
+   "file": "apps/blood/ui/create.blood",
+   "lines": 157,
+   "characters": 5046
+  },
+  {
+   "app": "blood",
+   "group": "config",
+   "type": "blood",
+   "file": "apps/blood/ui/package.blood",
+   "lines": 9,
+   "characters": 238
+  },
+  {
+   "app": "blood",
+   "group": "app",
+   "type": "blood",
+   "file": "apps/blood/ui/poll.blood",
+   "lines": 236,
+   "characters": 7605
+  },
+  {
+   "app": "blood",
+   "group": "app",
+   "type": "blood",
+   "file": "apps/blood/wasm/create/entry.blood",
+   "lines": 5,
+   "characters": 207
+  },
+  {
+   "app": "blood",
+   "group": "config",
+   "type": "blood",
+   "file": "apps/blood/wasm/create/package.blood",
+   "lines": 10,
+   "characters": 284
+  },
+  {
+   "app": "blood",
+   "group": "hot reload setup",
+   "type": "blood",
+   "file": "apps/blood/wasm/dev/entry.blood",
+   "lines": 9,
+   "characters": 291
+  },
+  {
+   "app": "blood",
+   "group": "hot reload setup",
+   "type": "blood",
+   "file": "apps/blood/wasm/dev/package.blood",
+   "lines": 10,
+   "characters": 281
+  },
+  {
+   "app": "blood",
+   "group": "app",
+   "type": "blood",
+   "file": "apps/blood/wasm/poll/entry.blood",
+   "lines": 5,
+   "characters": 203
+  },
+  {
+   "app": "blood",
+   "group": "config",
+   "type": "blood",
+   "file": "apps/blood/wasm/poll/package.blood",
+   "lines": 10,
+   "characters": 282
+  },
+  {
+   "app": "blood",
+   "group": "config",
+   "type": "blood",
+   "file": "apps/blood/workspace.blood",
+   "lines": 12,
+   "characters": 614
+  },
+  {
+   "app": "next",
+   "group": "app",
+   "type": "tsx",
+   "file": "apps/next/app/about/page.tsx",
+   "lines": 15,
+   "characters": 825
+  },
+  {
+   "app": "next",
+   "group": "app",
+   "type": "ts",
+   "file": "apps/next/app/api/polls/[id]/live/route.ts",
+   "lines": 11,
+   "characters": 510
+  },
+  {
+   "app": "next",
+   "group": "app",
+   "type": "ts",
+   "file": "apps/next/app/api/polls/[id]/vote/route.ts",
+   "lines": 22,
+   "characters": 1256
+  },
+  {
+   "app": "next",
+   "group": "app",
+   "type": "ts",
+   "file": "apps/next/app/api/polls/route.ts",
+   "lines": 15,
+   "characters": 772
+  },
+  {
+   "app": "next",
+   "group": "app",
+   "type": "css",
+   "file": "apps/next/app/globals.css",
+   "lines": 4,
+   "characters": 133
+  },
+  {
+   "app": "next",
+   "group": "app",
+   "type": "tsx",
+   "file": "apps/next/app/layout.tsx",
+   "lines": 46,
+   "characters": 1749
+  },
+  {
+   "app": "next",
+   "group": "app",
+   "type": "tsx",
+   "file": "apps/next/app/new/create-form.tsx",
+   "lines": 141,
+   "characters": 4268
+  },
+  {
+   "app": "next",
+   "group": "app",
+   "type": "tsx",
+   "file": "apps/next/app/new/page.tsx",
+   "lines": 11,
+   "characters": 420
+  },
+  {
+   "app": "next",
+   "group": "app",
+   "type": "tsx",
+   "file": "apps/next/app/not-found.tsx",
+   "lines": 11,
+   "characters": 510
+  },
+  {
+   "app": "next",
+   "group": "app",
+   "type": "tsx",
+   "file": "apps/next/app/p/[id]/live-poll.tsx",
+   "lines": 106,
+   "characters": 4226
+  },
+  {
+   "app": "next",
+   "group": "app",
+   "type": "tsx",
+   "file": "apps/next/app/p/[id]/page.tsx",
+   "lines": 23,
+   "characters": 904
+  },
+  {
+   "app": "next",
+   "group": "app",
+   "type": "ts",
+   "file": "apps/next/app/p/[id]/use-live-poll.ts",
+   "lines": 111,
+   "characters": 3598
+  },
+  {
+   "app": "next",
+   "group": "app",
+   "type": "tsx",
+   "file": "apps/next/app/page.tsx",
+   "lines": 44,
+   "characters": 1732
+  },
+  {
+   "app": "next",
+   "group": "app",
+   "type": "tsx",
+   "file": "apps/next/components/main-link.tsx",
+   "lines": 11,
+   "characters": 307
+  },
+  {
+   "app": "next",
+   "group": "app",
+   "type": "tsx",
+   "file": "apps/next/components/theme-button.tsx",
+   "lines": 35,
+   "characters": 1356
+  },
+  {
+   "app": "next",
+   "group": "app",
+   "type": "ts",
+   "file": "apps/next/lib/db.ts",
+   "lines": 98,
+   "characters": 4496
+  },
+  {
+   "app": "next",
+   "group": "app",
+   "type": "ts",
+   "file": "apps/next/lib/http.ts",
+   "lines": 10,
+   "characters": 546
+  },
+  {
+   "app": "next",
+   "group": "app",
+   "type": "ts",
+   "file": "apps/next/lib/live.ts",
+   "lines": 33,
+   "characters": 1252
+  },
+  {
+   "app": "next",
+   "group": "app",
+   "type": "ts",
+   "file": "apps/next/lib/tally.ts",
+   "lines": 20,
+   "characters": 612
+  },
+  {
+   "app": "next",
+   "group": "app",
+   "type": "ts",
+   "file": "apps/next/lib/validate.ts",
+   "lines": 32,
+   "characters": 1541
+  },
+  {
+   "app": "next",
+   "group": "config",
+   "type": "ts",
+   "file": "apps/next/next.config.ts",
+   "lines": 15,
+   "characters": 526
+  },
+  {
+   "app": "next",
+   "group": "config",
+   "type": "json",
+   "file": "apps/next/package.json",
+   "lines": 26,
+   "characters": 909
+  },
+  {
+   "app": "next",
+   "group": "config",
+   "type": "mjs",
+   "file": "apps/next/postcss.config.mjs",
+   "lines": 1,
+   "characters": 59
+  },
+  {
+   "app": "next",
+   "group": "config",
+   "type": "json",
+   "file": "apps/next/tsconfig.json",
+   "lines": 23,
+   "characters": 597
+  }
+ ]
+}

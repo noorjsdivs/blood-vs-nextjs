@@ -30,6 +30,60 @@ Build times seen (not benchmarks): first server build 22.9 s, WebAssembly 6.3 s.
 | Blood opens SQLite with `synchronous=NORMAL` | Fairness | The spec requires the same setting in Next.js | - |
 | Blood's SQLite ran our schema, seed and upsert unchanged, with the same counts as Apple's `sqlite3` | Good surprise | - | - |
 
-## Next.js
+## Phase 2: The Blood app (31 Dec 2026)
 
-Not started.
+First file at 21:58, all 30 tests of that moment passing about 10 minutes later. Hot reload took about 5 minutes more.
+Claude wrote the code, so these times say little about how long a person would need.
+
+| What happened | Type | Fix | Cost |
+|---|---|---|---|
+| First compile of the whole app: 5 errors, each with the exact line and a hint | Good surprise | Fixed as the hints said | ~1 min |
+| `"${o.id}"` can't be passed straight into an element's options: "borrowed view" | Language surprise | Put the text in a `let` first. Happened 3 times | ~1 min |
+| `class` and `label` can't be passed by position, `prod:` can't be passed by name | Language surprise | Names only for options structs, position for everything else | <1 min |
+| A 120-letter word made the home page and the phone poll page scroll sideways | My mistake, in both apps | `min-w-0` and `grid-cols-1`. Found by the shared tests | ~2 min |
+| Live streams always send `Cache-Control: no-cache`. It can't be changed | Missing option | My contract said `no-store`. Changed the contract for both apps | ~1 min |
+| No helper to read one cookie | Missing feature | Wrote a small function | <1 min |
+| No route test helper for a 404 page: `web.http.page` always answers 200 | Missing option | Build the page with `web.page_bytes` and send it with a 404 | <1 min |
+| Hot reload expects one WebAssembly file, the name `todo.wasm`, and a server that takes its flags | Built for the example app | A dev-only WebAssembly entry with both islands, and 6 extra server flags | ~3 min |
+| `blood-dev.js`, which hot reload needs, isn't in the packages | Missing file | Unchanged copy in `apps/blood/dev/vendor/` | ~1 min |
+| The compiler refuses a cache folder inside the project | Surprise | Cache in `~/.cache/livevote-dev` | <1 min |
+| Packages needed written permission to watch files | Surprise | Blood printed the two lines to add to `workspace.blood` | <1 min |
+| `if port_file { write()? }` was refused: the server's socket could leak on that path | Good surprise | Handle the error. It was a real, if small, leak | <1 min |
+| Hot reload doesn't refresh the page after a change to server-rendered text | Missing feature | Reload by hand | - |
+| A build with empty caches took 170 s. The next one took 8 s | Surprise | None. It compiles the framework and standard library from source | - |
+| 3 lint warnings (`silent_catch`) left: they answer a bad request with 400 or 500 | Known | Harmless here | - |
+
+## Phase 3: The Next.js app (31 Dec 2026)
+
+First file at 22:07, all tests passing about 6 minutes later.
+
+| What happened | Type | Fix | Cost |
+|---|---|---|---|
+| Turbopack stopped with "FATAL: An unexpected Turbopack error" because `shared/theme.css` is outside its root | Bad error for a config problem | Set the root to the repo folder | ~1 min |
+| After voting, leaving and pressing Back, the page showed no vote | Surprise: pages stay in the browser's memory | `router.refresh()` after a saved vote | ~2 min |
+| That fix broke another case: with the server down, `refresh()` replaced the page with a browser error | Surprise | Refresh only when the vote was saved | ~2 min |
+| React puts `<!-- -->` between `36` and `%` in the HTML | Surprise | Render it as one string | <1 min |
+| Each API route is bundled on its own, so a plain module variable can't hold the open windows | Known trap | Keep the list on `globalThis` | - |
+| Live streams would be compressed, which can hold events back | Known trap | `Cache-Control: no-transform` | - |
+| `next dev` wrote an `AGENTS.md` file into the project | Surprise | `agentRules: false` | <1 min |
+| The standalone folder is about 34 MB, and 19 MB of it is an image library we never use | Surprise | Left as it comes. Both numbers are in RESULTS.md | - |
+| `node:sqlite` needed no package and no native build | Good surprise | - | - |
+| TypeScript 7 checked the whole app in about a second | Good surprise | - | - |
+
+## Phase 4 and tests, both apps
+
+| What happened | Type | Fix | Cost |
+|---|---|---|---|
+| 200 votes on 200 new connections: Next.js sometimes had one refused under heavy load. Blood didn't | macOS lets 128 connections wait, and one busy thread can be too slow to pick them up | Voters now connect first, then vote at the same moment. Refused connections are measured on their own | ~4 min |
+| The closed-poll test failed on Next.js | My mistake in the test | It closed the poll before the page's live stream had answered. It now waits for the answer | ~2 min |
+| 143 of 144 screenshot pairs matched exactly at the first try | Good surprise | One shared `theme.css` pays off. The last one was 8 pixels and didn't come back | - |
+
+## Phase 5: Measuring (31 Dec 2026)
+
+| What happened | Type | Fix | Cost |
+|---|---|---|---|
+| The Mac was busy with other work the whole time, load up to 40 on 14 cores | Not ideal | Every result saves the load. Times should be repeated on a quiet Mac | - |
+| The first "reacts to taps" numbers were about minus 1.8 trillion ms | My mistake: a time that wasn't set yet | Use Chrome's own clock for both moments, and run it again | ~4 min |
+| Next.js shows the poll page's text a little sooner on slow 4G, but reacts to taps later | Surprise | Both are in RESULTS.md. One number alone would mislead | - |
+| 200 new connections at once: Next.js refused some on the busy Mac, none in an earlier, calmer run | Surprise | Reported as it is | - |
+| Stopping Blood's hot reload tool during a rebuild left it running for a few more seconds | Surprise | It finished and stopped by itself | <1 min |
