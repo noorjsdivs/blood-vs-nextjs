@@ -7,3 +7,7 @@ node_modules/
 *.db-wal
 *.db-shm
 design/dist/
+dist/
+test-results/
+playwright-report/
+dist-dev/

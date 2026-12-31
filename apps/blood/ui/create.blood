@@ -1,0 +1,175 @@
+/// The form for a new poll.
+namespace livevote.ui.create
+
+@derive(Copy, Eq, Show, Default, web.Wire)
+pub struct Props {}
+
+@derive(Eq, Show, web.Wire)
+pub struct State {
+    pub question: str
+    pub options: Vec<str>
+    pub errors: Vec<livevote.FieldError>
+    /// Set after the first try. From then on every edit checks the form again.
+    pub tried: bool
+    pub saving: bool
+    pub failed: bool
+}
+
+pub enum Msg {
+    Question(str)
+    Label(u64, str)
+    Add
+    Remove(u64)
+    Submit
+    Saved(Result<web.Response, web.NetError>)
+}
+
+pub fn init(move _p: Props) -> State {
+    State { question: "", options: ["", ""], errors: [], tried: false, saving: false, failed: false }
+}
+
+priv fn poll_of(s: State) -> livevote.NewPoll {
+    .{ question: s.question.clone(), options: s.options.clone() }
+}
+
+priv fn recheck(mut s: State) {
+    if s.tried { s.errors = livevote.validate(poll_of(s)) }
+}
+
+priv fn field_id(key: str) -> web.Id { web.Id.root().child("form").child(key) }
+
+/// Moves focus to the first field with a problem.
+priv fn focus_first(s: State, mut c: web.Cmds<Msg>) {
+    if s.errors.is_empty() { return }
+    let field = s.errors[0].field.clone()
+    if field != "options" { c.focus(field_id(field)); return }
+    for i in 0..s.options.len() {
+        if livevote.trim(s.options[i]).is_empty() { c.focus(field_id("options.${i}")); return }
+    }
+    c.focus(field_id("options.0"))
+}
+
+pub fn on(mut s: State, move msg: Msg, mut c: web.Cmds<Msg>) {
+    match move msg {
+        .Question(text) => { s.question = move text; recheck(mut s) },
+        .Label(i, text) => { s.options[i] = move text; recheck(mut s) },
+        .Add => {
+            if s.options.len() >= livevote.MAX_OPTIONS { return }
+            s.options.push("")
+            recheck(mut s)
+            c.focus(field_id("options.${s.options.len() - 1u64}"))
+        },
+        .Remove(at) => {
+            let kept: Vec<str> = []
+            for i in 0..s.options.len() {
+                if i != at { kept.push(s.options[i].clone()) }
+            }
+            s.options = move kept
+            recheck(mut s)
+            c.focus(field_id("options.${if at == 0u64 { 0u64 } else { at - 1u64 }}"))
+        },
+        .Submit => {
+            if s.saving { return }
+            s.tried = true
+            s.failed = false
+            recheck(mut s)
+            if !s.errors.is_empty() { focus_first(s, mut c); return }
+            s.saving = true
+            let req = web.Request.post_json(livevote.CREATE_PATH, poll_of(s))
+            let _ = c.fetch(req.with_timeout(std.time.seconds(10i64)))
+        },
+        .Saved(reply) => {
+            if reply is .Ok(r) && r.json<livevote.Created>() is .Ok(made) {
+                c.load("/p/${made.id}")
+                return
+            }
+            s.saving = false
+            s.failed = true
+        },
+    }
+}
+
+pub fn listen(_s: State, mut sub: web.Subs<Msg>) {
+    sub.responses { _id, move r => .Saved(move r) }
+}
+
+priv fn error_for(s: State, field: str) -> str {
+    for i in 0..s.errors.len() {
+        if s.errors[i].field == field { return s.errors[i].message.clone() }
+    }
+    ""
+}
+
+priv fn draw_field(s: State, key: str, label: str, value: str, mut v: web.View<Msg>, send: (move str) -> Msg) {
+    let error = error_for(s, key)
+    v.el("label", class: "font-semibold") { v =>
+        v.attr("for", key)
+        v.text(label)
+    }
+    v.el("input",
+        key: key,
+        id: key,
+        class: "min-h-tap w-full min-w-0 rounded-control border-2 border-muted bg-page px-4 text-lg aria-invalid:border-text",
+    ) { v =>
+        v.attr("type", "text")
+        v.attr("name", key)
+        v.attr("autocomplete", "off")
+        if !error.is_empty() {
+            v.aria(.Invalid(true))
+            v.attr("aria-describedby", "${key}-error")
+        }
+        v.value(value)
+        v.on(web.INPUT) { ev => .Some(send(ev.value.clone())) }
+    }
+}
+
+priv fn draw_error(key: str, error: str, mut v: web.View<Msg>) {
+    if error.is_empty() { return }
+    let id = "${key}-error"
+    v.p(id: id, class: "font-medium") { v => v.text(error) }
+}
+
+pub fn draw(s: State, mut v: web.View<Msg>) {
+    v.form("form", "", { move _f => .Submit }) { v =>
+        v.class("flex flex-1 flex-col gap-8")
+        v.attr("novalidate", "")
+        v.div(class: "flex flex-col gap-2") { v =>
+            draw_field(s, "question", "Question", s.question, mut v) { move t => .Question(move t) }
+            draw_error("question", error_for(s, "question"), mut v)
+        }
+        v.div(class: "flex flex-col gap-5") { v =>
+            for i in 0..s.options.len() {
+                let key = "options.${i}"
+                v.div(class: "flex flex-col gap-2") { v =>
+                    draw_field(s, key, "Option ${i + 1u64}", s.options[i], mut v) { move t => .Label(i, move t) }
+                    draw_error(key, error_for(s, key), mut v)
+                    if s.options.len() > livevote.MIN_OPTIONS {
+                        let name = "Remove option ${i + 1u64}"
+                        v.button("remove.${i}", "Remove", .Remove(i),
+                            label: name,
+                            class: "inline-flex min-h-tap items-center self-start font-medium underline-offset-4 hover:underline")
+                    }
+                }
+            }
+            draw_error("options", error_for(s, "options"), mut v)
+            if s.options.len() < livevote.MAX_OPTIONS {
+                v.button("add", "Add option", .Add,
+                    class: "inline-flex min-h-tap items-center justify-center self-start rounded-control border-2 border-text px-5 font-semibold hover:bg-hover")
+            }
+        }
+        v.div(class: "sticky bottom-0 mt-auto flex flex-col gap-3 bg-page pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))]") { v =>
+            if s.failed {
+                v.p(class: "rounded-control border-2 border-text px-4 py-3 font-medium", role: "alert") { v =>
+                    v.text("The poll wasn't created. Check your connection and try again.")
+                }
+            }
+            v.submit(if s.saving { "Creating poll" } else { "Create poll" },
+                class: "inline-flex min-h-tap items-center justify-center rounded-control bg-lime px-6 text-lg font-semibold text-ink hover:bg-lime-press md:self-start",
+                disabled: s.saving)
+        }
+    }
+}
+
+pub fn app() -> web.App<State, Msg, Props> {
+    web.App.from("create", init, draw, on).listen(listen)
+}

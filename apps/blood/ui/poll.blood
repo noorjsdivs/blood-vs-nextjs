@@ -1,0 +1,261 @@
+/// The poll page: question, status and the live results board.
+namespace livevote.ui.poll
+
+@derive(Eq, Show, Default, web.Wire)
+pub struct Props {
+    pub id: i64 = 0i64
+    pub question: str = ""
+    pub closed: bool = false
+    pub version: i64 = 0i64
+    pub options: Vec<Choice> = []
+    /// Option id of this browser's vote. 0 means none.
+    pub mine: i64 = 0i64
+}
+
+@derive(Eq, Show, web.Wire)
+pub struct Choice {
+    pub id: i64
+    pub label: str
+    pub votes: i64
+}
+
+@derive(Eq, Show, web.Wire)
+pub struct State {
+    pub poll: Props
+    /// The option shown as chosen. Differs from `poll.mine` while a vote is being saved.
+    pub picked: i64
+    /// Option ids, 0 when there is none.
+    pub sending: i64
+    pub waiting: i64
+    pub offline: bool
+    pub error: str
+    pub said: str
+    /// Results changed since the last announcement.
+    pub unsaid: bool
+}
+
+pub enum Msg {
+    Pick(i64)
+    Saved(Result<web.Response, web.NetError>)
+    Live(web.StreamEvent)
+    Say
+}
+
+pub fn init(move p: Props) -> State {
+    let picked = p.mine
+    State { poll: p, picked, sending: 0i64, waiting: 0i64, offline: false, error: "", said: "", unsaid: false }
+}
+
+priv fn total(p: Props) -> i64 {
+    let n: i64 = 0i64
+    for i in 0..p.options.len() { n += p.options[i].votes }
+    n
+}
+
+priv fn label_of(p: Props, id: i64) -> str {
+    for i in 0..p.options.len() {
+        if p.options[i].id == id { return p.options[i].label.clone() }
+    }
+    ""
+}
+
+/// Takes a tally from the server unless we already show a newer one.
+priv fn apply(mut s: State, t: livevote.Tally) {
+    if t.version < s.poll.version { return }
+    if t.version > s.poll.version { s.unsaid = true }
+    s.poll.version = t.version
+    s.poll.closed = t.closed
+    for i in 0..s.poll.options.len() {
+        for j in 0..t.options.len() {
+            if t.options[j].id == s.poll.options[i].id { s.poll.options[i].votes = t.options[j].votes }
+        }
+    }
+}
+
+priv fn send(mut s: State, option: i64, mut c: web.Cmds<Msg>) {
+    s.sending = option
+    let req = web.Request.post_json(livevote.vote_path(s.poll.id), livevote.VoteRequest { option })
+    let _ = c.fetch(req.with_timeout(std.time.seconds(10i64)))
+}
+
+pub fn on(mut s: State, move msg: Msg, mut c: web.Cmds<Msg>) {
+    match move msg {
+        .Pick(id) => {
+            if s.poll.closed { return }
+            s.picked = id
+            s.error = ""
+            if s.sending != 0i64 { s.waiting = id } else { send(mut s, id, mut c) }
+        },
+        .Saved(reply) => {
+            let sent = s.sending
+            s.sending = 0i64
+            match reply {
+                .Ok(r) => {
+                    s.poll.mine = sent
+                    s.said = "You voted for ${label_of(s.poll, sent)}."
+                    if r.json<livevote.Tally>() is .Ok(t) { apply(mut s, t) }
+                },
+                .Err(e) => {
+                    if e is .Status(code, _) && code == 409u16 {
+                        s.poll.closed = true
+                        s.waiting = 0i64
+                        s.error = "This poll has just closed. Your vote wasn't saved."
+                    } else if s.waiting == 0i64 {
+                        s.error = "Your vote wasn't saved. Check your connection and tap the option again."
+                    }
+                },
+            }
+            let next = s.waiting
+            s.waiting = 0i64
+            if next != 0i64 && next != s.poll.mine { send(mut s, next, mut c) } else { s.picked = s.poll.mine }
+        },
+        .Live(ev) => match ev {
+            .Open => s.offline = false,
+            .Event { data, .. } => {
+                s.offline = false
+                if (try { std.json.decode<livevote.Tally>(data)? }) is .Ok(t) { apply(mut s, t) }
+            },
+            .Retrying(_) => s.offline = true,
+            .Stopped(_) => s.offline = true,
+        },
+        .Say => {
+            s.unsaid = false
+            s.said = standing(s.poll)
+        },
+    }
+}
+
+pub fn listen(s: State, mut sub: web.Subs<Msg>) {
+    sub.responses { _id, move r => .Saved(move r) }
+    if !s.poll.closed {
+        sub.events("live", livevote.live_path(s.poll.id), events: ["tally"]) { move ev => .Live(move ev) }
+    }
+    if s.unsaid { sub.after("say", std.time.seconds(10i64), .Say) }
+}
+
+/// "Error leads with 36%. 684 votes."
+priv fn standing(p: Props) -> str {
+    let all = total(p)
+    let top = most(p)
+    let names: Vec<str> = []
+    for i in 0..p.options.len() {
+        if p.options[i].votes == top { names.push(p.options[i].label.clone()) }
+    }
+    let pct = livevote.percent(top, all)
+    if names.len() == 1u64 {
+        "${names[0]} leads with ${pct}%. ${livevote.votes_text(all)}."
+    } else {
+        "${std.text.join(names, ", ")} are tied with ${pct}%. ${livevote.votes_text(all)}."
+    }
+}
+
+priv fn most(p: Props) -> i64 {
+    let top: i64 = 0i64
+    for i in 0..p.options.len() {
+        if p.options[i].votes > top { top = p.options[i].votes }
+    }
+    top
+}
+
+priv fn hint(s: State, all: i64) -> str {
+    let mine = label_of(s.poll, s.poll.mine)
+    if s.poll.closed {
+        return if mine.is_empty() { "Voting has ended." } else { "You voted for ${mine}." }
+    }
+    if s.offline { return "The connection dropped. Results will update when it returns." }
+    if !mine.is_empty() { return "You voted for ${mine}. Tap another option to change it." }
+    if all == 0i64 { "No votes yet. Tap an option to cast the first one." } else { "Tap an option to vote." }
+}
+
+priv fn question_class(q: str) -> str {
+    let n = livevote.count_chars(q)
+    if n <= 40u64 {
+        "font-display text-question font-bold text-balance wrap-break-word"
+    } else if n <= 90u64 {
+        "font-display text-question-md font-bold text-balance wrap-break-word"
+    } else {
+        "font-display text-question-sm font-bold text-balance wrap-break-word"
+    }
+}
+
+priv fn draw_option(s: State, o: Choice, all: i64, top: i64, tied: bool, mut v: web.View<Msg>) {
+    let leads = all > 0i64 && o.votes == top
+    let mine = s.picked == o.id
+    let key = "${o.id}"
+    v.li(class: "flex flex-1 flex-col lg:max-h-48") { v =>
+        v.el("button",
+            key: key,
+            class: "board-row group flex flex-1 flex-col gap-2 rounded-control text-left enabled:hover:bg-hover",
+            disabled: s.poll.closed,
+        ) { v =>
+            v.attr("type", "button")
+            v.aria(.Pressed(mine))
+            if leads { v.attr("data-lead", "") }
+            v.attr("style", "--share:${livevote.share(o.votes, all)}")
+            v.on_click(.Pick(o.id))
+            v.span(class: "flex w-full items-center gap-3") { v =>
+                if !s.poll.closed || mine {
+                    v.span(class: "inline-flex size-6 shrink-0 items-center justify-center rounded-full border-2 border-muted group-aria-pressed:border-text group-aria-pressed:bg-text group-aria-pressed:text-page") { v =>
+                        if mine {
+                            v.el("svg", class: "size-4", decorative: true) { v =>
+                                v.attr("viewBox", "0 0 16 16")
+                                v.attr("fill", "none")
+                                v.attr("stroke", "currentColor")
+                                v.attr("stroke-width", "2.5")
+                                v.el("path") { v => v.attr("d", "m3 8.5 3.2 3.2L13 5") }
+                            }
+                        }
+                    }
+                }
+                v.span(class: "mr-auto min-w-0 text-lg font-semibold wrap-break-word") { v => v.text(o.label) }
+                if leads {
+                    v.span(class: "shrink-0 rounded-control bg-lime px-2 text-sm font-semibold text-ink") { v =>
+                        v.text(if tied { "Tied" } else if s.poll.closed { "Winner" } else { "Leading" })
+                    }
+                }
+                v.span(class: "shrink-0 text-sm text-muted tabular-nums") { v => v.text(livevote.votes_text(o.votes)) }
+            }
+            v.span(class: "board-track w-full") { v =>
+                v.span(class: "board-slab") { _v => () }
+                v.span(class: "board-fill") { _v => () }
+                v.span(class: "board-figure") { v => v.text("${livevote.percent(o.votes, all)}%") }
+            }
+        }
+    }
+}
+
+pub fn draw(s: State, mut v: web.View<Msg>) {
+    let all = total(s.poll)
+    let top = most(s.poll)
+    let leaders: u64 = 0u64
+    for i in 0..s.poll.options.len() {
+        if s.poll.options[i].votes == top { leaders += 1u64 }
+    }
+    v.div(class: "flex flex-col gap-5 lg:col-span-5 lg:justify-between") { v =>
+        v.h1(class: question_class(s.poll.question)) { v => v.text(s.poll.question) }
+        v.div(class: "flex flex-col gap-1") { v =>
+            v.p(class: "flex items-center gap-3 text-lg font-semibold tabular-nums") { v =>
+                let live = !s.poll.closed && !s.offline
+                v.span(class: if live { "size-3 shrink-0 rounded-full border-2 border-text bg-text" } else { "size-3 shrink-0 rounded-full border-2 border-text" }) { _v => () }
+                v.span { v => v.text(if s.poll.closed { "Closed" } else if s.offline { "Reconnecting" } else { "Live" }) }
+                v.span { v => v.text(livevote.votes_text(all)) }
+            }
+            v.p(class: "max-w-prose text-muted") { v => v.text(hint(s, all)) }
+            if !s.error.is_empty() {
+                v.p(class: "mt-3 max-w-prose rounded-control border-2 border-text px-4 py-3 font-medium", role: "alert") { v => v.text(s.error) }
+            }
+            v.p(class: "sr-only", role: "status") { v => v.text(s.said) }
+        }
+    }
+    v.div(class: "flex flex-col lg:col-span-7") { v =>
+        v.ul(class: "flex flex-1 flex-col gap-5 lg:gap-6") { v =>
+            for i in 0..s.poll.options.len() {
+                draw_option(s, s.poll.options[i], all, top, leaders > 1u64, mut v)
+            }
+        }
+    }
+}
+
+pub fn app() -> web.App<State, Msg, Props> {
+    web.App.from("poll", init, draw, on).listen(listen)
+}

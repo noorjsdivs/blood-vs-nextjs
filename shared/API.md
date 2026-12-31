@@ -81,7 +81,7 @@ Rows left blank are skipped. The same rules run in the browser and on the server
 
 ## GET /api/polls/{id}/live
 
-Server-Sent Events, `Content-Type: text/event-stream`, `Cache-Control: no-store`. Unknown poll: 404.
+Server-Sent Events, `Content-Type: text/event-stream`, `Cache-Control: no-cache`. Unknown poll: 404.
 
 ```
 event: tally

@@ -64,7 +64,7 @@ const page = (p, theme) => {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${p.question}</title><link rel="preload" href="/fonts/archivo-narrow.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/preview.css"></head>
 <body><a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-10 focus:bg-text focus:px-4 focus:py-3 focus:text-page">Skip to content</a><div ${theme === "system" ? "" : `data-theme="${theme}"`} class="flex min-h-dvh flex-col">${header()}
-<main id="content" class="mx-auto grid w-full max-w-page flex-1 grid-rows-[auto_1fr] gap-8 px-gutter pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] md:gap-12 md:pt-8 lg:grid-cols-12 lg:grid-rows-1 lg:gap-gutter lg:pb-gutter">
+<main id="content" class="mx-auto grid w-full max-w-page flex-1 grid-cols-1 grid-rows-[auto_1fr] gap-8 px-gutter pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] md:gap-12 md:pt-8 lg:grid-cols-12 lg:grid-rows-1 lg:gap-gutter lg:pb-gutter">
   <div class="flex flex-col gap-5 lg:col-span-5 lg:justify-between">
     <h1 class="font-display ${size} font-bold text-balance wrap-break-word">${p.question}</h1>
     <div class="flex flex-col gap-1">

@@ -1,0 +1,117 @@
+/// All database work. Tables are in shared/schema.sql.
+namespace livevote.server
+
+@derive(sql.Row)
+pub struct PollRow {
+    pub id: i64
+    pub question: str
+    pub closed: bool
+    pub version: i64
+}
+
+@derive(sql.Row)
+pub struct ListRow {
+    pub id: i64
+    pub question: str
+    pub closed: bool
+    pub votes: i64
+}
+
+@derive(sql.Row)
+pub struct ChoiceRow {
+    pub id: i64
+    pub label: str
+    pub votes: i64
+}
+
+pub enum VoteResult {
+    Saved(livevote.Tally, bool)
+    NoPoll
+    Closed
+    BadOption
+}
+
+priv const COUNTS: str = "SELECT o.id AS id, o.label AS label, count(v.voter) AS votes FROM options o LEFT JOIN votes v ON v.option_id = o.id WHERE o.poll_id = ? GROUP BY o.id ORDER BY o.position"
+
+/// Builds a query for use inside a transaction from text with `?` placeholders.
+priv fn query(text: str, params: [sql.Val]) -> sql.Query {
+    let b = sql.begin(params.len(), text.len())
+    let parts = text.split("?")
+    for i in 0..parts.len() {
+        b.lit(parts[i].clone())
+        if i < params.len() { b.push_val(params[i].clone()) }
+    }
+    b.finish()
+}
+
+/// Creates and fills a new database. An existing one is left alone.
+pub fn init_db(root: str) needs { sql.Db, std.sys.Fs } fails { sql.Error, std.sys.IoError, std.Malformed } {
+    let tables = sql.scalar<i64>("SELECT count(*) AS n FROM sqlite_master WHERE type = 'table' AND name = 'polls'", [])?
+    if tables > 0i64 { return }
+    sql.exec_script(std.sys.Fs.read_text("${root}/schema.sql")?)?
+    sql.exec_script(std.sys.Fs.read_text("${root}/seed.sql")?)?
+}
+
+pub fn list_polls() -> Vec<ListRow> needs { sql.Db } fails { sql.Error } {
+    sql.query_as<ListRow>("SELECT p.id AS id, p.question AS question, p.closed AS closed, count(v.voter) AS votes FROM polls p LEFT JOIN votes v ON v.poll_id = p.id GROUP BY p.id ORDER BY p.id DESC", [])?
+}
+
+/// Everything the poll page needs, read in one transaction so the numbers agree.
+pub fn load_poll(id: i64, voter: str) -> Option<livevote.ui.poll.Props> needs { sql.Db } fails { sql.Error } {
+    sql.tx { mut tx =>
+        let found = tx.query_opt<PollRow>(query("SELECT id, question, closed, version FROM polls WHERE id = ?", [sql.int(id)]))?
+        let .Some(p) = found else { return .None }
+        let rows = tx.query_as<ChoiceRow>(query(COUNTS, [sql.int(id)]))?
+        let mine = tx.scalar_opt<i64>(query("SELECT option_id FROM votes WHERE poll_id = ? AND voter = ?", [sql.int(id), sql.text(voter)]))?
+        let options: Vec<livevote.ui.poll.Choice> = []
+        for r in move rows { options.push(.{ id: r.id, label: r.label.clone(), votes: r.votes }) }
+        .Some(livevote.ui.poll.Props { id, question: p.question.clone(), closed: p.closed, version: p.version, options, mine: mine ?? 0i64 })
+    }?
+}
+
+priv fn tally_tx(tx: sql.Tx, p: PollRow) -> livevote.Tally needs { sql.Db } fails { sql.Error } {
+    let rows = tx.query_as<ChoiceRow>(query(COUNTS, [sql.int(p.id)]))?
+    let options: Vec<livevote.Count> = []
+    let total: i64 = 0i64
+    for r in move rows {
+        total += r.votes
+        options.push(.{ id: r.id, votes: r.votes })
+    }
+    .{ id: p.id, version: p.version, closed: p.closed, total, options }
+}
+
+pub fn load_tally(id: i64) -> Option<livevote.Tally> needs { sql.Db } fails { sql.Error } {
+    sql.tx { mut tx =>
+        let found = tx.query_opt<PollRow>(query("SELECT id, question, closed, version FROM polls WHERE id = ?", [sql.int(id)]))?
+        let .Some(p) = found else { return .None }
+        .Some(tally_tx(tx, p)?)
+    }?
+}
+
+/// Checks, saves and counts in one write transaction, so no vote can be lost.
+pub fn save_vote(id: i64, option: i64, voter: str, now: i64) -> VoteResult needs { sql.Db } fails { sql.Error } {
+    sql.tx_write { mut tx =>
+        let found = tx.query_opt<PollRow>(query("SELECT id, question, closed, version FROM polls WHERE id = ?", [sql.int(id)]))?
+        let .Some(p) = found else { return .NoPoll }
+        if p.closed { return .Closed }
+        let ours = tx.scalar<i64>(query("SELECT count(*) AS n FROM options WHERE id = ? AND poll_id = ?", [sql.int(option), sql.int(id)]))?
+        if ours == 0i64 { return .BadOption }
+        let before = tx.scalar_opt<i64>(query("SELECT option_id FROM votes WHERE poll_id = ? AND voter = ?", [sql.int(id), sql.text(voter)]))?
+        if before is .Some(b) && b == option { return .Saved(tally_tx(tx, p)?, false) }
+        let _ = tx.exec(query("INSERT INTO votes (poll_id, voter, option_id, voted_at) VALUES (?, ?, ?, ?) ON CONFLICT (poll_id, voter) DO UPDATE SET option_id = excluded.option_id, voted_at = excluded.voted_at", [sql.int(id), sql.text(voter), sql.int(option), sql.int(now)]))?
+        let _ = tx.exec(query("UPDATE polls SET version = version + 1 WHERE id = ?", [sql.int(id)]))?
+        p.version += 1i64
+        .Saved(tally_tx(tx, p)?, true)
+    }?
+}
+
+/// `poll` must already be validated and cleaned.
+pub fn save_poll(poll: livevote.NewPoll, now: i64) -> i64 needs { sql.Db } fails { sql.Error } {
+    sql.tx_write { mut tx =>
+        let id = tx.scalar<i64>(query("INSERT INTO polls (question, created_at) VALUES (?, ?) RETURNING id", [sql.text(poll.question), sql.int(now)]))?
+        for i in 0..poll.options.len() {
+            let _ = tx.exec(query("INSERT INTO options (poll_id, position, label) VALUES (?, ?, ?)", [sql.int(id), sql.int(i.to_i64()), sql.text(poll.options[i])]))?
+        }
+        id
+    }?
+}

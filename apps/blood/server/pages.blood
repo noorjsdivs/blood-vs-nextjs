@@ -1,0 +1,157 @@
+/// Server-rendered pages.
+namespace livevote.server
+
+pub struct Look {
+    /// "dark", "light" or "" to follow the system.
+    pub theme: str
+    pub gzip: bool
+}
+
+priv const LINK: str = "inline-flex min-h-tap items-center font-medium underline-offset-4 hover:underline"
+priv const MAIN_BUTTON: str = "inline-flex min-h-tap items-center justify-center rounded-control bg-lime px-6 text-lg font-semibold text-ink hover:bg-lime-press"
+
+priv fn head(title: str, island: str) -> web.Head needs { Site } {
+    let h = web.Head {
+        title,
+        viewport: "width=device-width, initial-scale=1, viewport-fit=cover",
+        styles: [Site.asset("app.css")],
+        preload_fonts: ["/fonts/archivo-narrow.woff2"],
+    }
+    if !island.is_empty() {
+        h.preload = island
+        h.more.push(web.Head.Tag.script(web.runtime.boot_url("/assets", !Site.dev())))
+        if Site.dev() { h.more.push(web.Head.Tag.script("/__bw_dev/blood-dev.js", true)) }
+    }
+    h
+}
+
+priv fn icon(paths: str, mut v: web.View<()>) {
+    v.el("svg", class: "size-6", decorative: true) { v =>
+        v.attr("viewBox", "0 0 24 24")
+        v.attr("fill", "none")
+        v.attr("stroke", "currentColor")
+        v.attr("stroke-width", "2")
+        v.attr("stroke-linecap", "round")
+        v.attr("stroke-linejoin", "round")
+        v.el("path") { v => v.attr("d", paths) }
+    }
+}
+
+priv fn theme_button(value: str, label: str, class: str, paths: str, mut v: web.View<()>) {
+    v.el("button", class: class, label: label) { v =>
+        v.attr("type", "submit")
+        v.attr("name", "theme")
+        v.attr("value", value)
+        icon(paths, mut v)
+    }
+}
+
+/// Skip link, theme wrapper and header around every page.
+priv fn shell(look: Look, mut v: web.View<()>, body: (mut web.View<()>) -> ()) {
+    v.link("#content", class: "sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-10 focus:bg-text focus:px-4 focus:py-3 focus:text-page") { v => v.text("Skip to content") }
+    v.div(class: "flex min-h-dvh flex-col") { v =>
+        if !look.theme.is_empty() { v.attr("data-theme", look.theme) }
+        v.header(class: "mx-auto flex w-full max-w-page items-center gap-5 px-gutter py-2 md:gap-8 md:py-4") { v =>
+            v.link("/", class: "mr-auto inline-flex min-h-tap items-center font-display text-title font-bold tracking-tight") { v => v.text("LiveVote") }
+            v.nav(class: "flex items-center gap-5 md:gap-8", label: "Main") { v =>
+                v.link("/", class: "hidden min-h-tap items-center font-medium underline-offset-4 hover:underline md:inline-flex") { v => v.text("Polls") }
+                v.link("/new", class: LINK) { v => v.text("New poll") }
+                v.link("/about", class: LINK) { v => v.text("About") }
+            }
+            v.el("form", class: "-mr-3 flex") { v =>
+                v.attr("method", "post")
+                v.attr("action", "/theme")
+                theme_button("light", "Use light theme", "hidden size-tap items-center justify-center rounded-control hover:bg-hover dark:inline-flex", "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4", mut v)
+                theme_button("dark", "Use dark theme", "inline-flex size-tap items-center justify-center rounded-control hover:bg-hover dark:hidden", "M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z", mut v)
+            }
+        }
+        body(mut v)
+    }
+}
+
+pub fn home_page(look: Look, polls: Vec<ListRow>) -> http.Response needs { Site } {
+    web.http.page(head("LiveVote", ""), .Static, look.gzip) { v =>
+        shell(look, mut v) { v =>
+            v.main(id: "content", tab: .Skip, class: "mx-auto flex w-full max-w-page flex-1 flex-col gap-8 px-gutter pt-4 pb-gutter outline-none md:gap-12 md:pt-8") { v =>
+                v.div(class: "flex flex-wrap items-center justify-between gap-4") { v =>
+                    v.h1(class: "font-display text-question-md font-bold") { v => v.text("Polls") }
+                    v.link("/new", class: MAIN_BUTTON) { v => v.text("New poll") }
+                }
+                if polls.is_empty() {
+                    v.div(class: "flex flex-col gap-1") { v =>
+                        v.p(class: "text-lg font-semibold") { v => v.text("No polls yet.") }
+                        v.p(class: "text-muted") { v => v.text("Create the first one.") }
+                    }
+                }
+                v.ul(class: "grid gap-x-gutter md:grid-cols-2") { v =>
+                    for i in 0..polls.len() { list_item(polls[i], mut v) }
+                }
+            }
+        }
+    }
+}
+
+priv fn list_item(p: ListRow, mut v: web.View<()>) {
+    v.li(class: "@container flex border-t-2 border-rule") { v =>
+        v.link("/p/${p.id}", class: "group flex min-w-0 flex-1 flex-col justify-between gap-5 py-5 @card:gap-8 @card:py-8") { v =>
+            v.span(class: "font-display text-title font-bold text-balance underline-offset-4 wrap-break-word group-hover:underline @card:text-question-sm") { v => v.text(p.question) }
+            v.span(class: "flex items-center gap-3 text-lg font-semibold tabular-nums") { v =>
+                v.span(class: if p.closed { "size-3 shrink-0 rounded-full border-2 border-text" } else { "size-3 shrink-0 rounded-full border-2 border-text bg-text" }) { _v => () }
+                v.span { v => v.text(if p.closed { "Closed" } else { "Open" }) }
+                v.span { v => v.text(livevote.votes_text(p.votes)) }
+            }
+        }
+    }
+}
+
+pub fn poll_page(look: Look, move p: livevote.ui.poll.Props) -> http.Response needs { Site } {
+    let wasm = Site.asset("poll.wasm")
+    web.http.page(head("${p.question} | LiveVote", wasm), .Island, look.gzip) { v =>
+        shell(look, mut v) { v =>
+            v.main(id: "content", tab: .Skip, class: "flex flex-1 flex-col outline-none") { v =>
+                v.mount(livevote.ui.poll.app().with(p.clone()), src: wasm,
+                    class: "mx-auto grid w-full max-w-page flex-1 grid-cols-1 grid-rows-[auto_1fr] gap-8 px-gutter pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] md:gap-12 md:pt-8 lg:grid-cols-12 lg:grid-rows-1 lg:gap-gutter lg:pb-gutter")
+            }
+        }
+    }
+}
+
+pub fn new_page(look: Look) -> http.Response needs { Site } {
+    let wasm = Site.asset("create.wasm")
+    web.http.page(head("New poll | LiveVote", wasm), .Island, look.gzip) { v =>
+        shell(look, mut v) { v =>
+            v.main(id: "content", tab: .Skip, class: "mx-auto flex w-full max-w-page flex-1 flex-col gap-8 px-gutter pt-4 outline-none md:pt-8") { v =>
+                v.h1(class: "font-display text-question-md font-bold") { v => v.text("New poll") }
+                v.mount(livevote.ui.create.app().with(livevote.ui.create.Props {}), src: wasm, class: "flex w-full max-w-prose flex-1 flex-col")
+            }
+        }
+    }
+}
+
+pub fn about_page(look: Look) -> http.Response needs { Site } {
+    web.http.page(head("About | LiveVote", ""), .Static, look.gzip) { v =>
+        shell(look, mut v) { v =>
+            v.main(id: "content", tab: .Skip, class: "mx-auto flex w-full max-w-page flex-1 flex-col gap-8 px-gutter pt-4 pb-gutter outline-none md:pt-8") { v =>
+                v.h1(class: "font-display text-question-md font-bold") { v => v.text("About LiveVote") }
+                v.div(class: "flex max-w-prose flex-col gap-5 text-lg") { v =>
+                    v.p { v => v.text("LiveVote is a small voting app. Ask a question, share the page and watch the votes come in.") }
+                    v.p { v => v.text("Each browser gets one vote per poll, remembered with a cookie. Vote again to change it.") }
+                    v.p { v => v.text("The same app was built twice, once with Blood and once with Next.js. This one is Blood.") }
+                    v.p { v => v.text("This page has no live data. It shows what each one sends for a page that only needs text.") }
+                }
+            }
+        }
+    }
+}
+
+pub fn missing_page(look: Look) -> http.Response needs { Site } {
+    let markup = web.page_bytes(head("Not found | LiveVote", "")) { v =>
+        shell(look, mut v) { v =>
+            v.main(id: "content", tab: .Skip, class: "mx-auto flex w-full max-w-page flex-1 flex-col items-start gap-8 px-gutter pt-4 pb-gutter outline-none md:pt-8") { v =>
+                v.h1(class: "font-display text-question-md font-bold text-balance") { v => v.text("This page doesn't exist.") }
+                v.link("/", class: MAIN_BUTTON) { v => v.text("See all polls") }
+            }
+        }
+    }
+    web.http.html_bytes_response(404u16, move markup, .Static, look.gzip)
+}
