@@ -8,7 +8,7 @@ An app is named as better only when its worst run beats the other app's best run
 
 - **Blood wins** on download size, server memory, deploy size, how soon the poll page reacts to taps on 4G, and how fast a vote
   reaches another window. Its `/about` page has no JavaScript at all.
-- **Next.js wins** on hot reload of code, lines of code, and how soon the poll page's text is visible on 4G.
+- **Next.js wins** on clean build time, hot reload of code, lines of code, and how soon the poll page's text is visible on slow 4G.
 - **No real difference** in CSS size, CSS hot reload, how soon `/about` is visible, or how the apps look.
 
 **Read this first: the Mac was busy.** Other work was running the whole time (speech generation, a browser and more), and the plan
@@ -112,10 +112,13 @@ next load in both.
 "Clean" means no output and no compiler cache, with packages already downloaded. The Next.js folder also needs Node.js on the
 server. Blood's folder needs nothing else. The image library is `sharp`: Next.js adds it by itself, and this app never uses it.
 
+Blood's clean builds fell into two groups, five at 45 to 63 seconds and five at 200 to 305, so the median sits in a gap where no
+build landed. We don't know why; the busy Mac is the likely reason. Next.js won every run.
+
 <!-- build -->
 | | Blood | Next.js | Better |
 |---|---|---|---|
-| Clean build, empty compiler cache | not measured | not measured | |
+| Clean build, empty compiler cache | 131.3 s (44.8 s to 304.4 s) | 10.8 s (4.8 s to 16.1 s) | Next.js |
 | Repeat build, caches kept | 11.5 s (8.3 s to 38.0 s) | 8.6 s (4.8 s to 22.0 s) | Too close to call |
 | Deploy folder | 7.0 MB | 34.4 MB | Blood |
 | Deploy folder without Next.js's image library | 7.0 MB | 15.0 MB | Blood |
@@ -170,12 +173,14 @@ Apple M4 Pro, 14 cores, 48 GB memory, macOS 27.2.1, Node.js v26.12.1, Google Chr
 | lcp | 2026-12-31 16:56 UTC | 37.4 | 43.0 | 10 |
 | memory | 2026-12-31 16:33 UTC | 13.5 | 33.6 | 10 |
 | reload | 2026-12-31 16:29 UTC | 11.8 | 21.8 | 10 |
+| build-clean | 2026-12-31 17:35 UTC | 59.0 | 42.9 | 10 |
 | build-repeat | 2026-12-31 16:50 UTC | 32.7 | 44.6 | 10 |
 | latency | 2026-12-31 16:45 UTC | 30.6 | 29.7 | 10 |
 | burst | 2026-12-31 16:46 UTC | 28.7 | 32.8 | 10 |
 <!-- /machine -->
 
-Sizes, memory and the other tests ran one at a time, never together. "Load" is the average number of programs wanting to run; above
+The tests ran one at a time, never together. During the second half of the clean builds, both finished apps were also running so
+they could be tried by hand. "Load" is the average number of programs wanting to run; above
 14 on this Mac, they have to wait for each other.
 
 ## What this does NOT prove

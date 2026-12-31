@@ -66,7 +66,7 @@ node compare.ts
 
 ## Measure
 
-Close other apps and plug the Mac in. This takes about 10 minutes, or 45 with `--all`, which adds the 10 clean builds.
+Close other apps and plug the Mac in. This takes about 10 minutes, or up to an hour with `--all`, which adds the 10 clean builds.
 
 ```sh
 bench/run.sh

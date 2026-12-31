@@ -1,7 +1,7 @@
 #!/bin/sh
 # Runs every measurement, one at a time. Close other apps first and plug the Mac in.
 #   bench/run.sh          about 10 minutes
-#   bench/run.sh --all    also the 10 clean builds, about 40 minutes
+#   bench/run.sh --all    also the 10 clean builds, up to an hour
 set -eu
 cd "$(dirname "$0")/.."
 (cd apps/blood && ./build.sh >/dev/null)

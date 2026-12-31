@@ -50,7 +50,7 @@ Claude wrote the code, so these times say little about how long a person would n
 | Packages needed written permission to watch files | Surprise | Blood printed the two lines to add to `workspace.blood` | <1 min |
 | `if port_file { write()? }` was refused: the server's socket could leak on that path | Good surprise | Handle the error. It was a real, if small, leak | <1 min |
 | Hot reload doesn't refresh the page after a change to server-rendered text | Missing feature | Reload by hand | - |
-| A build with empty caches took 170 s. The next one took 8 s | Surprise | None. It compiles the framework and standard library from source | - |
+| A build with empty caches took 170 s. The next one took 8 s. Later, ten clean builds took 45 to 304 s | Surprise | None. It compiles the framework and standard library from source | - |
 | 3 lint warnings (`silent_catch`) left: they answer a bad request with 400 or 500 | Known | Harmless here | - |
 
 ## Phase 3: The Next.js app (31 Dec 2026)
@@ -76,14 +76,16 @@ First file at 22:07, all tests passing about 6 minutes later.
 |---|---|---|---|
 | 200 votes on 200 new connections: Next.js sometimes had one refused under heavy load. Blood didn't | macOS lets 128 connections wait, and one busy thread can be too slow to pick them up | Voters now connect first, then vote at the same moment. Refused connections are measured on their own | ~4 min |
 | The closed-poll test failed on Next.js | My mistake in the test | It closed the poll before the page's live stream had answered. It now waits for the answer | ~2 min |
-| 143 of 144 screenshot pairs matched exactly at the first try | Good surprise | One shared `theme.css` pays off. The last one was 8 pixels and didn't come back | - |
+| 143 of 144 screenshot pairs matched exactly at the first try | Good surprise | One shared `theme.css` pays off. The last one was 8 faint pixels. Comparing Blood with itself shows the same, so it is Chrome's drawing | - |
 
 ## Phase 5: Measuring (31 Dec 2026)
 
 | What happened | Type | Fix | Cost |
 |---|---|---|---|
-| The Mac was busy with other work the whole time, load up to 40 on 14 cores | Not ideal | Every result saves the load. Times should be repeated on a quiet Mac | - |
+| The Mac was busy with other work the whole time, load up to 60 on 14 cores | Not ideal | Every result saves the load. Times should be repeated on a quiet Mac | - |
 | The first "reacts to taps" numbers were about minus 1.8 trillion ms | My mistake: a time that wasn't set yet | Use Chrome's own clock for both moments, and run it again | ~4 min |
 | Next.js shows the poll page's text a little sooner on slow 4G, but reacts to taps later | Surprise | Both are in RESULTS.md. One number alone would mislead | - |
 | 200 new connections at once: Next.js refused some on the busy Mac, none in an earlier, calmer run | Surprise | Reported as it is | - |
 | Stopping Blood's hot reload tool during a rebuild left it running for a few more seconds | Surprise | It finished and stopped by itself | <1 min |
+| My first fresh-clone check wasn't one: the folder name was taken, so everything ran in the main repo | My mistake | Did it again in a new folder, stopping at the first error. 62 of 62 tests passed there | ~3 min |
+| My first "Blood against itself" run still compared Blood with Next.js | My mistake: the edit to the script didn't apply | Checked the edit, then ran it again | ~3 min |

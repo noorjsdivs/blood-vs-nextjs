@@ -1,0 +1,149 @@
+{
+ "about": "clean production build in seconds, and deploy folder in KB (Node.js itself not included).",
+ "date": "2026-12-31T17:35:30.427Z",
+ "machine": {
+  "cpu": "Apple M4 Pro",
+  "cores": 14,
+  "memoryGB": 48,
+  "macOS": "27.2.1",
+  "kernel": "27.2.0",
+  "node": "v26.12.1",
+  "chrome": "Google Chrome 159.0.8154.113",
+  "power": "Now drawing from 'AC Power'",
+  "loadAverageBefore": 58.9580078125,
+  "loadAverageAfter": 42.91455078125,
+  "openApps": 6
+ },
+ "rows": [
+  {
+   "app": "blood",
+   "run": 1,
+   "seconds": 62.519048083,
+   "deployKB": 6820
+  },
+  {
+   "app": "next",
+   "run": 1,
+   "seconds": 12.696584917000008,
+   "deployKB": 33612,
+   "sharpKB": 18919
+  },
+  {
+   "app": "next",
+   "run": 2,
+   "seconds": 10.674373875000004,
+   "deployKB": 33612,
+   "sharpKB": 18919
+  },
+  {
+   "app": "blood",
+   "run": 2,
+   "seconds": 294.95518008299996,
+   "deployKB": 6820
+  },
+  {
+   "app": "blood",
+   "run": 3,
+   "seconds": 62.12893183299998,
+   "deployKB": 6820
+  },
+  {
+   "app": "next",
+   "run": 3,
+   "seconds": 10.84076191599999,
+   "deployKB": 33612,
+   "sharpKB": 18919
+  },
+  {
+   "app": "next",
+   "run": 4,
+   "seconds": 11.366614124999964,
+   "deployKB": 33612,
+   "sharpKB": 18919
+  },
+  {
+   "app": "blood",
+   "run": 4,
+   "seconds": 304.36639187500003,
+   "deployKB": 6820
+  },
+  {
+   "app": "blood",
+   "run": 5,
+   "seconds": 263.851257083,
+   "deployKB": 6820
+  },
+  {
+   "app": "next",
+   "run": 5,
+   "seconds": 16.102074709000068,
+   "deployKB": 33612,
+   "sharpKB": 18919
+  },
+  {
+   "app": "next",
+   "run": 6,
+   "seconds": 14.825825667000142,
+   "deployKB": 33612,
+   "sharpKB": 18919
+  },
+  {
+   "app": "blood",
+   "run": 6,
+   "seconds": 240.01495429200003,
+   "deployKB": 6820
+  },
+  {
+   "app": "blood",
+   "run": 7,
+   "seconds": 50.41576887500007,
+   "deployKB": 6820
+  },
+  {
+   "app": "next",
+   "run": 7,
+   "seconds": 7.194928000000073,
+   "deployKB": 33612,
+   "sharpKB": 18919
+  },
+  {
+   "app": "next",
+   "run": 8,
+   "seconds": 6.002987583999988,
+   "deployKB": 33612,
+   "sharpKB": 18919
+  },
+  {
+   "app": "blood",
+   "run": 8,
+   "seconds": 44.81382150000008,
+   "deployKB": 6820
+  },
+  {
+   "app": "blood",
+   "run": 9,
+   "seconds": 45.719551124999995,
+   "deployKB": 6820
+  },
+  {
+   "app": "next",
+   "run": 9,
+   "seconds": 4.849934124999913,
+   "deployKB": 33612,
+   "sharpKB": 18919
+  },
+  {
+   "app": "next",
+   "run": 10,
+   "seconds": 6.895555042000022,
+   "deployKB": 33612,
+   "sharpKB": 18919
+  },
+  {
+   "app": "blood",
+   "run": 10,
+   "seconds": 200.17646295800014,
+   "deployKB": 6820
+  }
+ ]
+}
