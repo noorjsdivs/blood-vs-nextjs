@@ -1,0 +1,64 @@
+/*
+ * What the sneaker store adds to ../../shared/theme.css. Both apps import the two files in this order:
+ *
+ *   @import "tailwindcss" source(none);
+ *   @import "../../shared/theme.css";
+ *   @import "../shared/store.css";
+ */
+
+@theme {
+  /* The backdrop each shoe is shown on. Color comes from the products. The interface stays black, white and lime. */
+  --color-switchback: #8ecbff;
+  --color-paperboy: #ff6a57;
+  --color-nightbus: #ffb347;
+  --color-lowtide: #ffb3c7;
+
+  /* By window height, so the whole drop fits one screen on a phone and in a recording */
+  --text-count: clamp(3.5rem, 19dvh - 3.5rem, 9rem);
+  --text-count--line-height: 0.8;
+  --text-count--letter-spacing: -0.035em;
+  --text-name: clamp(2.5rem, 1.6rem + 3.6vw, 6rem);
+  --text-name--line-height: 0.92;
+  --text-name--letter-spacing: -0.025em;
+  /* Two columns start here: half of a 1440 screen is 720 */
+  --breakpoint-sm: 40rem;
+  --container-shoe: clamp(11rem, 60dvh - 13.75rem, 18rem);
+  --spacing-box: clamp(0.4rem, 2.6dvh - 0.5rem, 1.5rem);
+}
+
+/* ---- The stock wall ----
+ * One column per size, one box per pair. A sold box leaves its outline behind. Lime marks the size you picked.
+ * Put data-sold on a box when its pair is sold. Only transform and opacity move.
+ */
+@utility stack {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+}
+
+@utility box {
+  position: relative;
+  height: var(--spacing-box);
+  outline: 1px solid var(--rule);
+  outline-offset: -1px;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    /* The lid is the top third */
+    background: linear-gradient(rgb(0 0 0 / 0.22), rgb(0 0 0 / 0.22)) top / 100% 34% no-repeat, var(--box, var(--bar));
+    transition: transform 300ms var(--ease-board), opacity 300ms var(--ease-board), background-color 150ms;
+  }
+  &[data-sold]::before {
+    opacity: 0;
+    transform: translateY(-120%);
+  }
+}
+
+/* The column of the picked size. `size` is the label around a radio button and its stack. */
+@utility size {
+  &:hover:not(:has(:disabled)) { --box: var(--text); }
+  &:has(:checked) { --box: var(--color-lime); }
+  &:has(:disabled) { cursor: not-allowed; }
+  &:has(:focus-visible) { outline: 3px solid var(--text); outline-offset: 2px; }
+}

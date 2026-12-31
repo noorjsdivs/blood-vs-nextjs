@@ -1,0 +1,105 @@
+# Hundred: specification
+
+A sneaker store that sells 100 pairs of each shoe, built twice. Someone using it must not be able to tell which one is open.
+If the two apps differ, this file decides which is right. HTTP details are in [API.md](API.md).
+
+The [LiveVote rules](../../shared/SPEC.md) for the theme button, accessibility and layout apply here too. This file only lists what is new.
+
+## Folders
+
+| Folder | What |
+|---|---|
+| `shared/` | `store.css`, shoes, `schema.sql`, `seed.sql`, this file. The base theme and fonts come from `../shared` |
+| `design/` | Preview pages. The class names in `design/render.mjs` are the reference markup |
+| `blood/`, `next/` | The two stores |
+| `stage/` | The side-by-side page and the crowd. Ours, not part of either app, never counted in the results |
+| `tests/`, `bench/` | One test suite and one set of measurements for both |
+
+## Rules for both
+
+- Pages arrive with real stock in the HTML. No spinner, no placeholder.
+- **Buying is a plain HTML form.** It works before any code has loaded, and with code turned off. The code only makes the stock live.
+- Never sell pair 101. Stock and order are saved in one database transaction.
+- One pair per browser per drop, using a cookie. Trying again shows the pair you already have.
+- Stock changes are sent with Server-Sent Events, grouped so that a window gets at most one message every 50 ms.
+- Each app is one server process. SQLite settings are the ones LiveVote uses.
+- Blood: no JavaScript written by us. Next.js: Server Components by default, one small client component for the live part.
+- Prices are whole dollars. This is a demo: no payment page, no address, nothing ships, and the page says so.
+
+## Color
+
+The interface is black, white and lime. **Lime means yours:** the size you picked, the Buy button, and the label of the pair you bought.
+All other color comes from the shoes and the backdrop each one is shown on. Backdrops are the same in both themes.
+
+## Home `/`
+
+Heading: "100 pairs of each shoe. No second run." The open drop is large, the others small. The whole block is one link.
+Under each shoe: "63 pairs left", "Sold out", or the text in `opens`. Correct when the page loads, not live.
+
+## Drop `/drops/{slug}`
+
+**Layout.** Below 640 px: shoe, stock, sizes, and the Buy button fixed at the bottom within thumb reach. From 640 px: shoe on the left, stock on the right.
+640 and not 768, because half of a 1440 screen is 720.
+
+**The wall.** One column per size, one box per pair, 100 boxes. It is also the size picker: each column is the label of a radio button.
+A sold box lifts off and fades in 300 ms, always from the top of its column, and leaves its outline. Only `transform` and `opacity` move.
+Nothing moves on load, or with reduced motion.
+
+| State | Text beside "EU size" | Button |
+|---|---|---|
+| Nothing picked | Pick one. Each box is one pair. | Buy for $140 |
+| Size picked | Size 42: 9 pairs left. | Buy size 42 for $140 |
+| Your size sells out while you look | **Pick another size.** | Size 42 just sold out (disabled) |
+| Someone was faster | **Too late for 42. Pick another.** | Buy for $140 |
+| You have a pair | | "Pair 38 is yours." and "See your order" |
+| Sold out | | "All 100 are gone." and "See other drops" |
+| Not open yet | | "This drop hasn't opened yet." |
+
+- Without code the button always says "Buy for $140", and the browser itself asks for a size.
+- A size with no pairs can't be picked. Its number is crossed out.
+- "412 people here" counts open live connections. While the connection is down it says "Reconnecting. Stock may be out of date."
+  Buying still works then. Retries never stop.
+- A sold-out drop stays live, because a restock can bring it back.
+
+**Accessibility.** Each radio is labelled "Size 42, 9 pairs left" or "Size 42, sold out". Arrow keys move between sizes. The boxes are decoration.
+A polite live region says "63 pairs left." at most once every 10 seconds, only after a change. The two bold messages are alerts.
+
+## Your pair `/drops/{slug}/pairs/{n}`
+
+"Pair 38 of 100 is yours", then the label from the end of the box: shoe, size, price. Only the buyer's browser can open it. Anyone else gets the 404 page.
+
+## How it works `/about`
+
+Static text, the same in both apart from the stack's name. This is the "0 KB JavaScript" page: neither app adds its own script to it.
+
+## The stage
+
+`node stage/stage.ts` opens on `http://127.0.0.1:4400` and shows both running stores next to each other. For screens from 1280 px.
+
+**Send in shoppers.** 10, 200 or 1,000. The same shoppers go to both stores at the same moment: same order, same sizes, same timing, from a fixed list.
+They connect within 3 seconds. Orders start slowly and build up over 20 seconds: after `t` seconds, `(t / 20)²` of them have ordered.
+With 1,000 shoppers the 100th order comes after about 6 seconds, and with 200 after about 14. A shopper who is too late tries one other size.
+The shoppers run in their own processes, outside both servers.
+
+**Restock both** puts all 100 pairs back. **Reload on slow 4G** loads both again at the same moment, with an empty cache, through a slow connection made by the stage.
+
+| Reading | How it is measured, the same way for both |
+|---|---|
+| Stock live | From the start of the reload until the page opens its live connection. The page is visible before that, and buying already works |
+| Delay | From a shopper sending an order until a different shopper's connection shows that pair as sold. Middle value of the last 5 seconds. Includes the wait of up to 50 ms |
+| Memory | Resident memory of the server and all its child processes, read from macOS once a second |
+| Oversold | Orders confirmed beyond 100, plus any pair number given out twice. Must stay 0 |
+
+**The stage is for showing, not for the results.** Both stores share one Mac there and slow each other down. The numbers in `RESULTS.md` come from
+`bench/`, one store at a time.
+
+## Tests, on both stores
+
+Buy with and without JavaScript. One pair per browser. The last pair with two buyers at once. 1,000 orders for 100 pairs: exactly 100 sold, pair numbers 1 to 100, none twice.
+Stock moves in a second window. Your size sells out while you look. Reconnect after the server restarts, with the stock kept. Restock. Someone else's pair page is a 404.
+Theme, keyboard only, no sideways scroll at 360, 390, 768, 1024, 1440 and 1920 px, and at 720 and 960 for the stage.
+
+## Measurements
+
+The LiveVote list again (code sent, load time, memory, hot reload, build, deploy size, lines), with memory and delay at 200 and 1,000 connections, plus orders answered per second.
+10 runs each, alternating, production builds, median and range. Whoever wins, the table says so.
