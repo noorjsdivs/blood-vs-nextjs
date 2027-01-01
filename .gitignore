@@ -11,3 +11,7 @@ dist/
 test-results/
 playwright-report/
 dist-dev/
+# Voice recordings and finished films: large, and kept on disk only
+/video/**/*.mp3
+/video/**/*.wav
+/video/**/*.mp4

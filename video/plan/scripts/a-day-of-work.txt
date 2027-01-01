@@ -1,0 +1,15 @@
+goal: Say what working in each stack is like, and give Next.js its win
+mention: Next.js wins on lines · why · no times yet · in Blood there's nobody to ask
+
+[STAGE 9 :: The lines of code]
+A server isn't the only one who has to live with this code. We do too, and you've seen both sides now. [pause] [next] Here, Next J S wins. It's nine hundred and four lines against one thousand one hundred and seven. You know why. The numbers for every address, the list of them, and those seventy-one lines for hot reload. [pause]
+
+[STAGE 9 :: Saving a file, and a clean build. Without valid measurements they say "Not measured yet"]
+[next] [next] Saving a file and building still have to be measured on a quiet Mac. So you get no number from me yet. [pause]
+later: [next] When I save a file, I see the change after [RELOAD, Blood] in Blood, and after [RELOAD, Next.js] in Next J S. [pause] [next] A clean build takes [BUILD, Blood] in Blood, and [BUILD, Next.js] in Next J S. [pause]
+
+[S Two people with the same question. One stands in front of a full library, the other in front of a single open book]
+And then there's the part that I can't put in a table. When you're stuck in Next J S, somebody has had your problem before. You search, and you find an answer. [pause] When you're stuck in Blood, you read the source code of Blood. There's nobody to ask yet. [pause]
+
+facts:
+904 and 1,107 lines, 71 of them for hot reload | RESULTS.md, section 4

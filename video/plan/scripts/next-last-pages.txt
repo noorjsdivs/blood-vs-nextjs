@@ -1,0 +1,19 @@
+goal: Finish the store, and find the hundred and forty kilobytes on a page that only has text
+mention: two folders and two files · no client code · made ahead of time · still JavaScript · React, the router and the theme button
+
+[CODE next/app/drops/[slug]/record/page.tsx; next/app/about/page.tsx; next/lib/db.ts :: The two pages, and one more query]
+The last two pages. Every pair in the order they sold, and how it works. That's two folders, two files, and one more question to the database. [pause] In both of them, nothing says use client, and there is no state. They're as simple as a page can be. [pause]
+
+[CMD npm run build :: The list of routes. "/about" is marked as static]
+Now the production build. And look at this list. Next J S tells you which pages it made ahead of time. How it works is one of them. It's finished H T M L, and the server only has to hand it over. [pause]
+
+[RUN HUNDRED_KEY=demo npm start, then "How it works" with the Network tab, filtered on JavaScript :: 140 kB of JavaScript]
+So, open the network tab. The page is static, we wrote no client code for it, and still, there is Java Script. React, the router, and our theme button. One hundred and forty kilobytes, for a page that only has text. [pause]
+
+[S The line "0 kB and 140 kB" in the results table, now with the page behind it]
+That's the line from the table. Now you've built it yourself, and you know where it comes from. [pause]
+
+facts:
+The page is made ahead of time | the list of routes that `npm run build` prints
+140.4 kB of JavaScript on that page | RESULTS.md, section 1
+What it is made of | RESULTS.md, section 5

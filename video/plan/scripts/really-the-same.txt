@@ -1,0 +1,15 @@
+goal: Trust the numbers, because both stores really do the same
+mention: one set of tests for both · pictures of every page · four pixels
+
+[S Two finished stores next to each other]
+Two stores, and both are done. Before we compare any number, we have to check that they really do the same. Otherwise, the numbers mean nothing. [pause]
+
+[CMD sneaker-drop/tests/run.sh :: The same tests run against Blood and against Next.js, and all pass]
+One set of tests runs against both. It buys, it fights over the last pair, and it loses the connection. It uses only the keyboard, and it switches Java Script off. Both stores have to pass every one of them, and they do. [pause]
+
+[S A picture of each page lies on top of the design, and four pixels light up]
+And then, pictures. Every page, in eight window sizes, dark and light, compared with the design, pixel by pixel. That's two hundred and forty pictures for each store, and the biggest difference was four pixels. [pause]
+
+facts:
+One set of tests runs against both | sneaker-drop/tests/api.spec.ts and pages.spec.ts
+240 pictures each, 4 pixels at most | docs/ch12.md

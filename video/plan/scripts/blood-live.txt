@@ -1,0 +1,44 @@
+goal: Take the box away in every open window, with one message for many sales
+mention: two windows that don't agree · a hundred thousand messages · a mark and a heartbeat · fifty milliseconds · the hub and the ticker are ready-made · a store shouldn't lie · one line listens · screen readers · restock
+
+[APP Two windows next to each other :: A pair is bought on the left, and nothing happens on the right]
+Here are two windows, side by side. I buy a pair on the left. And on the right, nothing happens. That's wrong, because that box is gone. [pause]
+
+[S One sale sends a letter to each of a thousand windows, and a hundred sales fill the sky with letters]
+We could tell every window about every sale. But think about the rush. A hundred sales in a few seconds, times a thousand windows. That's a hundred thousand messages, and most of them are old when they arrive. So we do something smarter. [pause]
+
+[CODE blood/server/pulse.blood :: The marks, and what happens on each tick]
+A sale only leaves a mark. It says that something changed here. And every fifty milliseconds, a heartbeat looks at the marks. If there is one, it reads the stock once, and sends one message to everybody. [pause]
+
+[S Ten sales fall into one envelope, and one envelope goes to every window]
+So ten sales in the same moment become one message. You wait fifty milliseconds at most, and nobody can see that. [pause]
+
+[CODE blood/server/pulse.blood :: The hub, the ticker and the lock]
+Blood helps a lot here. The framework already has a hub that knows every open connection, and a ticker that calls us again and again. We write what happens on each tick. [pause] And this lock around the marks is there because more than one thing can touch them. [pause]
+
+[CODE blood/server/main.blood; blood/server/db.blood :: The live address, and the function that reads the stock]
+In the server, we add the live address. When a window connects, it gets the current stock first. So a window that lost its connection is up to date, the moment it comes back. [pause]
+
+[CODE blood/ui/wall.blood :: The new messages, and what the wall does with them]
+In the browser, the wall gets two new messages. The first one is live, for everything that arrives. The connection is open, there's a new stock, or the connection is lost. For the last one, we tell people that the stock may be old. A store shouldn't lie. [pause]
+
+[CODE blood/ui/wall.blood :: `listen`]
+And this is the whole live connection. It's one line that says, listen to this address, for the event called stock. Connecting again after a break is the framework's job. [pause]
+
+[CODE blood/ui/wall.blood :: The message `Say`]
+The second message is for people who use a screen reader. They hear the stock too, but at most every ten seconds. Nobody wants to hear a hundred sales read aloud. [pause]
+
+[CODE blood/server/main.blood; blood/server/db.blood :: `refill` and `restock`]
+There's also a new address for the owner, and it's called restock. It needs a secret key, and it puts all hundred pairs back. [pause]
+
+[CMD ./build.sh && HUNDRED_KEY=demo ./dist/hundred :: The build, then the server with a key for restocking]
+We build it, and we start it with a key, so that we can restock. Open the same two windows as before. [pause]
+
+[RUN Two windows. Buy in the left one :: The box falls in the right one]
+Now I buy on the left, and the box falls on the right. I didn't touch that window. [pause]
+
+facts:
+One message for all marks, every 50 ms | blood/server/pulse.blood
+Connecting again is the framework's job | tests/pages.spec.ts, "reconnects by itself, with the stock kept", and blood-web at d911f71
+At most one announcement every ten seconds | blood/ui/wall.blood, `listen`
+Another window sees a sale | `follow.ts`: size 43 goes from 16 to 15 in another connection

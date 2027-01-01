@@ -1,0 +1,25 @@
+goal: Give a clear answer, name the limits, and ask for the viewer's guess
+mention: stay with Next.js for your job · try Blood for an evening · a page that never changes · one store on one Mac · the answer to the guess · comments
+
+[STAGE 12 :: The question, then one answer with each press]
+So, should you switch? [pause] [next] If your job depends on it, stay with Next J S. It has years of fixes, thousands of libraries, and people who know it. Blood calls itself early pre-alpha, and says that everything can still change. [pause]
+
+[STAGE 12 :: The second answer]
+[next] If you want to build a small live tool, or see where the web could go, try Blood for an evening. You have a whole store to start from now. [pause]
+
+[STAGE 12 :: The third answer]
+[next] And this is what I take with me. A page that never changes doesn't need one hundred and forty kilobytes of Java Script. You don't need a new language to think about that. You can ask that question in your next project, on Monday. [pause]
+
+[S One store on one Mac, and a lot of empty space around it]
+This was one small store, on one Mac, in one browser. My numbers can't tell you more than that. [pause]
+
+[STAGE 12 :: The last picture]
+[next] So, did you guess the right store at the start? Blood was on the left. Write me which side you picked, and why. And if you built along, tell me which step was the hardest. [pause]
+
+[S The project's page with the code, the steps and the raw numbers]
+All the code, the steps and the raw numbers are in the project. See you in the next one.
+
+
+facts:
+Blood calls itself early pre-alpha, with no backward compatibility before 1.0 | README.md of github.com/anomalyco/blood at v0.0.28
+What the numbers can't show | RESULTS.md, "What this does not prove"

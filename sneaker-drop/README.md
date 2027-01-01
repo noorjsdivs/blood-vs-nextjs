@@ -39,7 +39,7 @@ Press "Send in 1,000 shoppers", and afterwards "Every pair" to see all 100 in th
 
 Press "What is happening?" or a reading's name for an explanation. All results with their reasons are at `http://127.0.0.1:4400/results`.
 
-The video's scenes are at `http://127.0.0.1:4400/video`, and the speaker notes for a second window at `http://127.0.0.1:4400/notes`. The arrow keys move both. [The plan](../video/plan.md) explains the rest.
+The video's scenes are at `http://127.0.0.1:4400/video`, and the speaker notes for a second window at `http://127.0.0.1:4400/notes`. The arrow keys move both. [The plan](../video/plan/scenes.md) explains the rest.
 
 ## Restock
 

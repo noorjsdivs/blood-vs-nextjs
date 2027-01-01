@@ -1,0 +1,17 @@
+goal: Compare the three pieces of code that matter, and say who gave us more
+mention: selling a pair · keeping the stock live · telling a thousand windows · what Blood gave us · what Next.js gave us
+
+[STAGE 5 :: Blood is on the left, TypeScript on the right]
+Before the numbers, one more look at the code. These are the three pieces that matter, next to each other. First, selling a pair. [pause] [next] You can read both sides now. The bright lines are the ones that protect the last pair. [pause]
+
+[STAGE 5 :: The browser's side of the live connection]
+[next] Next, keeping the stock live in the browser. [next] In React, it's an effect, and some state. In Blood, it's one more case in the list of things that can happen. [pause]
+
+[STAGE 5 :: The server's side of the live connection]
+[next] And then, telling a thousand windows. [next] Blood had the hub and the ticker ready, and in Next J S, we wrote the room and the heartbeat ourselves. [pause]
+
+[S Two scales. On Blood's side lies "live", on the other side lie "addresses", "hot reload" and "build"]
+So Blood gave us more for live updates. Next J S gave us more for everything around it, the addresses, hot reload, and the build. [pause]
+
+facts:
+The lines on screen | stage/video.ts finds them in the real files, and tests/video.spec.ts checks them

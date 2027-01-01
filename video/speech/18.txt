@@ -1,9 +1,0 @@
-The last two pages. Every pair, in the order they sold, and "How it works". Two folders, two files, and no change anywhere else.
-
-In both of them there is no use client, and no state. They're as simple as a page can be.
-
-Now the production build. And look at this list. Next.js tells you which pages it made ahead of time. "How it works" is one of them. It's finished HTML, and the server only has to hand it over.
-
-So, open the network tab. The page is static, we wrote no client code for it, and still, there is JavaScript. React, the router, and our theme button. 140 kilobytes, for a page that only has text.
-
-That's the line from the table. Now you've built it yourself, and you know where it comes from.

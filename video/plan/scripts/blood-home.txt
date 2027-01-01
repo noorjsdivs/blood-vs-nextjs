@@ -1,0 +1,46 @@
+goal: Read four shoes from the database and show them on a page that sends no JavaScript
+mention: a struct is a row · a function says what it needs · the question mark · the view · full class names · the word Static · every address has a number · the theme button is a form · provide · the first build is slow
+
+[S Four shoes sit in a small database, and walk one by one onto a page]
+So, our first slice. Four shoes come out of the database, and go onto a page. [pause]
+
+[CODE blood/server/db.blood :: The struct of a row, `init_db` and `list_drops`]
+We start with the database. This struct is one row, and the line above it connects it to the columns by their names. The next function creates the tables the first time, and leaves an existing database alone. [pause] And the one that lists the drops asks for all shoes, together with the number of unsold pairs. [pause]
+
+[CODE blood/server/db.blood :: The first line of `list_drops`: what it needs and how it fails]
+Look at its first line. It says that it needs a database, and that it can fail with a database error. You don't find that out at three in the morning. It's written there, and the compiler checks it. [pause] The question mark at the end means, if this fails, stop here, and hand the error to whoever called me. [pause]
+
+[CODE blood/server/pages.blood :: `home_page`]
+Now the page. There is no H T M L file, and no template. We call functions on the view. One for the main part, one for a heading, one for a link, and the class is the same Tailwind class that you already know. When you read it, it's almost J S X with more brackets. [pause]
+
+[CODE blood/server/pages.blood :: `shell`]
+The function called shell draws what every page has, the header, the theme button and the footer. Everything that a page wants to show goes in between. [pause]
+
+[S A class name is cut into two halves. Tailwind walks past both of them, and the color is gone]
+Write your class names in full, always. Tailwind reads these files as plain text. If you build a class name from two pieces, Tailwind never sees it, and your color is missing. [pause]
+
+[CODE blood/server/pages.blood :: The word "Static"]
+And look at this word, static. With it, we tell the framework that this page has no interactive part. So it sends no script. Not a small one. None. [pause]
+
+[CODE blood/server/main.blood :: The numbers at the top, `routes` and `reply`]
+The third file is the server, and it's the longest one here. At the top, we give every address a number. Then we connect each address to its number. And when a request comes in, we look at the number, and answer. [pause] In Next J S, folders will do this for us. Here we write it by hand, and you'll feel that when we count the lines. [pause]
+
+[CODE blood/server/main.blood :: The theme form]
+The theme button is a normal form. It posts to our server, the server saves a cookie, and sends you back. So even dark mode works without Java Script. [pause]
+
+[CODE blood/server/main.blood :: `main`, with the block "provide"]
+At the bottom, everything comes together. This block says provide. Remember how one function said that it needs a database? Here we hand one over. Forget one thing, and the compiler tells you which one is missing. [pause] A few lines here are only for hot reload. I type them now, so that we don't have to come back. [pause]
+
+[CODE blood/styles.css; blood/env.sh; blood/build.sh :: Page by page]
+Last, a small script. It copies the fonts and the pictures, lets Tailwind make the C S S, and compiles the server. [pause] The two little files next to it say where Tailwind should look for class names, and where our tools are. [pause]
+
+[CMD ./build.sh && ./dist/hundred :: The build, then the address of the server]
+And now we build it. The first time takes a while, because it compiles the whole framework too. After that, it's quicker. [pause]
+
+[RUN Open 127.0.0.1:4101, press the theme button, then open the Network tab :: Four shoes, both themes, and no JavaScript in the list]
+And there it is. Four shoes, from a real database. Open the network tab, and look for Java Script. There is none. And the whole server is this one file. [pause]
+
+facts:
+The home page sends no script | tests/api.spec.ts, "the text page has no script of ours", and `follow.ts`: the page must not hold "<script"
+The theme is a form and a cookie | blood/server/main.blood
+Static means no script | blood-web at d911f71, and RESULTS.md, section 1, "All drops"

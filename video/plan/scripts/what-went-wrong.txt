@@ -1,0 +1,17 @@
+goal: Tell four honest mistakes, and make the viewer careful with benchmarks
+mention: the price on the button · hot reload · the lost vote · worthless measurements
+
+[STAGE 10 :: The button with code in place of the price]
+And things did go wrong. Here are four moments from my diary. [next] One. My buy button didn't show a price. It showed the code for the price. [pause] In Blood, two dollar signs mean one real dollar sign, and I got that wrong. The compiler said nothing. The browser tests found it. [pause]
+
+[STAGE 10 :: The page that didn't move]
+[next] Two, the hot reload that you've already seen. Everything compiled, there was no error, and the page didn't move. It cost me about six minutes. [pause]
+
+[STAGE 10 :: The voting app, and the Back button]
+[next] Three is Next J S, in a small voting app that I built before this one. I voted, left the page, and pressed back. And my vote was gone. It was safe in the database, but the browser showed an old page from its memory. [pause]
+
+[STAGE 10 :: Two measurements of the same store]
+[next] And four is the one to remember. My first speed measurements were worthless. Other programs were running on my Mac, and the same store was almost five times slower from one try to the next. [pause] So if a benchmark video doesn't tell you what else was running, be careful. That includes mine. [pause]
+
+facts:
+The four moments | DIARY.md: "The button said", "Hot reload rebuilt the code", "After voting, leaving and pressing Back", "about 5 times fewer pages per second"

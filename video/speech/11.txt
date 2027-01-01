@@ -1,9 +1,0 @@
-Two pages are missing, and they're easy, because we have everything we need.
-
-The first one shows every pair in the order they sold. It asks the database for all orders, and draws a hundred cells. Lime is yours.
-
-The second one is called "How it works". It explains a drop in four steps, and answers a few questions. It's only text, and it never changes.
-
-Remember this page. It's the one from the table, with the zero. Both of these pages say Static, so they send no script at all.
-
-Build, start, open it. There's HTML, CSS and fonts. And zero kilobytes of JavaScript. Keep that in mind for when we build the same page in Next.js.

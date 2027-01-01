@@ -1,0 +1,28 @@
+goal: Save a file and see the open page change, and know what that costs in Blood
+mention: build, restart, reload is no fun · a second door to the browser · a program that watches · seventy-one lines · the mistake with the production door
+
+[S One word is changed, and then three long steps follow: build, restart, reload]
+The store is finished. But I wouldn't want to work like this every day. You change one word, you build, you restart, and you reload the page. [pause]
+
+[S A second, bigger door next to the small one. A bag with the state is handed through it]
+In Next J S, you never think about hot reload. In Blood, the framework can do it, but you have to set it up. We need a second door to the browser, one that can hand its state over to a newer build. [pause]
+
+[CODE blood/wasm/dev/package.blood; blood/wasm/dev/entry.blood; blood/dev/package.blood; blood/dev/main.blood; blood/dev.sh; blood/workspace.blood :: Page by page]
+We also need a small program that watches our folders, and a script that starts all of that. And the workspace has to allow the watching. [pause] That's seventy-one lines that no visitor will ever see. They're part of the price, so they're in the count. [pause]
+
+[CODE blood/wasm/dev/entry.blood :: The word "dispatch"]
+And here, I lost some time. I used the small production door for development. Everything compiled, and the page never changed. There was no error. [pause] So if your page doesn't move, check this one word in the second door. It says dispatch, and not the short version for production. [pause]
+
+[CMD blood pkg lock && ./dev.sh :: The watcher starts, and the address of the store appears]
+We have new packages, so we write the lock file one last time. Then we start the watcher, and wait until the store answers. [pause]
+
+[RUN Change a word in the wall and save :: The open page shows the new word]
+I change one word, and I save. And the open page changes too. [pause]
+
+[S The finished Blood store: one server, one wall. It slides to the left, and an empty place opens on the right]
+That's the whole Blood store. One server, one wall, and no Java Script from us. Now we do it all again. [pause]
+
+facts:
+71 lines only for hot reload | RESULTS.md, section 4
+The wrong entry gives no error | DIARY.md, "Hot reload rebuilt the code, but the open page didn't change"
+A saved word shows up in the page | `follow.ts`: "a changed word shows up without starting anything again"

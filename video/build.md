@@ -1,8 +1,8 @@
 # Build both stores from an empty folder
 
-Made by `node video/guide.ts` from the real store files. Don't edit it by hand.
+Made by `node video/tools/guide.ts` from the real store files. Don't edit it by hand.
 
-After the last step, your files are exactly the ones in this repo. `node video/follow.ts <empty folder>` follows all steps, builds every one that runs, and compares the result.
+After the last step, your files are exactly the ones in this repo. `node video/tools/follow.ts <empty folder>` follows all steps, builds every one that runs, and compares the result.
 
 **You need:** a Mac with an Apple chip, Blood 0.0.28, Node.js 26, and `wasm-ld` (it comes with Rust, or `brew install lld`). Put the Tailwind program in `.tools/`, as [the README](../README.md#what-you-need) says.
 

@@ -1,0 +1,40 @@
+goal: Build the same home page, and see what Next.js does for you
+mention: the same SQL · one connection for all reloads · server only · the theme script and why · the first client component · the file is the address · wait for the request · hot reload is free
+
+[S The same four shoes walk onto the second page]
+It's the same first slice. Four shoes come from the database, and go onto a page. [pause]
+
+[CODE next/lib/db.ts :: `open`, the prepared queries and the list of drops]
+Here is the database file. The query is the same S Q L, word for word. We open the file, create the tables if they're missing, and prepare our questions once, so they're fast later. [pause]
+
+[CODE next/lib/db.ts :: The line with `globalThis`]
+Look at this word, global. During development, Next J S loads our files again and again. Without this line, each time would open a new connection to the database. Remember it, because it comes back, and then it's more serious. [pause]
+
+[CODE next/lib/db.ts :: The import "server-only"]
+And the first import says server only. If somebody uses this file in browser code by mistake, the build stops. In Blood, the empty list of capabilities did that job. [pause]
+
+[CODE next/app/layout.tsx; next/app/globals.css; next/components/shoe.tsx; next/lib/stock.ts :: The layout, then the small files page by page]
+The layout is what shell was in Blood. Header, footer, and the page in between. The small files next to it draw a shoe, load the shared styles, and hold a few words about the stock. [pause]
+
+[CODE next/app/layout.tsx :: The small script]
+There's one small script in here, and it runs before the first paint. It reads the theme from the cookie. Why not on the server? [pause] Because then every page would have to be made again for every visitor, and our text page could never be a finished file. That's a decision, and it's the one that I'd make in a real project. [pause]
+
+[CODE next/components/theme-button.tsx :: The whole file]
+The theme button is our first client component. In Blood it was a form, and here it changes the page directly. [pause]
+
+[CODE next/app/page.tsx; next/app/not-found.tsx :: The whole files]
+And the home page. Look how short this is. The file is called page, it's in the app folder, and that's the address. No numbers, and no list. [pause] The component reads the database directly, because it runs on the server. [pause]
+
+[CODE next/app/page.tsx :: The line "await connection()"]
+One line is easy to miss. Here we wait for a real request. Without it, Next J S would read the stock once, while it builds, and show that number forever. [pause]
+
+[CMD npm run dev :: Ready, with the address]
+And now we start it. There's nothing to build first, and nothing to set up. [pause]
+
+[RUN Open 127.0.0.1:4201 :: The same four shoes as in Blood]
+There are our four shoes. And hot reload is already on. I didn't do anything for it. [pause]
+
+facts:
+The query is the same | blood/server/db.blood, `list_drops`, and next/lib/db.ts
+The connection lives on globalThis | next/lib/db.ts
+Without waiting for a request, the page would be made at build time | nextjs.org/docs/app/api-reference/functions/connection

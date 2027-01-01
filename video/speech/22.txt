@@ -1,7 +1,0 @@
-What does that mean on a bad connection? The names are hidden again, so you can still change your guess.
-
-Look closely. Both show the real stock before any of our code has run, because the server sends a finished page. What we wait for is the moment it goes live.
-
-On slow 4G, a hundred kilobytes take about half a second. So here the size of the code really counts.
-
-I have no times here that I trust yet, so I won't name a winner. The stage shows seconds, but there both stores share one computer. That's a demo, and no result.

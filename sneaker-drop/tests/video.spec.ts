@@ -9,11 +9,11 @@ import type { Scene } from "../stage/video.ts";
 type Found = { file: string; first: number; last: number }[];
 const { plan, code, n, speech, steps } = JSON.parse(execFileSync(process.execPath, ["--input-type=module", "-e", `
   const { CODE, findLines, NUMBERS, readPlan } = await import(${JSON.stringify(new URL("../stage/video.ts", `file://${import.meta.dirname}/`).href)});
-  const { readSpeech } = await import(${JSON.stringify(new URL("../../video/speech.ts", `file://${import.meta.dirname}/`).href)});
-  const { STEPS } = await import(${JSON.stringify(new URL("../../video/steps.ts", `file://${import.meta.dirname}/`).href)});
+  const { parts, read } = await import(${JSON.stringify(new URL("../../video/tools/lib.ts", `file://${import.meta.dirname}/`).href)});
+  const { STEPS } = await import(${JSON.stringify(new URL("../../video/tools/steps.ts", `file://${import.meta.dirname}/`).href)});
   const find = (parts) => parts.map((p) => ({ file: p.file.split("/").at(-1), first: findLines(p).first, last: findLines(p).last }));
-  console.log(JSON.stringify({ speech: readSpeech(), steps: STEPS.map((s) => s.id), plan: readPlan(), n: NUMBERS(), code: Object.values(CODE).flatMap((c) => [find(c.blood), find(c.next)]) }));
-`], { encoding: "utf8" })) as { plan: Scene[]; code: Found[]; n: Record<string, Compared>; speech: { n: number; title: string; scene: number | null; step: string | null; presses: number; text: string }[]; steps: string[] };
+  console.log(JSON.stringify({ speech: parts.map((p) => ({ title: p.title, step: p.step ?? null, paragraphs: read(p).paragraphs.map((q) => ({ scene: q.scene, presses: q.presses.length })) })), steps: STEPS.map((s) => s.id), plan: readPlan(), n: NUMBERS(), code: Object.values(CODE).flatMap((c) => [find(c.blood), find(c.next)]) }));
+`], { encoding: "utf8" })) as { plan: Scene[]; code: Found[]; n: Record<string, Compared>; speech: { title: string; step: string | null; paragraphs: { scene: number | null; presses: number }[] }[]; steps: string[] };
 
 let stage: ChildProcess, log = "";
 test.beforeAll(async () => {
@@ -61,15 +61,21 @@ test("the spoken text presses next as often as its scene needs, and covers every
     states[now] = (states[now] ?? 0) + 1;
     await page.keyboard.press("ArrowRight");
   }
-  for (const s of speech) expect(s.presses, `${s.n}. ${s.title}`).toBe(s.scene ? states[s.scene]! - 1 : 0);
+  const presses: Record<string, number> = {};
+  for (const { scene, presses: n } of speech.flatMap((s) => s.paragraphs)) if (scene || n) presses[scene ?? "none"] = (presses[scene ?? "none"] ?? 0) + n;
+  // Scenes 3 and 4 are only in the short version, so nobody opens them here.
+  for (const [n, count] of Object.entries(presses)) expect(count, `scene ${n}`).toBe((states[n] ?? 0) - 1);
+  expect(Object.keys(presses)).toEqual(["1", "2", "5", "6", "7", "8", "9", "10", "11", "12"]);
   expect(speech.flatMap((s) => s.step ?? [])).toEqual(steps);
-  expect(speech.map((s) => s.n)).toEqual(speech.map((_, i) => i + 1));
-  // Nothing that is only for the speaker may reach the voice.
-  for (const s of speech) expect(s.text, s.title).not.toMatch(/[[\]*`>|]|https?:/);
 });
 
 test("the build guide shows the real code", () => {
-  expect(execFileSync(process.execPath, [`${import.meta.dirname}/../../video/guide.ts`, "--check"], { encoding: "utf8" })).toContain("up to date");
+  expect(execFileSync(process.execPath, [`${import.meta.dirname}/../../video/tools/guide.ts`, "--check"], { encoding: "utf8" })).toContain("up to date");
+});
+
+test("every script keeps the rules of the voice and is up to date", () => {
+  for (const tool of ["check.ts", "compile.ts", "plan.ts"])
+    expect(execFileSync(process.execPath, [`${import.meta.dirname}/../../video/tools/${tool}`, tool === "check.ts" ? "all" : "--check"], { encoding: "utf8" })).toMatch(/\n0 warnings|up to date/);
 });
 
 test("the opening gives no names away, and scene 8 shows them", async ({ page }) => {

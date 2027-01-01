@@ -1,0 +1,31 @@
+goal: See that the part that protects the last pair is the same in both stores
+mention: side by side with Blood · let me in first · the same line · it's the database · a file is the address · why not a server action · TypeScript lets me forget one
+
+[CODE next/lib/db.ts; blood/server/db.blood :: `buyPair` next to `buy`]
+Now we sell a pair. And here they are, side by side, because I want you to see how little is different. [pause]
+
+[CODE next/lib/db.ts :: "BEGIN IMMEDIATE" in the helper `transaction`]
+In S Q Lite, begin immediate means, I'm going to write, so let me in first. It's the same thing that the write transaction did in Blood. We ask the same questions, in the same order. [pause]
+
+[CODE next/lib/db.ts :: The query that takes a pair]
+And then, the same line. Take one, where unsold is greater than zero. If nothing changed, you're too late. [pause]
+
+[S A strong door with the label "database". Both stores stand in front of it]
+So the part that protects the last pair is not Blood, and it's not Next J S. It's the database, and one good line of S Q L. Both stores are equally safe here. [pause]
+
+[CODE next/app/api/drops/[slug]/buy/route.ts; next/app/drops/[slug]/pairs/[pair]/page.tsx :: Both files]
+The address is a file again, in a folder called buy. It reads the form, calls our function, and sends you on to your pair page. [pause]
+
+[S Two ways lead to the same till: a plain form, and a server action]
+Maybe you're asking, why not a server action? It would be fine. But I wanted a plain form that behaves the same way in both stores, with and without Java Script. So nobody gets an advantage. [pause]
+
+[CODE next/app/api/drops/[slug]/buy/route.ts :: The answers]
+There is one difference. Type Script also knows every possible answer here. But it lets me forget one, if I'm not careful. In Blood, the compiler made me write them all. [pause]
+
+[RUN Buy size 42. Then again in a private window with JavaScript switched off :: Pair 1 and pair 2]
+Size forty-two, and buy. Pair one of a hundred. Then Java Script off, a private window, and again. Pair two, the same as before. [pause]
+
+facts:
+The same questions and the same line | blood/server/db.blood, `buy`, and next/lib/db.ts, `buyPair`
+BEGIN IMMEDIATE starts a write right away | sqlite.org/lang_transaction.html, and the source of Blood's SQLite package
+Buying works without JavaScript | tests/pages.spec.ts, and `follow.ts`

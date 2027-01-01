@@ -1,0 +1,41 @@
+goal: Write the live connection that Blood had ready, and know its three traps
+mention: nothing is ready for this · rooms · a mark and a heartbeat · global again, and now it matters · a window that stopped reading · compression holds messages back · the hook · connecting again
+
+[S An empty place where Blood had its hub and its ticker]
+Now, the live connection. Next J S has nothing ready for this, so we write it ourselves. It's about sixty lines, and it's the hardest file on this side. [pause]
+
+[CODE next/lib/live.ts :: The rooms and the heartbeat]
+We have the same idea. A sale leaves a mark, and every fifty milliseconds, one message goes to everybody. For each shoe, we keep a room, and a room is a set of open windows. [pause] When somebody connects, they join the room. When they leave, we take them out. And when the room is empty, we stop its heartbeat. [pause]
+
+[S Two boxes, "sells a pair" and "holds the windows". Each has its own list, and the sale never reaches the windows]
+And here is that word again, global. This time, it's not about development. Next J S bundles each route on its own. The route that sells a pair, and the route that holds the windows, are two different bundles. [pause]
+
+[CODE next/lib/live.ts :: The line with `globalThis`]
+With a normal variable, each of them could have its own list. You'd sell a pair, and nobody would hear about it. So the list has to live in a place that both of them share. [pause]
+
+[CODE next/lib/live.ts :: The limit for a window that is too slow]
+We also have to think about a window that stopped reading, for example a laptop that went to sleep. If we keep sending, the messages pile up in memory. So after a while, we drop it. It connects again later, and gets the current stock. [pause]
+
+[CODE next/app/api/drops/[slug]/live/route.ts :: The header "no-transform"]
+The live route is short, but look at this header. It says, don't change this on the way. Without it, Next J S compresses the stream, and it holds the messages back to do that. Your live page would arrive in lumps. [pause]
+
+[CODE next/app/drops/[slug]/use-stock.ts :: The effect, and the check of the version]
+In the browser, we finish our own hook. An effect opens the connection, and closes it when you leave the page. When a message comes in, we take it over. And we ignore anything that is older than what we already show. [pause]
+
+[CODE next/app/drops/[slug]/use-stock.ts; next/app/drops/[slug]/wall.tsx; next/app/drops/[slug]/page.tsx :: Connecting again, and the announcement]
+The browser connects again by itself, but not after an error from the server. So that part is ours. And this is the announcement for screen readers, every ten seconds at most, the same as in Blood. [pause]
+
+[CODE next/app/api/drops/[slug]/restock/route.ts; next/app/api/drops/[slug]/buy/route.ts; next/lib/db.ts :: The restock route, and the mark after a sale]
+Then there's restocking, with the same secret key. And in the route that sells a pair, one new line leaves the mark. [pause]
+
+[CMD HUNDRED_KEY=demo npm run dev :: Ready, with the address]
+So we start it with the key, and we open two windows again, one next to the other. [pause]
+
+[RUN Two windows. Buy in the left one :: The box falls in the right one]
+I buy on the left. And the box falls on the right. [pause]
+
+facts:
+About 60 lines, one message every 50 ms, rooms that close, and a limit for slow windows | next/lib/live.ts
+Each route is bundled on its own | next/lib/live.ts, and DIARY.md
+Compression holds events back | next/app/api/drops/[slug]/live/route.ts
+At most one announcement every ten seconds | next/app/drops/[slug]/use-stock.ts

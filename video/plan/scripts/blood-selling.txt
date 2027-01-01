@@ -1,0 +1,45 @@
+goal: Sell the last pair to exactly one person, and make it work without JavaScript
+mention: a write transaction · you can't buy twice · one line of SQL takes the pair · never read first and write later · every possible answer · the cookie · the pair page is only for you · it works without JavaScript
+
+[S A thousand hands reach for one box]
+This is the most important function in the whole video. A thousand people press the same button, and one pair is left. Who gets it? [pause]
+
+[CODE blood/server/db.blood :: `buy`, the transaction around it]
+The function is called buy, and everything in it happens inside a write transaction. The database lets only one of them in at a time. Everybody else waits outside the door for a moment. [pause]
+
+[CODE blood/server/db.blood :: The questions at the start of `buy`]
+Inside, we ask simple questions. Does this shoe exist? Do we make this size? Is the drop open? [pause] And, do you already have a pair? If you do, you get your old number back. So pressing twice doesn't hurt. [pause]
+
+[CODE blood/server/db.blood :: The update that takes a pair]
+And then this line. In the stock, make unsold one smaller, but only where unsold is greater than zero. If there is a pair, we have it. If there isn't, nothing changes, and we answer, too late. [pause]
+
+[S Two people read a sign that says "1 left". Both cross it out and write "0", and one shoe is pulled in two directions]
+We never read the number first, and write it back later. That's the classic mistake. Two people read that one is left, both write zero, and you've sold the same shoe twice. [pause]
+
+[CODE blood/server/db.blood :: The pair number, the order and the end of `buy`]
+After that, we count how many are sold, and that's your pair number. We save the order, and the transaction ends. Either all of it happened, or none of it. [pause]
+
+[CODE blood/server/db.blood; blood/server/main.blood :: The list of answers, and the match that handles each one]
+Look at what comes back, too. Sold, already, too late, not open. It's a list of every possible end. And when the server answers, it has to handle each one. If you forget too late, it doesn't compile. [pause]
+
+[CODE blood/server/main.blood :: `order`, with the cookie and the check of the page it came from]
+On the server side, a browser gets a random shopper number in a cookie. Scripts on the page can't read that cookie. We also check that the order really comes from our own page, and not from some other website. [pause]
+
+[CODE blood/server/pages.blood :: `pair_page`]
+And then we send you on to your pair page. That page is only for you. If somebody else types in the address, they see not found. [pause]
+
+[CMD ./build.sh && ./dist/hundred :: The build, then the address of the server]
+So we build it again, and start it again. And now there's somebody behind that button. [pause]
+
+[RUN Buy size 43 :: "Pair 1 of 100 is yours"]
+Let's try it. Size forty-three, and buy. Pair one of a hundred is yours. [pause]
+
+[APP The product page in a private window, with JavaScript switched off :: Pair 2 is sold]
+And now watch this. I switch Java Script off completely, and I open a private window, so I'm a new shopper. I pick a size, and I buy. Pair number two. [pause] It's a plain H T M L form, so it doesn't need any of our code in the browser. [pause]
+
+facts:
+One write transaction at a time, and the line that takes a pair | blood/server/db.blood, `buy`
+A second order gets the old number back | tests/api.spec.ts, "one pair per shopper"
+A forgotten answer doesn't compile | tried on 1 January 2027: "rejected non_exhaustive_match"
+The cookie is HttpOnly | blood/server/main.blood, `order`
+The pair page is only for its owner, and buying works without JavaScript | tests/api.spec.ts, tests/pages.spec.ts and `follow.ts`
