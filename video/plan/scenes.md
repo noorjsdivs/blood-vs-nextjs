@@ -1,6 +1,6 @@
 # Video plan: "Blood vs Next.js: I Built the Same App Twice"
 
-**The video is now a build-along.** Its spoken text is in `video/parts`, and [the plan](../audio.md) shows the order. This file describes the 12 scenes of `/video` and `/notes`, which the intro and the last parts use. Read in this order, they are still a complete short version of about 12½ minutes, without the build. The times below belong to that short version.
+**The video is now a build-along.** Its spoken text is in `video/parts`, and [the plan](../audio.md) shows the order. This file describes the 12 scenes of `/video` and `/notes`, which the parts after the build use. Read in this order, they are still a complete short version of about 12½ minutes, without the build. The times below belong to that short version.
 
 For React and Next.js developers.
 

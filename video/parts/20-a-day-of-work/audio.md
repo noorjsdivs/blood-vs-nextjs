@@ -12,7 +12,7 @@ Only the ` ```text ` block below is spoken. Everything else is notes for the edi
 | Project | Blood vs Next.js: 20 A day of working with it |
 | Voice | Noor – OrbitX natural |
 | Style | Calm, clear teacher in one even tone from the first line to the last. No delivery cues |
-| Target length | About 0:56 of voice (168 words at 205 a minute, plus the pauses) |
+| Target length | About 0:55 of voice (167 words at 205 a minute, plus the pauses) |
 | Audience | React and Next.js developers. No knowledge of Blood is needed |
 | Goal | Say what working in each stack is like, and give Next.js its win |
 | Must mention | Next.js wins on lines · why · Next.js also wins hot reload and the clean build · in Blood there's nobody to ask |
@@ -26,7 +26,7 @@ A server isn't the only one who has to live with this code. We do too, and you'v
 
 When I save a file, I see the change after eight tenths of a second in Blood. In Next J S, it takes four hundredths. [pause] And a clean build takes eleven and a half seconds in Blood, and two in Next J S. So when you work on it all day, Next J S is faster, and it isn't close. [pause]
 
-And then there's the part that I can't put in a table. When you're stuck in Next J S, somebody has had your problem before. You search, and you find an answer. [pause] When you're stuck in Blood, you read the source code of Blood. There's nobody to ask yet. [pause]
+And then there's one part that doesn't fit in a table. When you're stuck in Next J S, somebody has had your problem before. You search, and you find an answer. [pause] When you're stuck in Blood, you read the source code of Blood. There's nobody to ask yet. [pause]
 ```
 
 ## Scene map
@@ -37,7 +37,7 @@ One row for each paragraph above. The times are estimates until the voice is rec
 | --- | --- | --- | --- |
 | 1 | 0:00 | "A server isn't the" | **Scene 9** in `/notes`. The lines of code. **Right arrow** at "Here, Next J S" |
 | 2 | 0:19 | "When I save a" | **Scene 9** in `/notes`. Saving a file, and a clean build.. **Right arrow** at "When I save a", "And a clean build" |
-| 3 | 0:39 | "And then there's the" | Two people with the same question. One stands in front of a full library, the other in front of a single open book |
+| 3 | 0:39 | "And then there's one" | Two people with the same question. One stands in front of a full library, the other in front of a single open book |
 
 ## Facts behind every line
 

@@ -13,7 +13,7 @@ type Row = (typeof rows)[number];
 const sum = (list: Row[], key: "words" | "voice") => list.reduce((s, r) => s + r[key], 0);
 const link = ({ part }: Row) => `[${part.title}](parts/${part.id}-${part.slug}/audio.md)`;
 const all = sum(rows, "voice"), modules = [...new Set(parts.map((p) => p.module))].map((name) => ({ name, own: rows.filter((r) => r.part.module === name) }));
-const KEEPS = ["\"Which one is Next.js?\" stays open until the names come back in part 19", "The store runs after every slice", "The same slices again, so every step is a comparison", "The answer, the reasons, and \"should you switch?\""];
+const KEEPS = ["It starts with Blood itself, then other languages, then Next.js", "The store runs after every slice", "The same slices again, so every step is a comparison", "The answer, the reasons, and \"should you switch?\""];
 const short = sum(rows.filter((r) => r.part.n === 0 || r.part.n > 14), "voice");
 
 const text = `# Blood vs Next.js: the plan of the video
@@ -23,7 +23,7 @@ The plan behind every script. It is not narrated. The tables are measured from t
 | Field | Value |
 | --- | --- |
 | Working title | Blood vs Next.js: I Built the Same App Twice |
-| Shape | One video: an intro with every result, both stores built from an empty folder, then the reasons. ${parts.length} parts, each in its own folder |
+| Shape | One video: an intro that says what Blood is and shows the results, both stores built from an empty folder, then the reasons. ${parts.length} parts, each in its own folder |
 | Voice | ${VOICE.name} |
 | Language | English |
 | The app | Hundred, the sneaker drop store in [sneaker-drop/](../sneaker-drop/README.md), as it is now |

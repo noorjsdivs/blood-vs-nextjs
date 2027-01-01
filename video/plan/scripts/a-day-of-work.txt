@@ -8,7 +8,7 @@ A server isn't the only one who has to live with this code. We do too, and you'v
 [next] When I save a file, I see the change after eight tenths of a second in Blood. In Next J S, it takes four hundredths. [pause] [next] And a clean build takes eleven and a half seconds in Blood, and two in Next J S. So when you work on it all day, Next J S is faster, and it isn't close. [pause]
 
 [S Two people with the same question. One stands in front of a full library, the other in front of a single open book]
-And then there's the part that I can't put in a table. When you're stuck in Next J S, somebody has had your problem before. You search, and you find an answer. [pause] When you're stuck in Blood, you read the source code of Blood. There's nobody to ask yet. [pause]
+And then there's one part that doesn't fit in a table. When you're stuck in Next J S, somebody has had your problem before. You search, and you find an answer. [pause] When you're stuck in Blood, you read the source code of Blood. There's nobody to ask yet. [pause]
 
 facts:
 904 and 1,107 lines, 71 of them for hot reload | RESULTS.md, section 4

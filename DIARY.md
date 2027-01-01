@@ -164,3 +164,35 @@ Written in one go, then about 2 minutes until all 35 tests passed. It had a head
 - Surprise: on slow 4G, Next.js shows the product page 70 ms earlier. Blood goes live 860 ms earlier.
 - Surprise: the clean build takes Blood 11.5 s and Next.js 2.1 s. Blood compiles the whole framework each time the cache is empty.
 - Sales reach other windows about equally fast. Most of that time is the 50 ms beat we chose ourselves.
+
+## The film (1 January 2027, night)
+
+| What happened | Type | Fix | Cost |
+|---|---|---|---|
+| The filmed stage showed both stores at half width, without their boxes | Chrome, when the sharpness is set for one page only | The sharpness is set for the whole browser now. All three stage recordings were made again | - |
+| The check said "All scenes can be drawn" although recordings were missing | My mistake: the page swallowed its errors | Errors are passed on, and an empty page fails | - |
+| Two terminal lines in the film were not what Blood really prints | My mistake to type them in | They are the real output now | - |
+| A card said "No garbage collector", and was crossed out | My mistake: that says the opposite | Not crossed out anymore | - |
+
+### The new intro
+
+| What happened | Type | Fix | Cost |
+|---|---|---|---|
+| The first intro started with the two stores, and nobody had said what Blood is | A wrong plan | A new text in `video/intro.md`: first Blood, then other languages, then Next.js, then the results | A new recording and 25 new scenes |
+| The new text said that Blood's makers tell people not to use it in production | My mistake: they only say that about the encryption code. About the rest they say that it will change a lot | The sentence says that now. Found before the recording was finished | 1 stopped recording |
+| The start of a long subtitle stood outside its bar for a moment | The bar was still growing | The line holds on to the left edge of the bar | - |
+| `fn longer(a: str, b: str) -> str` was refused by Blood, because it gives back something it only borrowed | My mistake: the return type has to be `view str` | The film shows the version that compiles | - |
+
+- Four languages counted the prime numbers below 3 million, ten rounds each: Blood 0.104 s, Rust 0.104 s, Node 0.223 s, Python 5.100 s. PHP isn't installed here, so it has no number.
+
+**The intro, drawn again.** The first version of the new intro was mostly words on a dark ground. Now it shows the real pages: Blood's GitHub page, website, versions and README, the interview with its creator, the Rust book, the Blood team's own benchmark table, and a game written in Blood. They are photographed by `video/film/tools/pages.mjs` and `game.mjs`, and the sentence that matters steps forward and is marked. The results are blocks of one fixed size (one block is 1 MB, 1 kB, 100 orders or 10 lines on both sides) and clocks for the times. The spoken text and its recording didn't change. The page with the "one changed line" test refuses automated browsers, so the film only names its source and doesn't show it.
+
+### The new look, for all 23 parts
+
+| What happened | Type | Fix | Cost |
+|---|---|---|---|
+| The code in the film was drawn by us and only looked like an editor | Our choice, and a weak one | `tools/code.ts` opens the real VS Code with a temporary profile, and photographs each build step | - |
+| VS Code marked `tsconfig.json` red in the pictures | Nothing wrong with the file: the temporary folder has no `node_modules` | Checking is off in the temporary profile | - |
+| VS Code sometimes never showed `next/lib/db.ts`, after it had been through other build steps. Asking again didn't help | The cause isn't known. It only happened in a window that had seen other parts | Each run photographs one part now. That worked all three times | 3 failed tries |
+| Lines that were talked about could lie below the visible code, and then all of it was dark | My mistake | The code scrolls to them | - |
+| Twenty scenes showed only a red ground for some seconds, until their first picture came | My mistake. I had looked at the end of each scene only | They open with a few of the spoken words. A small check now looks for empty seconds in the finished film | 1 stopped drawing |

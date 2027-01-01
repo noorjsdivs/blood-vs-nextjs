@@ -1,0 +1,1 @@
+{"name":"film-helper","publisher":"film","version":"0.0.1","engines":{"vscode":"^1.80.0"},"activationEvents":["onStartupFinished"],"main":"./main.js","contributes":{}}

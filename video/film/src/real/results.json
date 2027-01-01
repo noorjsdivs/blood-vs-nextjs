@@ -1,0 +1,709 @@
+{
+ "code": [
+  "85.0 kB",
+  "142.5 kB"
+ ],
+ "text": [
+  "0 kB",
+  "140.4 kB"
+ ],
+ "page": [
+  "152.0 kB",
+  "216.3 kB"
+ ],
+ "textPage": [
+  "65.6 kB",
+  "212.1 kB"
+ ],
+ "memory": [
+  "9.5 MB",
+  "200.9 MB"
+ ],
+ "deploy": [
+  "6.9 MB",
+  "34.5 MB"
+ ],
+ "lines": [
+  "1,107",
+  "904"
+ ],
+ "visible": [
+  "1.4 s",
+  "1.3 s"
+ ],
+ "live": [
+  "2.0 s",
+  "2.9 s"
+ ],
+ "delay": [
+  "35 ms",
+  "39 ms"
+ ],
+ "orders": [
+  "27,085",
+  "7,746"
+ ],
+ "reload": [
+  "0.78 s",
+  "0.04 s"
+ ],
+ "build": [
+  "11.5 s",
+  "2.1 s"
+ ],
+ "better": {
+  "code": "blood",
+  "text": "blood",
+  "page": "blood",
+  "textPage": "blood",
+  "memory": "blood",
+  "deploy": "blood",
+  "lines": "next",
+  "visible": "next",
+  "live": "blood",
+  "delay": null,
+  "orders": "blood",
+  "reload": "next",
+  "build": "next"
+ },
+ "values": {
+  "code": [
+   84999,
+   142462
+  ],
+  "text": [
+   0,
+   140389
+  ],
+  "page": [
+   152016,
+   216312
+  ],
+  "textPage": [
+   65604,
+   212065
+  ],
+  "memory": [
+   9.484786987304688,
+   200.8586196899414
+  ],
+  "deploy": [
+   6728,
+   33661
+  ],
+  "lines": [
+   1107,
+   904
+  ],
+  "visible": [
+   1406,
+   1336
+  ],
+  "live": [
+   2039.6680000012566,
+   2898.013500000161
+  ],
+  "delay": [
+   34.7008644999878,
+   38.789906499980134
+  ],
+  "orders": [
+   27084.5,
+   7745.625
+  ],
+  "reload": [
+   778.9847714999923,
+   42.518145999998524
+  ],
+  "build": [
+   11.543198541499994,
+   2.1271898330000036
+  ]
+ },
+ "splits": {
+  "code": {
+   "blood": [
+    [
+     "WebAssembly: our wall and the framework",
+     70368
+    ],
+    [
+     "JavaScript of the framework",
+     14631
+    ]
+   ],
+   "next": [
+    [
+     "React",
+     72218
+    ],
+    [
+     "Next.js and the theme button",
+     68171
+    ],
+    [
+     "Our wall",
+     2073
+    ]
+   ]
+  },
+  "memory": {
+   "blood": [
+    [
+     "The whole store",
+     9.484786987304688
+    ]
+   ],
+   "next": [
+    [
+     "What a plain Node.js server needs",
+     54.22392272949219
+    ],
+    [
+     "Next.js and our store",
+     146.63469696044922
+    ]
+   ]
+  },
+  "deploy": {
+   "blood": [
+    [
+     "The whole store",
+     6728
+    ]
+   ],
+   "next": [
+    [
+     "An image library this store never uses",
+     18919
+    ],
+    [
+     "Next.js and our store",
+     14742
+    ]
+   ]
+  }
+ },
+ "requests": {
+  "blood": {
+   "home": [
+    [
+     "Document",
+     "127.0.0.1",
+     1.714
+    ],
+    [
+     "Stylesheet",
+     "app.css",
+     4.702
+    ],
+    [
+     "Font",
+     "archivo-narrow.woff2",
+     20.152
+    ],
+    [
+     "Font",
+     "archivo.woff2",
+     38.648
+    ],
+    [
+     "Picture",
+     "switchback.svg",
+     0.711
+    ],
+    [
+     "Picture",
+     "paperboy.svg",
+     0.708
+    ],
+    [
+     "Picture",
+     "lowtide.svg",
+     0.715
+    ],
+    [
+     "Picture",
+     "nightbus.svg",
+     0.712
+    ]
+   ],
+   "about": [
+    [
+     "Document",
+     "about",
+     2.102
+    ],
+    [
+     "Stylesheet",
+     "app.css",
+     4.702
+    ],
+    [
+     "Font",
+     "archivo-narrow.woff2",
+     20.152
+    ],
+    [
+     "Font",
+     "archivo.woff2",
+     38.648
+    ]
+   ],
+   "drop": [
+    [
+     "Document",
+     "switchback",
+     2.804
+    ],
+    [
+     "JavaScript",
+     "blood-boot-prod.802fe8f1006e.js",
+     11.896
+    ],
+    [
+     "JavaScript",
+     "blood-net.fbf1ab349b11.js",
+     2.735
+    ],
+    [
+     "WebAssembly",
+     "wall.wasm",
+     70.368
+    ],
+    [
+     "Stylesheet",
+     "app.css",
+     4.702
+    ],
+    [
+     "Font",
+     "archivo-narrow.woff2",
+     20.152
+    ],
+    [
+     "Font",
+     "archivo.woff2",
+     38.648
+    ],
+    [
+     "Picture",
+     "switchback.svg",
+     0.711
+    ]
+   ]
+  },
+  "next": {
+   "home": [
+    [
+     "Document",
+     "127.0.0.1",
+     4.586
+    ],
+    [
+     "JavaScript",
+     "2m_ypaup2_lv5.js",
+     7.701
+    ],
+    [
+     "JavaScript",
+     "0sgc9pjj5lste.js",
+     1.983
+    ],
+    [
+     "JavaScript",
+     "turbopack-2lihmh2pdnr2x.js",
+     4.176
+    ],
+    [
+     "JavaScript",
+     "0840za11_k350.js",
+     6.888
+    ],
+    [
+     "JavaScript",
+     "2v5bhgcjp288g.js",
+     47.423
+    ],
+    [
+     "JavaScript",
+     "19c09gweyuw9f.js",
+     72.218
+    ],
+    [
+     "Stylesheet",
+     "2g97ymxyafms-.css",
+     4.652
+    ],
+    [
+     "Font",
+     "archivo-narrow.woff2",
+     20.152
+    ],
+    [
+     "Font",
+     "archivo.woff2",
+     38.648
+    ],
+    [
+     "Picture",
+     "switchback.svg",
+     0.729
+    ],
+    [
+     "Picture",
+     "nightbus.svg",
+     0.73
+    ],
+    [
+     "Picture",
+     "paperboy.svg",
+     0.726
+    ],
+    [
+     "Picture",
+     "lowtide.svg",
+     0.731
+    ],
+    [
+     "Fetch",
+     "about",
+     0.256
+    ],
+    [
+     "Fetch",
+     "switchback",
+     0.227
+    ],
+    [
+     "Fetch",
+     "paperboy",
+     0.226
+    ],
+    [
+     "Fetch",
+     "nightbus",
+     0.226
+    ],
+    [
+     "Fetch",
+     "lowtide",
+     0.225
+    ],
+    [
+     "Fetch",
+     "about",
+     2.816
+    ],
+    [
+     "Fetch",
+     "switchback",
+     0.628
+    ],
+    [
+     "Fetch",
+     "paperboy",
+     0.621
+    ],
+    [
+     "Fetch",
+     "nightbus",
+     0.623
+    ],
+    [
+     "Fetch",
+     "lowtide",
+     0.623
+    ]
+   ],
+   "about": [
+    [
+     "Document",
+     "about",
+     4.4
+    ],
+    [
+     "JavaScript",
+     "0sgc9pjj5lste.js",
+     1.983
+    ],
+    [
+     "JavaScript",
+     "2m_ypaup2_lv5.js",
+     7.701
+    ],
+    [
+     "JavaScript",
+     "turbopack-2lihmh2pdnr2x.js",
+     4.176
+    ],
+    [
+     "JavaScript",
+     "0840za11_k350.js",
+     6.888
+    ],
+    [
+     "JavaScript",
+     "2v5bhgcjp288g.js",
+     47.423
+    ],
+    [
+     "JavaScript",
+     "19c09gweyuw9f.js",
+     72.218
+    ],
+    [
+     "Stylesheet",
+     "2g97ymxyafms-.css",
+     4.652
+    ],
+    [
+     "Font",
+     "archivo-narrow.woff2",
+     20.152
+    ],
+    [
+     "Font",
+     "archivo.woff2",
+     38.648
+    ],
+    [
+     "Fetch",
+     "127.0.0.1",
+     0.183
+    ],
+    [
+     "Fetch",
+     "about",
+     0.256
+    ],
+    [
+     "Fetch",
+     "127.0.0.1",
+     0.569
+    ],
+    [
+     "Fetch",
+     "about",
+     2.816
+    ]
+   ],
+   "drop": [
+    [
+     "Document",
+     "switchback",
+     5.845
+    ],
+    [
+     "JavaScript",
+     "0sgc9pjj5lste.js",
+     1.983
+    ],
+    [
+     "JavaScript",
+     "2m_ypaup2_lv5.js",
+     7.701
+    ],
+    [
+     "JavaScript",
+     "turbopack-2lihmh2pdnr2x.js",
+     4.176
+    ],
+    [
+     "JavaScript",
+     "24rj6k5deayd_.js",
+     2.073
+    ],
+    [
+     "JavaScript",
+     "0840za11_k350.js",
+     6.888
+    ],
+    [
+     "JavaScript",
+     "2v5bhgcjp288g.js",
+     47.423
+    ],
+    [
+     "JavaScript",
+     "19c09gweyuw9f.js",
+     72.218
+    ],
+    [
+     "Stylesheet",
+     "2g97ymxyafms-.css",
+     4.652
+    ],
+    [
+     "Font",
+     "archivo-narrow.woff2",
+     20.152
+    ],
+    [
+     "Font",
+     "archivo.woff2",
+     38.648
+    ],
+    [
+     "Picture",
+     "switchback.svg",
+     0.729
+    ],
+    [
+     "Fetch",
+     "127.0.0.1",
+     0.183
+    ],
+    [
+     "Fetch",
+     "about",
+     0.256
+    ],
+    [
+     "Fetch",
+     "127.0.0.1",
+     0.57
+    ],
+    [
+     "Fetch",
+     "about",
+     2.816
+    ]
+   ]
+  }
+ },
+ "steps": [
+  "An empty folder, the tools and the design",
+  "Blood: the workspace and its packages",
+  "Blood: the database, the home page and the server",
+  "Blood: the wall, in the browser",
+  "Blood: selling a pair",
+  "Blood: live in every window",
+  "Blood: every pair, and how it works",
+  "Blood: hot reload",
+  "Next.js: the project",
+  "Next.js: the database, the layout and the home page",
+  "Next.js: the wall, in the browser",
+  "Next.js: selling a pair",
+  "Next.js: live in every window",
+  "Next.js: every pair, and how it works"
+ ],
+ "chapters": [
+  [
+   null,
+   0,
+   0.1352953866924624
+  ],
+  [
+   null,
+   0.1352953866924624,
+   0.04046822044219273
+  ],
+  [
+   "blood",
+   0.17576360713465514,
+   0.04021768631735714
+  ],
+  [
+   "blood",
+   0.21598129345201228,
+   0.07409546742012485
+  ],
+  [
+   "blood",
+   0.2900767608721372,
+   0.07722714398056968
+  ],
+  [
+   "blood",
+   0.3673039048527068,
+   0.05843708461790066
+  ],
+  [
+   "blood",
+   0.4257409894706075,
+   0.056585915806615504
+  ],
+  [
+   "blood",
+   0.48232690527722294,
+   0.02327183648472786
+  ],
+  [
+   "blood",
+   0.5055987417619509,
+   0.040676998879555726
+  ],
+  [
+   "next",
+   0.5462757406415065,
+   0.027516998044441975
+  ],
+  [
+   "next",
+   0.5737927386859486,
+   0.05104632793525085
+  ],
+  [
+   "next",
+   0.6248390666211995,
+   0.03636920378863271
+  ],
+  [
+   "next",
+   0.6612082704098321,
+   0.035346189445554066
+  ],
+  [
+   "next",
+   0.6965544598553862,
+   0.054456375745513
+  ],
+  [
+   "next",
+   0.7510108356008991,
+   0.028720953699901876
+  ],
+  [
+   null,
+   0.779731789300801,
+   0.016959768395120152
+  ],
+  [
+   null,
+   0.7966915576959213,
+   0.018671751581496664
+  ],
+  [
+   null,
+   0.8153633092774178,
+   0.02961870098056273
+  ],
+  [
+   null,
+   0.8449820102579807,
+   0.02085000661131718
+  ],
+  [
+   null,
+   0.8658320168692978,
+   0.045924296938612184
+  ],
+  [
+   null,
+   0.91175631380791,
+   0.024343565796524535
+  ],
+  [
+   null,
+   0.9360998796044344,
+   0.027022889076016233
+  ],
+  [
+   null,
+   0.9631227686804507,
+   0.036877231319549314
+  ]
+ ],
+ "measure": 0.8153633092774178
+}

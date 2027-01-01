@@ -1,0 +1,10 @@
+node_modules/
+out/
+# Made by tools/: recordings, pictures of documentation pages, word times and specs
+public/takes/
+public/docs/
+public/pages/
+public/specs/
+data/
+public/grounds/
+public/code/

@@ -1,0 +1,8 @@
+/// Counts the primes below three million.
+Package {
+    name: "primes"
+    src: "."
+    entry: "primes.main"
+    toolchain: "0.0.28"
+    caps: [.Stdio]
+}

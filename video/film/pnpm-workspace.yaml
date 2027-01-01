@@ -1,0 +1,10 @@
+packages: []
+# esbuild works without its install script.
+allowBuilds:
+  esbuild: false
+# Remotion pins versions with known flaws. They run only on our own computer, while the film is drawn.
+# Remove when Remotion has moved on.
+overrides:
+  'semver@7': 7.8.6
+  ws: 8.23.0
+  zod: 4.6.7

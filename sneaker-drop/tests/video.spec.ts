@@ -63,9 +63,9 @@ test("the spoken text presses next as often as its scene needs, and covers every
   }
   const presses: Record<string, number> = {};
   for (const { scene, presses: n } of speech.flatMap((s) => s.paragraphs)) if (scene || n) presses[scene ?? "none"] = (presses[scene ?? "none"] ?? 0) + n;
-  // Scenes 3 and 4 are only in the short version, so nobody opens them here.
+  // Scenes 1 to 4 and 11 are only in the short version, so nobody opens them here. The intro has its own pictures in video/film.
   for (const [n, count] of Object.entries(presses)) expect(count, `scene ${n}`).toBe((states[n] ?? 0) - 1);
-  expect(Object.keys(presses)).toEqual(["1", "2", "5", "6", "7", "8", "9", "10", "11", "12"]);
+  expect(Object.keys(presses)).toEqual(["5", "6", "7", "8", "9", "10", "12"]);
   expect(speech.flatMap((s) => s.step ?? [])).toEqual(steps);
 });
 
