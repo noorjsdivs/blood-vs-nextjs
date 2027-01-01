@@ -70,7 +70,7 @@ def main(lesson, what, second, *more):
             print(f"{lesson}: {(b - a) / RATE:.2f}s at {a / RATE:.1f}s is now {KEEP}s")
     else:
         gaps, edge = silences(x, 0.6), RATE // 50
-        a = [g for g in gaps if g[1] < at * RATE - RATE // 2][-1]
+        a = ([(0, 0)] + [g for g in gaps if g[1] < at * RATE - RATE // 2])[-1]  # or the start of the file
         b = [g for g in gaps if g[0] >= at * RATE - RATE // 4][0]
         new = load(more[0])
         ends = silences(new, 0.05)
@@ -79,7 +79,7 @@ def main(lesson, what, second, *more):
         new, old = new[max(0, first - edge):last + edge], x[a[1]:b[0]]
         gain = level(old) / level(new)
         new = array.array("h", [max(-32000, min(32000, int(v * gain))) for v in new])
-        x = x[:a[1] - edge] + new + x[b[0] + edge:]
+        x = x[:max(0, a[1] - edge)] + new + x[b[0] + edge:]
         print(f"{lesson}: {a[1] / RATE:.1f} to {b[0] / RATE:.1f}s replaced, {len(old) / RATE:.1f}s by {len(new) / RATE:.1f}s")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(RATE), "-ac", "1", "-i", "-", kept],
                    input=x.tobytes(), check=True)
