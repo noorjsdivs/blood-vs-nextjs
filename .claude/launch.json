@@ -6,6 +6,12 @@
       "runtimeExecutable": "sh",
       "runtimeArgs": ["-c", "cd \"$(git rev-parse --show-toplevel)/spikes\" && exec ./target/spike-server --port 4100 --db target/browser.db"],
       "port": 4100
+    },
+    {
+      "name": "stage",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["-c", "cd \"$(git rev-parse --show-toplevel)/sneaker-drop\" && exec node stage/stage.ts"],
+      "port": 4400
     }
   ]
 }

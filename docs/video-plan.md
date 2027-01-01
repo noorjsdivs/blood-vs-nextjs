@@ -217,7 +217,7 @@ Say once, clearly: one small store, one Mac, localhost, only Chrome.
 5. Record the rush three times. It takes about 30 seconds, and the shelf is empty after about 9 seconds of buying.
 6. For scenes 4 and 6, start the stores on their own. [The store's README](../sneaker-drop/README.md) has the commands.
 
-**Open before filming:** the stage and the results table count memory in two different ways, so the stage shows higher numbers. In one run it showed 15 MB and 242 MB. The table counts like Activity Monitor: 9.0 MB and 196.4 MB. The stage should be changed to count the same way.
+**Memory on the stage:** it counts like Activity Monitor and like the results table, but it shows one live moment. In test runs Blood showed 4 to 8 MB and Next.js up to 255 MB. Next.js goes above the table's 196.4 MB, because the stage sends in many more orders. Say the table's numbers out loud.
 
 ## Extra clips worth recording
 

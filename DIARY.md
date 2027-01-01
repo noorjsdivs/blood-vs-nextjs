@@ -139,3 +139,4 @@ Written in one go, then about 2 minutes until all 35 tests passed. It had a head
 | Blood's memory seemed to shrink with 1,000 visitors | Surprise: macOS compresses memory, and resident memory leaves that out | The value Activity Monitor shows is used now. Both are saved | ~3 min |
 | My own load generator was partly holding Blood back | My mistake | Rewritten on plain sockets | ~4 min |
 | 160 new connections at once: thousands of failed answers from Next.js | Most likely macOS, which lets only 128 new connections wait. Not checked further | The test uses 96 | - |
+| The stage counted memory in another way than the results table: 15 and 242 MB, against 9.0 and 196.4 | My mistake | The stage now reads the same value as Activity Monitor | ~10 min |

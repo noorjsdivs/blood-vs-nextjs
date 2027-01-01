@@ -1,10 +1,11 @@
 // The stage from SPEC.md: both stores on one page, one crowd button and live readings.
 // Run: node stage/stage.ts   Build both stores first. Starts its own two stores, each with a new database, and stops them at the end.
-import { type ChildProcess, fork, spawnSync } from "node:child_process";
+import { type ChildProcess, execFile, fork, spawnSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { existsSync, readFileSync, rmSync } from "node:fs";
 import { createServer, type ServerResponse } from "node:http";
 import { join } from "node:path";
+import { promisify } from "node:util";
 import { App, type Stack } from "../tests/store.ts";
 import type { Orders, Report } from "./shoppers.ts";
 import { SlowLink } from "./slow.ts";
@@ -79,16 +80,23 @@ setInterval(() => {
   for (const w of windows) w.write(`data: ${text}\n\n`);
 }, 200);
 
-/** Each server with all its child processes, from one look at the process list, in MB. */
-setInterval(() => {
-  const all = spawnSync("ps", ["-axo", "pid=,ppid=,rss="], { encoding: "utf8" }).stdout.trim().split("\n").map((l) => l.trim().split(/\s+/).map(Number) as [number, number, number]);
-  for (const s of both) {
+const command = promisify(execFile);
+async function footprint(pid: number) {
+  try {
+    return Number(/phys_footprint: (\d+) B/.exec((await command("footprint", ["-f", "bytes", "-p", String(pid)])).stdout)?.[1] ?? 0);
+  } catch { return 0; } // The process has just ended.
+}
+/** Each server with all its child processes, in MB, counted like Activity Monitor and bench/lib.ts. Nothing waits for it. */
+async function readMemory() {
+  const all = (await command("ps", ["-axo", "pid=,ppid="])).stdout.trim().split("\n").map((l) => l.trim().split(/\s+/).map(Number) as [number, number]);
+  await Promise.all(both.map(async (s) => {
     const tree = [s.app.pid!];
     for (const pid of tree) for (const [child, parent] of all) if (parent === pid) tree.push(child);
-    s.memory = all.filter(([pid]) => tree.includes(pid)).reduce((n, [, , kb]) => n + kb, 0) / 1024;
-    s.down = s.memory === 0;
-  }
-}, 1000);
+    s.down = !all.some(([pid]) => pid === s.app.pid);
+    s.memory = s.down ? 0 : (await Promise.all(tree.map(footprint))).reduce((n, bytes) => n + bytes, 0) / 2 ** 20;
+  }));
+}
+void (async () => { for (;;) { await readMemory().catch(console.error); await sleep(1000); } })();
 
 // ---- The three buttons ----
 let run = 0; // Goes up when something new starts, so that whatever ran before stops.

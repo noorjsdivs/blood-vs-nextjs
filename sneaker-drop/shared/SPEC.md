@@ -93,7 +93,7 @@ A reading that hasn't been measured yet says "not yet".
 |---|---|
 | Stock live | From the start of the reload until the page's request for live stock reaches the store. The page is visible before that, and buying already works |
 | Delay | From a shopper sending an order until a different shopper's connection shows that pair as sold. Middle value of the last 50 sales. Includes the wait of up to 50 ms |
-| Memory | Resident memory of the server and all its child processes, read from macOS once a second |
+| Memory | Memory of the server and all its child processes, as Activity Monitor shows it, read about once a second |
 | Oversold | Orders confirmed beyond 100, plus any pair number given out twice. Must stay 0 |
 
 **The stage is for showing, not for the results.** Both stores share one Mac there and slow each other down. The numbers in `RESULTS.md` come from
