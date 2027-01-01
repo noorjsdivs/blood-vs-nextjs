@@ -1,14 +1,51 @@
-# LiveVote: Blood vs Next.js
+# Blood vs Next.js: the same app, built twice
 
-The same live voting app, built twice and measured fairly.
+[![Blood Programming Language Is Actually Insane: the video](video/youtube/thumbnail.jpg)](https://youtu.be/8nPyECoE5eo)
 
-The second example is [Hundred, a live sneaker drop store](sneaker-drop/README.md), also built twice, with both stores on one page.
+**[Watch the full build on YouTube](https://youtu.be/8nPyECoE5eo)** (40 minutes), by [Noor Mohammad](https://noormohammad.reactbd.com/) from [ReactBD](https://www.youtube.com/@reactjsBD).
 
-- [RESULTS.md](RESULTS.md): the numbers, and what they don't prove
+One live sneaker store, built once in the new [Blood programming language](https://blood-lang.org) and once in [Next.js](https://nextjs.org), with the same design and the same tests. Then both were measured.
+
+![The same store in Blood and in Next.js, side by side](sneaker-drop/screenshots/both-rush-720.png)
+
+## The results
+
+| | Blood | Next.js | Better |
+|---|---|---|---|
+| Server memory, 1,000 live connections | 9.5 MB | 200.9 MB | Blood |
+| Orders answered per second | 27,085 | 7,746 | Blood |
+| Code sent for the product page | 85.0 kB | 142.5 kB | Blood |
+| Code sent for a page that never changes | 0 kB | 140.4 kB | Blood |
+| Product page visible on slow 4G | 1,406 ms | 1,336 ms | Next.js |
+| Hot reload of an interactive part | 779 ms | 43 ms | Next.js |
+| Clean production build | 11.5 s | 2.1 s | Next.js |
+| Lines of code | 1,107 | 904 | Next.js |
+
+This is one small store on one Mac (Apple M4 Pro), all on localhost. Both stores were written with Claude, an AI. [All results, and what they don't prove](sneaker-drop/RESULTS.md).
+
+Blood is early pre-alpha, and its web framework is only days old. Use it to learn, not for a product you depend on.
+
+## Watch and follow
+
+| | |
+|---|---|
+| This video | [Blood Programming Language Is Actually Insane (I Tested It vs Next.js)](https://youtu.be/8nPyECoE5eo) |
+| New to Blood? | [Blood Language Full Course](https://www.youtube.com/watch?v=wHOxu4rz3fY) |
+| YouTube | [Subscribe to ReactBD](https://www.youtube.com/@reactjsBD?sub_confirmation=1) |
+| Website | [reactbd.com](https://reactbd.com/) and [my portfolio](https://noormohammad.reactbd.com/) |
+| Community | [Discord](https://discord.gg/emtX5zCUku) |
+| Articles | [Medium](https://medium.com/@reactbd) |
+| Support my work | [Buy Me a Coffee](https://buymeacoffee.com/reactbd) |
+
+If this project helped you, a star on GitHub helps other people find it.
+
+## What is in here
+
+- [sneaker-drop/](sneaker-drop/README.md): **Hundred**, the store from the video, in Blood and in Next.js
+- [video/build.md](video/build.md): every build step from the video, from an empty folder
+- [video/](video/audio.md): the spoken text, the plan and the scenes
+- [LiveVote](#the-first-example-livevote): a smaller app, also built twice. Its code is in `apps/`, its numbers are in [RESULTS.md](RESULTS.md)
 - [DIARY.md](DIARY.md): errors, workarounds and surprises
-- [shared/SPEC.md](shared/SPEC.md) and [shared/API.md](shared/API.md): what both apps must do
-- [docs/](docs/): notes for each video chapter, and [both apps side by side](docs/compare/)
-- [video/](video/audio.md): everything for the video: the spoken text, the build step by step, and the scenes
 - [FEASIBILITY.md](FEASIBILITY.md) and `spikes/`: the first proof that Blood could do this
 
 | | Version |
@@ -29,7 +66,40 @@ echo "f3f4f5d1727e2b693b8f1c9a1492b5dd87008c86ea286bee1589cb458e6235fc  .tools/t
 chmod +x .tools/tailwindcss
 ```
 
-## Start Blood: http://127.0.0.1:4100
+## Start the store
+
+```sh
+git clone https://github.com/noorjsdivs/blood-vs-nextjs.git
+cd blood-vs-nextjs
+```
+
+Blood, at http://127.0.0.1:4101. The first build compiles the framework too and takes a few minutes.
+
+```sh
+cd sneaker-drop/blood
+blood pkg fetch
+./build.sh
+HUNDRED_KEY=demo ./dist/hundred
+```
+
+Next.js, at http://127.0.0.1:4201, in a second terminal:
+
+```sh
+cd sneaker-drop/next
+npm ci
+npm run build
+HUNDRED_KEY=demo npm start
+```
+
+`demo` is only an example for your own computer. Choose your own key if you ever put the store online.
+
+To see both side by side with 1,000 shoppers, run `node sneaker-drop/stage/stage.ts` from the repo folder and open http://127.0.0.1:4400. [More about the store](sneaker-drop/README.md)
+
+## The first example: LiveVote
+
+The same live voting app, built twice. What both apps must do: [SPEC.md](shared/SPEC.md) and [API.md](shared/API.md). [Notes](docs/) and [both apps side by side](docs/compare/).
+
+### Start Blood: http://127.0.0.1:4100
 
 The first build compiles the framework too and takes a few minutes.
 
@@ -40,7 +110,7 @@ blood pkg fetch
 ./dist/livevote
 ```
 
-## Start Next.js: http://127.0.0.1:4200
+### Start Next.js: http://127.0.0.1:4200
 
 In a second terminal:
 
@@ -54,7 +124,7 @@ npm start
 Each app makes its own `livevote.db` with 5 polls and 2,000 votes. Delete the file to start again.
 For hot reload use `./dev.sh` (Blood) or `npm run dev` (Next.js).
 
-## Test
+### Test
 
 Build both apps first. The tests start their own servers and databases.
 
@@ -67,7 +137,7 @@ node compare.ts
 
 `compare.ts` compares both apps pixel by pixel at 6 widths.
 
-## Measure
+### Measure
 
 Close other apps and plug the Mac in. This takes about 10 minutes, or up to an hour with `--all`, which adds the 10 clean builds.
 

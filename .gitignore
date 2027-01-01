@@ -15,3 +15,5 @@ dist-dev/
 /video/**/*.mp3
 /video/**/*.wav
 /video/**/*.mp4
+# Title tests, search data and scores: notes for the channel, kept on disk only
+/video/youtube/youtube.md

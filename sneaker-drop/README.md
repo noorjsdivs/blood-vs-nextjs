@@ -1,5 +1,7 @@
 # Hundred: a sneaker drop, built twice
 
+**[Watch how it was built on YouTube](https://youtu.be/8nPyECoE5eo)**
+
 100 pairs, 1,000 shoppers, the same store in Blood and in Next.js. **Both stores work and look the same**, and the stage shows them side by side.
 [RESULTS.md](RESULTS.md) has sizes, memory, lines of code, and the times from a quiet Mac.
 
@@ -8,10 +10,11 @@
 
 ## Start the Blood store
 
-Needs Blood 0.0.28 and the Tailwind CLI, the same as [LiveVote](../README.md).
+Needs Blood 0.0.28 and the Tailwind CLI, as [the main README](../README.md#what-you-need) says.
 
 ```sh
 cd sneaker-drop/blood
+blood pkg fetch
 ./build.sh
 HUNDRED_KEY=demo ./dist/hundred     # http://127.0.0.1:4101
 ```
