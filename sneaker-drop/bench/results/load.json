@@ -1,0 +1,535 @@
+{
+ "about": "Largest Contentful Paint, and time until the drop page asks for live stock, in ms.",
+ "date": "2027-01-01T13:20:11.128Z",
+ "machine": {
+  "cpu": "Apple M4 Pro",
+  "cores": 14,
+  "memoryGB": 48,
+  "macOS": "27.2.1",
+  "node": "v26.12.1",
+  "chrome": "Google Chrome 159.0.8154.113",
+  "power": "Now drawing from 'AC Power'"
+ },
+ "rows": [
+  {
+   "app": "blood",
+   "run": 1,
+   "at": "2027-01-01T13:16:14.746Z",
+   "load": 13.74560546875,
+   "freeBefore": 59.91363799928031,
+   "lcp": {
+    "no limit": {
+     "/about": 76,
+     "/drops/switchback": 56
+    },
+    "fast 4G": {
+     "/about": 396,
+     "/drops/switchback": 440
+    },
+    "slow 4G": {
+     "/about": 1340,
+     "/drops/switchback": 1408
+    }
+   },
+   "live": {
+    "no limit": 40.338999999221414,
+    "fast 4G": 581.4610000015819,
+    "slow 4G": 2028.2990000014252
+   }
+  },
+  {
+   "app": "next",
+   "run": 1,
+   "at": "2027-01-01T13:16:24.054Z",
+   "load": 13.125,
+   "freeBefore": 57.80014378145219,
+   "lcp": {
+    "no limit": {
+     "/about": 48,
+     "/drops/switchback": 56
+    },
+    "fast 4G": {
+     "/about": 408,
+     "/drops/switchback": 412
+    },
+    "slow 4G": {
+     "/about": 1324,
+     "/drops/switchback": 1336
+    }
+   },
+   "live": {
+    "no limit": 96.21100000003935,
+    "fast 4G": 765.8489999994345,
+    "slow 4G": 2899.029000000155
+   }
+  },
+  {
+   "app": "next",
+   "run": 2,
+   "at": "2027-01-01T13:16:38.635Z",
+   "load": 12.412109375,
+   "freeBefore": 60.58420483231157,
+   "lcp": {
+    "no limit": {
+     "/about": 52,
+     "/drops/switchback": 60
+    },
+    "fast 4G": {
+     "/about": 412,
+     "/drops/switchback": 416
+    },
+    "slow 4G": {
+     "/about": 1328,
+     "/drops/switchback": 1344
+    }
+   },
+   "live": {
+    "no limit": 100.58899999785353,
+    "fast 4G": 759.5609999989392,
+    "slow 4G": 2902.135999996972
+   }
+  },
+  {
+   "app": "blood",
+   "run": 2,
+   "at": "2027-01-01T13:16:51.310Z",
+   "load": 12.3505859375,
+   "freeBefore": 73.55992844364937,
+   "lcp": {
+    "no limit": {
+     "/about": 48,
+     "/drops/switchback": 52
+    },
+    "fast 4G": {
+     "/about": 404,
+     "/drops/switchback": 436
+    },
+    "slow 4G": {
+     "/about": 1328,
+     "/drops/switchback": 1404
+    }
+   },
+   "live": {
+    "no limit": 42.21999999936088,
+    "fast 4G": 582.1240000004764,
+    "slow 4G": 2039.600000000064
+   }
+  },
+  {
+   "app": "blood",
+   "run": 3,
+   "at": "2027-01-01T13:17:02.416Z",
+   "load": 11.30029296875,
+   "freeBefore": 43.774527292186946,
+   "lcp": {
+    "no limit": {
+     "/about": 60,
+     "/drops/switchback": 64
+    },
+    "fast 4G": {
+     "/about": 412,
+     "/drops/switchback": 440
+    },
+    "slow 4G": {
+     "/about": 1332,
+     "/drops/switchback": 1412
+    }
+   },
+   "live": {
+    "no limit": 55.58100000052946,
+    "fast 4G": 588.6429999991378,
+    "slow 4G": 2040.9140000010666
+   }
+  },
+  {
+   "app": "next",
+   "run": 3,
+   "at": "2027-01-01T13:17:12.578Z",
+   "load": 14.60986328125,
+   "freeBefore": 57.209469153515066,
+   "lcp": {
+    "no limit": {
+     "/about": 48,
+     "/drops/switchback": 56
+    },
+    "fast 4G": {
+     "/about": 400,
+     "/drops/switchback": 416
+    },
+    "slow 4G": {
+     "/about": 1328,
+     "/drops/switchback": 1340
+    }
+   },
+   "live": {
+    "no limit": 111.70200000196928,
+    "fast 4G": 790.0259999987611,
+    "slow 4G": 2906.040000001667
+   }
+  },
+  {
+   "app": "next",
+   "run": 4,
+   "at": "2027-01-01T13:17:27.225Z",
+   "load": 12.6162109375,
+   "freeBefore": 60.45096635647816,
+   "lcp": {
+    "no limit": {
+     "/about": 44,
+     "/drops/switchback": 60
+    },
+    "fast 4G": {
+     "/about": 408,
+     "/drops/switchback": 416
+    },
+    "slow 4G": {
+     "/about": 1340,
+     "/drops/switchback": 1336
+    }
+   },
+   "live": {
+    "no limit": 105.78499999974156,
+    "fast 4G": 754.7090000007302,
+    "slow 4G": 2888.068000000203
+   }
+  },
+  {
+   "app": "blood",
+   "run": 4,
+   "at": "2027-01-01T13:17:39.948Z",
+   "load": 13.0458984375,
+   "freeBefore": 55.83482944344704,
+   "lcp": {
+    "no limit": {
+     "/about": 40,
+     "/drops/switchback": 64
+    },
+    "fast 4G": {
+     "/about": 404,
+     "/drops/switchback": 440
+    },
+    "slow 4G": {
+     "/about": 1320,
+     "/drops/switchback": 1404
+    }
+   },
+   "live": {
+    "no limit": 61.361999996734085,
+    "fast 4G": 588.5119999984454,
+    "slow 4G": 2039.7360000024491
+   }
+  },
+  {
+   "app": "blood",
+   "run": 5,
+   "at": "2027-01-01T13:17:51.563Z",
+   "load": 11.94287109375,
+   "freeBefore": 71.07053347654852,
+   "lcp": {
+    "no limit": {
+     "/about": 40,
+     "/drops/switchback": 48
+    },
+    "fast 4G": {
+     "/about": 396,
+     "/drops/switchback": 444
+    },
+    "slow 4G": {
+     "/about": 1328,
+     "/drops/switchback": 1412
+    }
+   },
+   "live": {
+    "no limit": 42.796999998245155,
+    "fast 4G": 587.1540000007371,
+    "slow 4G": 2040.450000000419
+   }
+  },
+  {
+   "app": "next",
+   "run": 5,
+   "at": "2027-01-01T13:18:00.748Z",
+   "load": 11.35546875,
+   "freeBefore": 62.94434470377019,
+   "lcp": {
+    "no limit": {
+     "/about": 44,
+     "/drops/switchback": 52
+    },
+    "fast 4G": {
+     "/about": 404,
+     "/drops/switchback": 400
+    },
+    "slow 4G": {
+     "/about": 1320,
+     "/drops/switchback": 1328
+    }
+   },
+   "live": {
+    "no limit": 95.47000000020489,
+    "fast 4G": 762.231000000611,
+    "slow 4G": 2888.003000000026
+   }
+  },
+  {
+   "app": "next",
+   "run": 6,
+   "at": "2027-01-01T13:18:15.109Z",
+   "load": 10.13818359375,
+   "freeBefore": 68.87773395482252,
+   "lcp": {
+    "no limit": {
+     "/about": 72,
+     "/drops/switchback": 76
+    },
+    "fast 4G": {
+     "/about": 416,
+     "/drops/switchback": 392
+    },
+    "slow 4G": {
+     "/about": 1332,
+     "/drops/switchback": 1320
+    }
+   },
+   "live": {
+    "no limit": 67.31700000091223,
+    "fast 4G": 749.311999999918,
+    "slow 4G": 2878.579999996873
+   }
+  },
+  {
+   "app": "blood",
+   "run": 6,
+   "at": "2027-01-01T13:18:27.249Z",
+   "load": 9.56884765625,
+   "freeBefore": 73.29749103942652,
+   "lcp": {
+    "no limit": {
+     "/about": 40,
+     "/drops/switchback": 40
+    },
+    "fast 4G": {
+     "/about": 388,
+     "/drops/switchback": 432
+    },
+    "slow 4G": {
+     "/about": 1316,
+     "/drops/switchback": 1396
+    }
+   },
+   "live": {
+    "no limit": 45.17200000191224,
+    "fast 4G": 576.4579999995476,
+    "slow 4G": 2029.411000003165
+   }
+  },
+  {
+   "app": "blood",
+   "run": 7,
+   "at": "2027-01-01T13:18:38.336Z",
+   "load": 9.01953125,
+   "freeBefore": 53.550932568149214,
+   "lcp": {
+    "no limit": {
+     "/about": 44,
+     "/drops/switchback": 64
+    },
+    "fast 4G": {
+     "/about": 404,
+     "/drops/switchback": 444
+    },
+    "slow 4G": {
+     "/about": 1332,
+     "/drops/switchback": 1400
+    }
+   },
+   "live": {
+    "no limit": 48.45099999874947,
+    "fast 4G": 590.2989999995043,
+    "slow 4G": 2037.8950000012992
+   }
+  },
+  {
+   "app": "next",
+   "run": 7,
+   "at": "2027-01-01T13:18:47.864Z",
+   "load": 8.5546875,
+   "freeBefore": 56.17372577171572,
+   "lcp": {
+    "no limit": {
+     "/about": 60,
+     "/drops/switchback": 64
+    },
+    "fast 4G": {
+     "/about": 400,
+     "/drops/switchback": 416
+    },
+    "slow 4G": {
+     "/about": 1320,
+     "/drops/switchback": 1328
+    }
+   },
+   "live": {
+    "no limit": 112.95400000017253,
+    "fast 4G": 757.6960000005784,
+    "slow 4G": 2896.998000000167
+   }
+  },
+  {
+   "app": "next",
+   "run": 8,
+   "at": "2027-01-01T13:19:02.581Z",
+   "load": 8.431640625,
+   "freeBefore": 61.30653266331658,
+   "lcp": {
+    "no limit": {
+     "/about": 48,
+     "/drops/switchback": 60
+    },
+    "fast 4G": {
+     "/about": 404,
+     "/drops/switchback": 408
+    },
+    "slow 4G": {
+     "/about": 1324,
+     "/drops/switchback": 1336
+    }
+   },
+   "live": {
+    "no limit": 117.31700000018463,
+    "fast 4G": 764.9580000033893,
+    "slow 4G": 2907.113000001118
+   }
+  },
+  {
+   "app": "blood",
+   "run": 8,
+   "at": "2027-01-01T13:19:15.224Z",
+   "load": 7.97216796875,
+   "freeBefore": 55.543595263724434,
+   "lcp": {
+    "no limit": {
+     "/about": 40,
+     "/drops/switchback": 56
+    },
+    "fast 4G": {
+     "/about": 408,
+     "/drops/switchback": 436
+    },
+    "slow 4G": {
+     "/about": 1340,
+     "/drops/switchback": 1404
+    }
+   },
+   "live": {
+    "no limit": 56.97100000179489,
+    "fast 4G": 581.2300000034156,
+    "slow 4G": 2046.5520000034303
+   }
+  },
+  {
+   "app": "blood",
+   "run": 9,
+   "at": "2027-01-01T13:19:26.572Z",
+   "load": 7.2744140625,
+   "freeBefore": 69.55587392550143,
+   "lcp": {
+    "no limit": {
+     "/about": 48,
+     "/drops/switchback": 44
+    },
+    "fast 4G": {
+     "/about": 400,
+     "/drops/switchback": 428
+    },
+    "slow 4G": {
+     "/about": 1320,
+     "/drops/switchback": 1408
+    }
+   },
+   "live": {
+    "no limit": 28.180999997857725,
+    "fast 4G": 573.0039999980363,
+    "slow 4G": 2041.4400000008754
+   }
+  },
+  {
+   "app": "next",
+   "run": 9,
+   "at": "2027-01-01T13:19:35.744Z",
+   "load": 7.3115234375,
+   "freeBefore": 43.30708661417323,
+   "lcp": {
+    "no limit": {
+     "/about": 56,
+     "/drops/switchback": 72
+    },
+    "fast 4G": {
+     "/about": 408,
+     "/drops/switchback": 416
+    },
+    "slow 4G": {
+     "/about": 1340,
+     "/drops/switchback": 1328
+    }
+   },
+   "live": {
+    "no limit": 124.71999999979744,
+    "fast 4G": 768.5910000000149,
+    "slow 4G": 2892.5300000009884
+   }
+  },
+  {
+   "app": "next",
+   "run": 10,
+   "at": "2027-01-01T13:19:50.677Z",
+   "load": 7.1005859375,
+   "freeBefore": 42.13926776740847,
+   "lcp": {
+    "no limit": {
+     "/about": 88,
+     "/drops/switchback": 84
+    },
+    "fast 4G": {
+     "/about": 408,
+     "/drops/switchback": 400
+    },
+    "slow 4G": {
+     "/about": 1340,
+     "/drops/switchback": 1340
+    }
+   },
+   "live": {
+    "no limit": 128.78300000011222,
+    "fast 4G": 749.4189999997616,
+    "slow 4G": 2916.471000000456
+   }
+  },
+  {
+   "app": "blood",
+   "run": 10,
+   "at": "2027-01-01T13:20:03.857Z",
+   "load": 7.3857421875,
+   "freeBefore": 44.05017921146953,
+   "lcp": {
+    "no limit": {
+     "/about": 40,
+     "/drops/switchback": 56
+    },
+    "fast 4G": {
+     "/about": 412,
+     "/drops/switchback": 432
+    },
+    "slow 4G": {
+     "/about": 1308,
+     "/drops/switchback": 1408
+    }
+   },
+   "live": {
+    "no limit": 44.797999998991145,
+    "fast 4G": 580.8580000011716,
+    "slow 4G": 2038.459999999759
+   }
+  }
+ ]
+}

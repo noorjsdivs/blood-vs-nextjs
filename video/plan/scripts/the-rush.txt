@@ -13,17 +13,17 @@ Here is every pair, in the order they sold. One to a hundred, in both stores. No
 [STAGE 8 :: The memory of both servers]
 [next] So, what did it cost? [next] With a thousand open windows, Blood's server uses about ten megabytes of memory. Next J S uses two hundred and one. [pause]
 
-[STAGE 8 :: The delay and the orders per second. Without valid measurements they say "Not measured yet"]
-[next] [next] The two speed tests here are still open, so let's stay with the memory. [pause]
-later: [next] Until other people see a sale, it takes [DELAY, Blood] in Blood, and [DELAY, Next.js] in Next J S. Up to fifty milliseconds of that is our own heartbeat. [pause] [next] And in one second, Blood answers [ORDERS, Blood] orders, and Next J S [ORDERS, Next.js]. [pause]
+[STAGE 8 :: The delay and the orders per second.]
+[next] Until other people see a sale, it takes thirty-five milliseconds in Blood, and thirty-nine in Next J S. That's too close to call, because most of it is our own heartbeat. [pause] [next] But in one second, Blood answers twenty-seven thousand orders, and Next J S seven thousand seven hundred. That's three and a half times as many. [pause]
 
 [STAGE 8 :: Blood's memory, taken apart]
-[next] Why is it so different? [next] Blood's server is one compiled program, and it has no garbage collector. That's a helper that runs next to your code, and looks for memory that nobody needs anymore. Blood settles that while it compiles. [pause] So everything that you see fits in ten megabytes. [pause]
+[next] Back to the memory. Why is it so different? [next] Blood's server is one compiled program, and it has no garbage collector. That's a helper that runs next to your code, and looks for memory that nobody needs anymore. Blood settles that while it compiles. [pause] So everything that you see fits in ten megabytes. [pause]
 
 [STAGE 8 :: The memory of Next.js, taken apart]
 [next] Next J S runs inside Node. So I also tested a plain Node server, without Next J S. For the same thousand connections, that alone needs fifty-four. [pause] [next] The rest is Next J S and our store. So a good part of it is the price of a whole Java Script engine, and you'd pay that with any Node framework. [pause]
 
 facts:
-9.7 and 201.3 MB with 1,000 connections, and 54.2 MB for a plain Node.js server | RESULTS.md, sections 2 and 5
+9.5 and 200.9 MB with 1,000 connections, and 54.2 MB for a plain Node.js server | RESULTS.md, sections 2 and 5
+35 and 39 ms with 1,000 connections, 27,085 and 7,746 orders per second | RESULTS.md, section 6
 Nobody gets pair 101 | tests/stage.spec.ts: 1,000 shoppers, and nothing is oversold
 Blood has no garbage collector | README.md of github.com/anomalyco/blood at v0.0.28

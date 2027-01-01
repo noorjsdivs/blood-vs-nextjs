@@ -43,4 +43,4 @@ A header (`goal:` and `mention:`), an empty line, then one block for each paragr
 | JavaScript, TypeScript, WebAssembly | Java Script, Type Script, Web Assembly |
 | SQL, SQLite | S Q L, S Q Lite |
 | HTML, CSS, JSX, npm, UI, AI | H T M L, C S S, J S X, N P M, U I, A I |
-| 85.0 kB, 201.3 MB | eighty-five kilobytes, two hundred and one |
+| 85.0 kB, 200.9 MB | eighty-five kilobytes, two hundred and one |

@@ -1,0 +1,395 @@
+{
+ "about": "Answers per second with 96 connections that never pause, for 4 s after a 3 s warm-up, and server processor time in ms per 1,000 answers.",
+ "date": "2027-01-01T14:24:20.829Z",
+ "machine": {
+  "cpu": "Apple M4 Pro",
+  "cores": 14,
+  "memoryGB": 48,
+  "macOS": "27.2.1",
+  "node": "v26.12.1",
+  "chrome": "Google Chrome 159.0.8154.113",
+  "power": "Now drawing from 'AC Power'"
+ },
+ "rows": [
+  {
+   "app": "blood",
+   "run": 1,
+   "at": "2027-01-01T14:18:34.171Z",
+   "load": 2.37890625,
+   "freeBefore": 91.96556671449068,
+   "pages": {
+    "perSecond": 9862.5,
+    "wrong": 0,
+    "cpuMsPer1000": 101.39416983523446
+   },
+   "orders": {
+    "perSecond": 27023,
+    "wrong": 0,
+    "cpuMsPer1000": 36.820486252451616
+   },
+   "sold": 100,
+   "oversold": 0
+  },
+  {
+   "app": "next",
+   "run": 1,
+   "at": "2027-01-01T14:18:50.586Z",
+   "load": 2.509765625,
+   "freeBefore": 93.44086021505376,
+   "pages": {
+    "perSecond": 1205,
+    "wrong": 0,
+    "cpuMsPer1000": 1317.4273858921163
+   },
+   "orders": {
+    "perSecond": 7598.5,
+    "wrong": 0,
+    "cpuMsPer1000": 158.25491873396064
+   },
+   "sold": 100,
+   "oversold": 0
+  },
+  {
+   "app": "next",
+   "run": 2,
+   "at": "2027-01-01T14:19:09.215Z",
+   "load": 2.9599609375,
+   "freeBefore": 93.29749103942653,
+   "pages": {
+    "perSecond": 1188,
+    "wrong": 0,
+    "cpuMsPer1000": 1336.2794612794612
+   },
+   "orders": {
+    "perSecond": 7613,
+    "wrong": 0,
+    "cpuMsPer1000": 158.61027190332328
+   },
+   "sold": 100,
+   "oversold": 0
+  },
+  {
+   "app": "blood",
+   "run": 2,
+   "at": "2027-01-01T14:19:25.840Z",
+   "load": 2.83251953125,
+   "freeBefore": 91.71746145571889,
+   "pages": {
+    "perSecond": 10084.25,
+    "wrong": 0,
+    "cpuMsPer1000": 99.41245010784142
+   },
+   "orders": {
+    "perSecond": 26941.5,
+    "wrong": 0,
+    "cpuMsPer1000": 36.93187090548039
+   },
+   "sold": 100,
+   "oversold": 0
+  },
+  {
+   "app": "blood",
+   "run": 3,
+   "at": "2027-01-01T14:19:44.285Z",
+   "load": 3.14453125,
+   "freeBefore": 90.92539454806314,
+   "pages": {
+    "perSecond": 10116,
+    "wrong": 0,
+    "cpuMsPer1000": 99.10043495452749
+   },
+   "orders": {
+    "perSecond": 27194.5,
+    "wrong": 0,
+    "cpuMsPer1000": 36.68021107209178
+   },
+   "sold": 100,
+   "oversold": 0
+  },
+  {
+   "app": "next",
+   "run": 3,
+   "at": "2027-01-01T14:20:00.720Z",
+   "load": 3.33984375,
+   "freeBefore": 91.72932330827066,
+   "pages": {
+    "perSecond": 1193.25,
+    "wrong": 0,
+    "cpuMsPer1000": 1336.6855227320345
+   },
+   "orders": {
+    "perSecond": 7638,
+    "wrong": 0,
+    "cpuMsPer1000": 157.43650170201622
+   },
+   "sold": 100,
+   "oversold": 0
+  },
+  {
+   "app": "next",
+   "run": 4,
+   "at": "2027-01-01T14:20:19.354Z",
+   "load": 3.69287109375,
+   "freeBefore": 92.9108485499463,
+   "pages": {
+    "perSecond": 1188,
+    "wrong": 0,
+    "cpuMsPer1000": 1334.175084175084
+   },
+   "orders": {
+    "perSecond": 7745,
+    "wrong": 0,
+    "cpuMsPer1000": 155.58424790187217
+   },
+   "sold": 100,
+   "oversold": 0
+  },
+  {
+   "app": "blood",
+   "run": 4,
+   "at": "2027-01-01T14:20:35.972Z",
+   "load": 3.193359375,
+   "freeBefore": 91.33548156104547,
+   "pages": {
+    "perSecond": 10086.75,
+    "wrong": 0,
+    "cpuMsPer1000": 99.38781074181476
+   },
+   "orders": {
+    "perSecond": 27063,
+    "wrong": 0,
+    "cpuMsPer1000": 36.76606436832576
+   },
+   "sold": 100,
+   "oversold": 0
+  },
+  {
+   "app": "blood",
+   "run": 5,
+   "at": "2027-01-01T14:20:54.411Z",
+   "load": 2.76220703125,
+   "freeBefore": 92.2883787661406,
+   "pages": {
+    "perSecond": 10088,
+    "wrong": 0,
+    "cpuMsPer1000": 99.37549563838223
+   },
+   "orders": {
+    "perSecond": 27098.75,
+    "wrong": 0,
+    "cpuMsPer1000": 36.717560773098384
+   },
+   "sold": 100,
+   "oversold": 0
+  },
+  {
+   "app": "next",
+   "run": 5,
+   "at": "2027-01-01T14:21:10.852Z",
+   "load": 2.51904296875,
+   "freeBefore": 91.24820659971306,
+   "pages": {
+    "perSecond": 1175,
+    "wrong": 0,
+    "cpuMsPer1000": 1348.936170212766
+   },
+   "orders": {
+    "perSecond": 7576.5,
+    "wrong": 0,
+    "cpuMsPer1000": 159.04441364746256
+   },
+   "sold": 100,
+   "oversold": 0
+  },
+  {
+   "app": "next",
+   "run": 6,
+   "at": "2027-01-01T14:21:29.482Z",
+   "load": 3.4599609375,
+   "freeBefore": 88.65425912670007,
+   "pages": {
+    "perSecond": 1138.25,
+    "wrong": 0,
+    "cpuMsPer1000": 1392.4884691412256
+   },
+   "orders": {
+    "perSecond": 7746.25,
+    "wrong": 0,
+    "cpuMsPer1000": 155.2364047119574
+   },
+   "sold": 100,
+   "oversold": 0
+  },
+  {
+   "app": "blood",
+   "run": 6,
+   "at": "2027-01-01T14:21:46.110Z",
+   "load": 3.6044921875,
+   "freeBefore": 93.39285714285714,
+   "pages": {
+    "perSecond": 10099.5,
+    "wrong": 0,
+    "cpuMsPer1000": 98.76726570622309
+   },
+   "orders": {
+    "perSecond": 27070.25,
+    "wrong": 0,
+    "cpuMsPer1000": 36.75621761897286
+   },
+   "sold": 100,
+   "oversold": 0
+  },
+  {
+   "app": "blood",
+   "run": 7,
+   "at": "2027-01-01T14:22:04.552Z",
+   "load": 3.3095703125,
+   "freeBefore": 94.92131616595137,
+   "pages": {
+    "perSecond": 10209.5,
+    "wrong": 0,
+    "cpuMsPer1000": 98.19285959155688
+   },
+   "orders": {
+    "perSecond": 27277.25,
+    "wrong": 0,
+    "cpuMsPer1000": 36.56893565150446
+   },
+   "sold": 100,
+   "oversold": 0
+  },
+  {
+   "app": "next",
+   "run": 7,
+   "at": "2027-01-01T14:22:20.987Z",
+   "load": 4.3623046875,
+   "freeBefore": 96.0243553008596,
+   "pages": {
+    "perSecond": 1195.25,
+    "wrong": 0,
+    "cpuMsPer1000": 1334.448860071115
+   },
+   "orders": {
+    "perSecond": 7802.5,
+    "wrong": 0,
+    "cpuMsPer1000": 153.47644985581545
+   },
+   "sold": 100,
+   "oversold": 0
+  },
+  {
+   "app": "next",
+   "run": 8,
+   "at": "2027-01-01T14:22:39.624Z",
+   "load": 5.3525390625,
+   "freeBefore": 95.31305903398926,
+   "pages": {
+    "perSecond": 1191.5,
+    "wrong": 0,
+    "cpuMsPer1000": 1334.4523709609734
+   },
+   "orders": {
+    "perSecond": 7885.25,
+    "wrong": 0,
+    "cpuMsPer1000": 152.18287308582478
+   },
+   "sold": 100,
+   "oversold": 0
+  },
+  {
+   "app": "blood",
+   "run": 8,
+   "at": "2027-01-01T14:22:56.247Z",
+   "load": 4.55908203125,
+   "freeBefore": 93.01575931232091,
+   "pages": {
+    "perSecond": 10190.5,
+    "wrong": 0,
+    "cpuMsPer1000": 98.13061184436485
+   },
+   "orders": {
+    "perSecond": 27207,
+    "wrong": 0,
+    "cpuMsPer1000": 36.57147057742493
+   },
+   "sold": 100,
+   "oversold": 0
+  },
+  {
+   "app": "blood",
+   "run": 9,
+   "at": "2027-01-01T14:23:14.682Z",
+   "load": 4.2001953125,
+   "freeBefore": 93.88193202146691,
+   "pages": {
+    "perSecond": 10209,
+    "wrong": 0,
+    "cpuMsPer1000": 98.19766872367519
+   },
+   "orders": {
+    "perSecond": 26964.75,
+    "wrong": 0,
+    "cpuMsPer1000": 36.99274052234862
+   },
+   "sold": 100,
+   "oversold": 0
+  },
+  {
+   "app": "next",
+   "run": 9,
+   "at": "2027-01-01T14:23:31.108Z",
+   "load": 5.44921875,
+   "freeBefore": 71.59172019985725,
+   "pages": {
+    "perSecond": 1188,
+    "wrong": 0,
+    "cpuMsPer1000": 1342.5925925925926
+   },
+   "orders": {
+    "perSecond": 7780,
+    "wrong": 0,
+    "cpuMsPer1000": 154.56298200514138
+   },
+   "sold": 100,
+   "oversold": 0
+  },
+  {
+   "app": "next",
+   "run": 10,
+   "at": "2027-01-01T14:23:49.735Z",
+   "load": 11.10595703125,
+   "freeBefore": 71.3877987870139,
+   "pages": {
+    "perSecond": 1191.5,
+    "wrong": 0,
+    "cpuMsPer1000": 1334.4523709609734
+   },
+   "orders": {
+    "perSecond": 7821.5,
+    "wrong": 0,
+    "cpuMsPer1000": 154.0625199769865
+   },
+   "sold": 100,
+   "oversold": 0
+  },
+  {
+   "app": "blood",
+   "run": 10,
+   "at": "2027-01-01T14:24:06.362Z",
+   "load": 11.52783203125,
+   "freeBefore": 68.47748391708363,
+   "pages": {
+    "perSecond": 10208.75,
+    "wrong": 0,
+    "cpuMsPer1000": 98.20007346638911
+   },
+   "orders": {
+    "perSecond": 27163.25,
+    "wrong": 0,
+    "cpuMsPer1000": 36.6303737586629
+   },
+   "sold": 100,
+   "oversold": 0
+  }
+ ]
+}

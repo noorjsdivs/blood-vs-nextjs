@@ -157,3 +157,10 @@ Written in one go, then about 2 minutes until all 35 tests passed. It had a head
 | Blood: a second copy of the store on the same Mac couldn't start hot reload: "belongs to workspace ..." | Our mistake: one cache for all copies | One cache per folder. Found by following our own build steps in an empty folder | ~5 min |
 | Blood's lock file can't be copied before the hot reload packages are allowed | Surprise | Each step lets Blood write it with `blood pkg lock`. At the end it is the same file | ~3 min |
 | Three stage tests failed although nothing had changed: one person too many in the store | Our mistake: a browser tab with the stage was still open, and it joins every new stage by itself | The tests' stage now answers only the tests | ~10 min |
+
+## The times, at last (1 January 2027, evening)
+
+- The Mac got quiet around 19:00. Load, hot reload and both builds counted at once. In the first try, the live test had 9 busy runs of 20, and the orders test 4. The rule allows 2, so both were run again as a whole. Then no run was busy.
+- Surprise: on slow 4G, Next.js shows the product page 70 ms earlier. Blood goes live 860 ms earlier.
+- Surprise: the clean build takes Blood 11.5 s and Next.js 2.1 s. Blood compiles the whole framework each time the cache is empty.
+- Sales reach other windows about equally fast. Most of that time is the 50 ms beat we chose ourselves.

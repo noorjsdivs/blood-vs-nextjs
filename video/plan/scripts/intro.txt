@@ -31,9 +31,8 @@ So, here are the results, all of them. [next] The code your browser downloads fo
 [STAGE 11 :: The lines for memory, the server folder and the lines of code]
 [next] Memory with a thousand visitors, ten megabytes against two hundred and one. [next] The folder you put on a server, seven megabytes against thirty-four and a half. [pause] [next] And lines of code. Here, Next J S wins. It needs nine hundred and four, and Blood needs one thousand one hundred and seven. [pause]
 
-[STAGE 11 :: The five lines for times. Without valid measurements they say "Not measured yet"]
-[next] [next] [next] [next] [next] The last five are times, and they're empty on purpose. My Mac was too busy to measure them fairly, and I won't show you a number that I don't trust. [pause]
-later: [next] Until the stock is live on a slow connection, [LOAD-LIVE, Blood] against [LOAD-LIVE, Next.js]. [next] Until others see a sale, [DELAY, Blood] against [DELAY, Next.js]. [pause] [next] Orders in one second, [ORDERS, Blood] against [ORDERS, Next.js]. [next] From saving a file to seeing it, [RELOAD, Blood] against [RELOAD, Next.js]. [next] And a clean build, [BUILD, Blood] against [BUILD, Next.js]. [pause]
+[STAGE 11 :: The five lines for times]
+[next] Until the stock is live on a slow connection, two seconds against two point nine. [next] Until others see a sale, thirty-five milliseconds against thirty-nine. That's too close to call. [pause] [next] Orders in one second, twenty-seven thousand against seven thousand seven hundred. [next] From saving a file to seeing it, eight tenths of a second against less than one tenth. That's Next J S again. [next] And a clean build, eleven and a half seconds against two. Next J S wins that, too. [pause]
 
 [S One number from the table comes forward, and a question mark stands next to it]
 Those are the numbers. But a number without a reason doesn't help you much. So we'll build both stores, and you'll see where each of these lines comes from. [pause]
@@ -75,11 +74,11 @@ At the end, your files are the same as mine, line by line. I have a script that 
 If you only want the numbers and the reasons, jump to the end, where we measure. Everybody else, open a terminal, and let's build. [pause]
 
 facts:
-With 1,000 live connections, Blood needs 9.7 MB and Next.js 201.3 MB | RESULTS.md, section 2
+With 1,000 live connections, Blood needs 9.5 MB and Next.js 200.9 MB | RESULTS.md, section 2
 Code on the product page is 85.0 kB and 142.5 kB, and JavaScript on the text page is 0 kB and 140.4 kB | RESULTS.md, section 1
 The deploy folder is 6.9 MB and 34.5 MB | RESULTS.md, section 3
 904 lines in Next.js and 1,107 in Blood | RESULTS.md, section 4
-The five times are not measured | RESULTS.md, section 6
+Live on slow 4G after 2,040 and 2,898 ms, a sale in another window after 35 and 39 ms, 27,085 and 7,746 orders per second, 779 and 43 ms for hot reload, 11.5 and 2.1 s for a clean build | RESULTS.md, section 6
 Blood is made by Anomaly, the company behind OpenCode, and Kit Langton created it because building and testing got slow when working with AI agents | theneuron.ai, "OpenCode's Creators Just Launched Blood", 29 December 2026, read 1 January 2027. The project belongs to github.com/anomalyco, like opencode
 First release on 22 December 2026 (v0.0.19), 33,705 stars on 1 January 2027 | github.com/anomalyco/blood, read through the GitHub API. **Look again before filming**
 0.0.28 came out on 30 December 2026, and 0.0.29 and 0.0.30 within two days | github.com/anomalyco/blood/releases

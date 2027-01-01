@@ -55,7 +55,7 @@ ${rows.map((r, i) => `| ${r.part.id} | ${link(r)} | ${r.goal} | ${r.run ? r.run.
 
 ## Before you record
 
-1. **The five times are not measured yet.** The scripts say so openly. Once [the results](../sneaker-drop/RESULTS.md) have them, ${rows.filter((r) => r.later.length).map(link).join(", ")} need new words, which wait in their own section there. Those parts then have to be recorded again.
+1. All numbers in the text come from [the results](../sneaker-drop/RESULTS.md). If a test is run again, compare them first.
 2. Put the code where viewers can get it. The text says it is "in the project", and the first build step copies files from it.
 3. Record the build in a new, empty folder, with [build.md](build.md) next to it. Your finished copy stays as it is.
 4. For the scenes with the stage, follow [the scene plan](plan/scenes.md#before-you-record).

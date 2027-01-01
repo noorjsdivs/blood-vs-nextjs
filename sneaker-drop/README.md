@@ -1,7 +1,7 @@
 # Hundred: a sneaker drop, built twice
 
 100 pairs, 1,000 shoppers, the same store in Blood and in Next.js. **Both stores work and look the same**, and the stage shows them side by side.
-[RESULTS.md](RESULTS.md) has sizes, memory and lines of code. The times still need a quiet Mac.
+[RESULTS.md](RESULTS.md) has sizes, memory, lines of code, and the times from a quiet Mac.
 
 - [What it does](shared/SPEC.md) and [the API contract](shared/API.md)
 - How they are made: [Blood](../docs/ch08.md), [Next.js](../docs/ch09.md), [the stage](../docs/ch10.md)

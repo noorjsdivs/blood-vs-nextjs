@@ -12,7 +12,7 @@ Only the ` ```text ` block below is spoken. Everything else is notes for the edi
 | Project | Blood vs Next.js: 00 Intro |
 | Voice | Noor – OrbitX natural |
 | Style | Calm, clear teacher in one even tone from the first line to the last. No delivery cues |
-| Target length | About 4:30 of voice (787 words at 205 a minute, plus the pauses) |
+| Target length | About 4:45 of voice (836 words at 205 a minute, plus the pauses) |
 | Audience | React and Next.js developers. No knowledge of Blood is needed |
 | Goal | Show both stores selling out and every result first, then say what Blood is, the rules, and how to build along |
 | Must mention | a thousand people and a hundred pairs · why Blood is a topic · which side is Next.js · every result · what Blood is · the four rules · the five slices · the last part has the numbers |
@@ -42,7 +42,7 @@ So, here are the results, all of them. The code your browser downloads for the p
 
 Memory with a thousand visitors, ten megabytes against two hundred and one. The folder you put on a server, seven megabytes against thirty-four and a half. [pause] And lines of code. Here, Next J S wins. It needs nine hundred and four, and Blood needs one thousand one hundred and seven. [pause]
 
-The last five are times, and they're empty on purpose. My Mac was too busy to measure them fairly, and I won't show you a number that I don't trust. [pause]
+Until the stock is live on a slow connection, two seconds against two point nine. Until others see a sale, thirty-five milliseconds against thirty-nine. That's too close to call. [pause] Orders in one second, twenty-seven thousand against seven thousand seven hundred. From saving a file to seeing it, eight tenths of a second against less than one tenth. That's Next J S again. And a clean build, eleven and a half seconds against two. Next J S wins that, too. [pause]
 
 Those are the numbers. But a number without a reason doesn't help you much. So we'll build both stores, and you'll see where each of these lines comes from. [pause]
 
@@ -71,14 +71,6 @@ At the end, your files are the same as mine, line by line. I have a script that 
 If you only want the numbers and the reasons, jump to the end, where we measure. Everybody else, open a terminal, and let's build. [pause]
 ```
 
-## When the times are measured
-
-These paragraphs wait for numbers from [the results](../../../sneaker-drop/RESULTS.md). Write each number in words in the draft, in place of the paragraph above, and compile again. If a result says "too close to call", don't name a winner.
-
-| # | Say this then |
-| --- | --- |
-| 11 | [next] Until the stock is live on a slow connection, [LOAD-LIVE, Blood] against [LOAD-LIVE, Next.js]. [next] Until others see a sale, [DELAY, Blood] against [DELAY, Next.js]. [pause] [next] Orders in one second, [ORDERS, Blood] against [ORDERS, Next.js]. [next] From saving a file to seeing it, [RELOAD, Blood] against [RELOAD, Next.js]. [next] And a clean build, [BUILD, Blood] against [BUILD, Next.js]. [pause] |
-
 ## Scene map
 
 One row for each paragraph above. The times are estimates until the voice is recorded.
@@ -95,30 +87,30 @@ One row for each paragraph above. The times are estimates until the voice is rec
 | 8 | 1:01 | "Today we build both" | An empty folder opens, and both stores grow out of it |
 | 9 | 1:09 | "So, here are the" | **Scene 11** in `/notes`. The full table. Each press shows one line. **Right arrow** at "The code your browser", "On a page that" |
 | 10 | 1:27 | "Memory with a thousand" | **Scene 11** in `/notes`. The lines for memory, the server folder and the lines of code. **Right arrow** at "Memory with a thousand", "The folder you put", "And lines of code." |
-| 11 | 1:44 | "The last five are" | **Scene 11** in `/notes`. The five lines for times. Without valid measurements they say "Not measured yet". **Right arrow** at "The last five are", "The last five are", "The last five are", "The last five are", "The last five are" |
-| 12 | 1:54 | "Those are the numbers." | One number from the table comes forward, and a question mark stands next to it |
-| 13 | 2:04 | "If you like it" | The ReactBD card. Subscribe is pressed as it is said |
-| 14 | 2:14 | "So, what is Blood?" | **Scene 2** in `/notes`. The title, then a line with each press. **Right arrow** at "The server is one", "The interactive parts run" |
-| 15 | 2:26 | "Why would anybody make" | A person and a few small robots work on the same code. They all wait in front of a slow machine, and then a new machine rolls in |
-| 16 | 2:40 | "And it's version zero" | **Scene 2** in `/notes`. The version number. **Right arrow** at "And it's version zero" |
-| 17 | 2:49 | "To make this fair," | **Scene 2** in `/notes`. The first two rules. **Right arrow** at "To make this fair,", "One. The same design,", "Two. In the Blood" |
-| 18 | 3:03 | "Three. I built both" | **Scene 2** in `/notes`. The last two rules. **Right arrow** at "Three. I built both", "And four. If Next" |
-| 19 | 3:15 | "This is the store" | The finished store. The home page, then a product page. A size is picked, a pair is bought, and "Pair 1 of 100 is yours" appears |
-| 20 | 3:33 | "We build it in" | Five slices appear one after the other: home, wall, buying, live, last pages. Then the same five again, under them |
-| 21 | 3:49 | "After every slice, the" | The five slices light up, and a browser window opens after each one |
-| 22 | 3:58 | "All the code is" | The page with the build steps scrolls by, and stops at one of them |
-| 23 | 4:09 | "At the end, your" | Terminal: `node video/tools/follow.ts ~/hundred`. Every step says ok, and the last lines say that the files are exactly the real ones |
-| 24 | 4:22 | "If you only want" | The video's timeline, with the last part lit |
+| 11 | 1:44 | "Until the stock is" | **Scene 11** in `/notes`. The five lines for times. **Right arrow** at "Until the stock is", "Until others see a", "Orders in one second,", "From saving a file", "And a clean build," |
+| 12 | 2:10 | "Those are the numbers." | One number from the table comes forward, and a question mark stands next to it |
+| 13 | 2:20 | "If you like it" | The ReactBD card. Subscribe is pressed as it is said |
+| 14 | 2:29 | "So, what is Blood?" | **Scene 2** in `/notes`. The title, then a line with each press. **Right arrow** at "The server is one", "The interactive parts run" |
+| 15 | 2:41 | "Why would anybody make" | A person and a few small robots work on the same code. They all wait in front of a slow machine, and then a new machine rolls in |
+| 16 | 2:55 | "And it's version zero" | **Scene 2** in `/notes`. The version number. **Right arrow** at "And it's version zero" |
+| 17 | 3:04 | "To make this fair," | **Scene 2** in `/notes`. The first two rules. **Right arrow** at "To make this fair,", "One. The same design,", "Two. In the Blood" |
+| 18 | 3:18 | "Three. I built both" | **Scene 2** in `/notes`. The last two rules. **Right arrow** at "Three. I built both", "And four. If Next" |
+| 19 | 3:30 | "This is the store" | The finished store. The home page, then a product page. A size is picked, a pair is bought, and "Pair 1 of 100 is yours" appears |
+| 20 | 3:48 | "We build it in" | Five slices appear one after the other: home, wall, buying, live, last pages. Then the same five again, under them |
+| 21 | 4:04 | "After every slice, the" | The five slices light up, and a browser window opens after each one |
+| 22 | 4:13 | "All the code is" | The page with the build steps scrolls by, and stops at one of them |
+| 23 | 4:24 | "At the end, your" | Terminal: `node video/tools/follow.ts ~/hundred`. Every step says ok, and the last lines say that the files are exactly the real ones |
+| 24 | 4:37 | "If you only want" | The video's timeline, with the last part lit |
 
 ## Facts behind every line
 
 | The narration says | Where it is true |
 | --- | --- |
-| With 1,000 live connections, Blood needs 9.7 MB and Next.js 201.3 MB | RESULTS.md, section 2 |
+| With 1,000 live connections, Blood needs 9.5 MB and Next.js 200.9 MB | RESULTS.md, section 2 |
 | Code on the product page is 85.0 kB and 142.5 kB, and JavaScript on the text page is 0 kB and 140.4 kB | RESULTS.md, section 1 |
 | The deploy folder is 6.9 MB and 34.5 MB | RESULTS.md, section 3 |
 | 904 lines in Next.js and 1,107 in Blood | RESULTS.md, section 4 |
-| The five times are not measured | RESULTS.md, section 6 |
+| Live on slow 4G after 2,040 and 2,898 ms, a sale in another window after 35 and 39 ms, 27,085 and 7,746 orders per second, 779 and 43 ms for hot reload, 11.5 and 2.1 s for a clean build | RESULTS.md, section 6 |
 | Blood is made by Anomaly, the company behind OpenCode, and Kit Langton created it because building and testing got slow when working with AI agents | theneuron.ai, "OpenCode's Creators Just Launched Blood", 29 December 2026, read 1 January 2027. The project belongs to github.com/anomalyco, like opencode |
 | First release on 22 December 2026 (v0.0.19), 33,705 stars on 1 January 2027 | github.com/anomalyco/blood, read through the GitHub API. **Look again before filming** |
 | 0.0.28 came out on 30 December 2026, and 0.0.29 and 0.0.30 within two days | github.com/anomalyco/blood/releases |

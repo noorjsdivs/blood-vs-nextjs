@@ -6,7 +6,7 @@ For React and Next.js developers.
 
 **The idea in one line:** the same store twice, 1,000 shoppers at the same moment, and true numbers, whoever they favour.
 
-- **Every number below is measured**, unless it is a gap like **[LOAD]**. Gaps are times that still need a quiet Mac. They are all listed in [Gaps to fill](#gaps-to-fill).
+- **Every number below is measured.** The times are from a quiet Mac. They are all listed in [The times](#the-times).
 - **The scenes are built.** Open `/video` on the stage, and its notes in a second window. [Before you record](#before-you-record) says how.
 - "Say" holds suggested lines, not a full script. Change them to your own words.
 - Numbers come from [the store's results](../../sneaker-drop/RESULTS.md). LiveVote numbers come from [its own results](../../RESULTS.md) and are marked.
@@ -108,7 +108,7 @@ Three short comparisons, Blood left and Next.js right. Highlight only the lines 
 
 **Say:** "Both pages show the real stock before any code runs. What we wait for is the moment the stock goes live."
 
-Then the measured times: **[LOAD-VISIBLE]** and **[LOAD-LIVE]**.
+Then the measured times: "Until you see the page: 1.4 seconds in Blood, 1.3 in Next.js. Until it's live: 2.0 against 2.9."
 
 **Careful:** the seconds on the stage are only for showing. Put the numbers from the table on screen.
 
@@ -121,7 +121,7 @@ Then the measured times: **[LOAD-VISIBLE]** and **[LOAD-LIVE]**.
 - "Both sold exactly 100 pairs. Nobody got pair 101. That matters more than any speed number."
 - "Now look at memory. With 1,000 open windows, Blood uses 10 MB. Next.js uses 201."
 - **Why:** "Blood's server is one program in machine code. Next.js runs inside Node.js. And Node.js alone, without Next.js, needs 54 MB for these 1,000 connections. So not all of it is Next.js."
-- Then the times: **[DELAY]** and **[ORDERS]**.
+- Then the times: "35 milliseconds against 39 until others see a sale. Too close to call. And 27,000 orders in one second against 7,700."
 
 **Careful:** the delay includes a wait of up to 50 ms that we chose for both stores. Say it, or people will think both are slow.
 
@@ -134,7 +134,7 @@ This is the scene where Next.js can shine. Give it real time.
 **Say:**
 - "Next.js needed less code: 904 lines, and Blood 1,107. 71 of Blood's lines only set up hot reload."
 - **Why:** "In Next.js, a folder is an address. In Blood I wrote every address by hand."
-- "Saving a file: **[RELOAD]**. Building for production: **[BUILD]**."
+- "Saving a file: 0.8 seconds in Blood, 0.04 in Next.js. A clean build: 11.5 seconds against 2.1."
 - "And when I'm stuck in Next.js, I find an answer in seconds. For Blood there is the source code."
 
 ### 10. What went wrong (9:40 to 10:50)
@@ -158,14 +158,14 @@ Short and honest, about 15 seconds each. All of them are in [the diary](../../DI
 |---|---|---|---|
 | Code on the product page | 85.0 kB | 142.5 kB | Blood |
 | JavaScript on a static page | 0 kB | 140.4 kB | Blood |
-| Memory with 1,000 visitors | 9.7 MB | 201.3 MB | Blood |
+| Memory with 1,000 visitors | 9.5 MB | 200.9 MB | Blood |
 | Deploy folder | 6.9 MB | 34.5 MB, plus Node.js | Blood |
 | Lines of code | 1,107 | 904 | Next.js |
-| Stock goes live on slow 4G | **[LOAD-LIVE]** | **[LOAD-LIVE]** | |
-| Delay with 1,000 visitors | **[DELAY]** | **[DELAY]** | |
-| Orders per second | **[ORDERS]** | **[ORDERS]** | |
-| Saving a file | **[RELOAD]** | **[RELOAD]** | |
-| Clean build | **[BUILD]** | **[BUILD]** | |
+| Stock goes live on slow 4G | 2,040 ms | 2,898 ms | Blood |
+| Delay with 1,000 visitors | 35 ms | 39 ms | Too close to call |
+| Orders per second | 27,085 | 7,746 | Blood |
+| Saving a file | 779 ms | 43 ms | Next.js |
+| Clean build | 11.5 s | 2.1 s | Next.js |
 
 **Say about the deploy folder:** "19 MB of the Next.js one is an image library this store never uses."
 
@@ -178,28 +178,22 @@ Short and honest, about 15 seconds each. All of them are in [the diary](../../DI
 
 **End with a question:** "Did you guess the right store at the start? Tell me which side you picked."
 
-**Careful:** this ending doesn't depend on the missing times. If they surprise us, change the second line, not the first.
+**Careful:** this ending doesn't depend on the times.
 
-## Gaps to fill
+## The times
 
-The timed tests start by themselves when the Mac is quiet. Then these come from [RESULTS.md, section 6](../../sneaker-drop/RESULTS.md).
+They come from [RESULTS.md, section 6](../../sneaker-drop/RESULTS.md).
 
-| Gap | What goes in | Scenes |
-|---|---|---|
-| **[LOAD-VISIBLE]** | When the product page is visible on slow 4G | 7 |
-| **[LOAD-LIVE]** | When the stock goes live on slow 4G | 7, 11 |
-| **[DELAY]** | From an order until another window shows it, with 1,000 connections | 8, 11 |
-| **[ORDERS]** | Orders answered per second | 8, 11 |
-| **[RELOAD]** | From saving the wall to seeing the change | 9, 11 |
-| **[BUILD]** | Clean production build | 9, 11 |
+| What | Blood | Next.js | Scenes |
+|---|---|---|---|
+| When the product page is visible on slow 4G | 1,406 ms | 1,336 ms | 7 |
+| When the stock goes live on slow 4G | 2,040 ms | 2,898 ms | 7, 11 |
+| From an order until another window shows it, with 1,000 connections | 35 ms | 39 ms, too close to call | 8, 11 |
+| Orders answered per second | 27,085 | 7,746 | 8, 11 |
+| From saving the wall to seeing the change | 779 ms | 43 ms | 9, 11 |
+| Clean production build | 11.5 s | 2.1 s | 9, 11 |
 
-How to say each one, so the sentence is true in every case:
-
-| If the table says | Say |
-|---|---|
-| One side is better | "X wins here: … against …" |
-| Too close to call | "No real difference. My runs overlap, so I won't name a winner" |
-| Not yet | Leave the line out. Don't use the number from the stage |
+If the table says "Too close to call", say that, and name no winner.
 
 ## Don't say
 
@@ -227,7 +221,7 @@ Say once, clearly: one small store, one Mac, localhost, only Chrome.
 6. Record the rush three times. It takes about 30 seconds, and the shelf is empty after about 9 seconds of buying.
 7. For the Network tab in scene 6, start the stores on their own. [The store's README](../../sneaker-drop/README.md) has the commands.
 
-**Memory on the stage:** it counts like Activity Monitor and like the results table, but it shows one live moment. In test runs Blood showed 4 to 8 MB and Next.js up to 255 MB. Next.js goes above the table's 201.3 MB, because the stage sends in many more orders. Say the table's numbers out loud.
+**Memory on the stage:** it counts like Activity Monitor and like the results table, but it shows one live moment. In test runs Blood showed 4 to 8 MB and Next.js up to 255 MB. Next.js goes above the table's 200.9 MB, because the stage sends in many more orders. Say the table's numbers out loud.
 
 **To explain something live:** press **What is happening?** on the stage, or click a reading's name. A window shows one sale in four steps, or why a number differs. It stays away while the names are hidden. `http://127.0.0.1:4400/results` has all results with their reasons on one page, for the end of the video or the description.
 
