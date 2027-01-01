@@ -1,7 +1,7 @@
 # Hundred: a sneaker drop, built twice
 
 100 pairs, 1,000 shoppers, the same store in Blood and in Next.js. **Both stores work and look the same**, and the stage shows them side by side.
-Nothing has been measured properly yet, so there is no winner here.
+[RESULTS.md](RESULTS.md) has sizes, memory and lines of code. The times still need a quiet Mac.
 
 - [What it does](shared/SPEC.md) and [the API contract](shared/API.md)
 - How they are made: [Blood](../docs/ch08.md), [Next.js](../docs/ch09.md), [the stage](../docs/ch10.md)
@@ -57,4 +57,14 @@ tests/stage.sh                        # the stage's own tests. Close the stage f
 node tests/compare.ts next            # every page and state against the design, 8 widths, 2 themes
 node tests/crowd.ts next 1000 --watch # watch 1,000 shoppers empty the shelf
 ./design/build.sh                     # the design preview
+```
+
+## Measure it
+
+Close other apps and plug the Mac in. It waits for free processor time before each pair of runs, and saves how free the Mac was.
+
+```sh
+bench/run.sh                          # 10 runs per store, one store at a time
+bench/run.sh --all                    # also the 10 clean builds per store
+node bench/report.ts --check          # does RESULTS.md match the raw data?
 ```

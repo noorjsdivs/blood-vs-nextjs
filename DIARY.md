@@ -129,3 +129,13 @@ Written in one go, then about 2 minutes until all 35 tests passed. It had a head
 | The delay shown at the end came from a single late sale | My mistake in the rule: "the last 5 seconds" can hold one sale | It uses the last 50 sales now | <1 min |
 | On a 1280 px screen each store was 2 px too narrow for its wide layout, and the Buy button covered the boxes | My mistake: the line between the stores took 4 px | The line now lies on top of the edge | ~2 min |
 | Once in a while the buttons stayed grey after a restock | My mistake. The restock was over before the next update, so the page never heard about it. Seen once in 15 tests | The stage now always reports after a button press, and a test restocks 15 times in a row | ~3 min |
+
+## Hundred, measuring (1 Jan 2027)
+
+| What happened | Type | Fix | Cost |
+|---|---|---|---|
+| The Mac was fully busy with other work: 0% free, load up to 315 on 14 cores | Not ideal | Sizes, memory and lines were measured. Times wait for a quiet Mac | - |
+| Both stores answered about 5 times fewer pages per second in a later try, with a lighter load generator | Surprise in its size | A rule: times count only from a quiet Mac, and every run saves how free it was | ~10 min |
+| Blood's memory seemed to shrink with 1,000 visitors | Surprise: macOS compresses memory, and resident memory leaves that out | The value Activity Monitor shows is used now. Both are saved | ~3 min |
+| My own load generator was partly holding Blood back | My mistake | Rewritten on plain sockets | ~4 min |
+| 160 new connections at once: thousands of failed answers from Next.js | Most likely macOS, which lets only 128 new connections wait. Not checked further | The test uses 96 | - |

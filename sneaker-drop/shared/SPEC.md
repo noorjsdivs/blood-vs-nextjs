@@ -108,4 +108,4 @@ Theme, keyboard only, no sideways scroll at 360, 390, 768, 1024, 1440 and 1920 p
 ## Measurements
 
 The LiveVote list again (code sent, load time, memory, hot reload, build, deploy size, lines), with memory and delay at 200 and 1,000 connections, plus orders answered per second.
-10 runs each, alternating, production builds, median and range. Whoever wins, the table says so.
+10 runs each, alternating, production builds, median and range. Times count only from a quiet Mac: at least 18 of 20 runs must start with 40% of the processor free. Whoever wins, the table says so.
