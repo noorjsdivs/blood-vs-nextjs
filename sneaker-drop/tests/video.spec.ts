@@ -7,15 +7,17 @@ import type { Scene } from "../stage/video.ts";
 
 // Asked from Node itself: Playwright's own loader can't load these files.
 type Found = { file: string; first: number; last: number }[];
-const { plan, code, n } = JSON.parse(execFileSync(process.execPath, ["--input-type=module", "-e", `
+const { plan, code, n, speech, steps } = JSON.parse(execFileSync(process.execPath, ["--input-type=module", "-e", `
   const { CODE, findLines, NUMBERS, readPlan } = await import(${JSON.stringify(new URL("../stage/video.ts", `file://${import.meta.dirname}/`).href)});
+  const { readSpeech } = await import(${JSON.stringify(new URL("../../video/speech.ts", `file://${import.meta.dirname}/`).href)});
+  const { STEPS } = await import(${JSON.stringify(new URL("../../video/steps.ts", `file://${import.meta.dirname}/`).href)});
   const find = (parts) => parts.map((p) => ({ file: p.file.split("/").at(-1), first: findLines(p).first, last: findLines(p).last }));
-  console.log(JSON.stringify({ plan: readPlan(), n: NUMBERS(), code: Object.values(CODE).flatMap((c) => [find(c.blood), find(c.next)]) }));
-`], { encoding: "utf8" })) as { plan: Scene[]; code: Found[]; n: Record<string, Compared> };
+  console.log(JSON.stringify({ speech: readSpeech(), steps: STEPS.map((s) => s.id), plan: readPlan(), n: NUMBERS(), code: Object.values(CODE).flatMap((c) => [find(c.blood), find(c.next)]) }));
+`], { encoding: "utf8" })) as { plan: Scene[]; code: Found[]; n: Record<string, Compared>; speech: { n: number; title: string; scene: number | null; step: string | null; presses: number; text: string }[]; steps: string[] };
 
 let stage: ChildProcess, log = "";
 test.beforeAll(async () => {
-  stage = spawn(process.execPath, [`${import.meta.dirname}/../stage/stage.ts`]);
+  stage = spawn(process.execPath, [`${import.meta.dirname}/../stage/stage.ts`], { env: { ...process.env, STAGE_GUEST: "tests" } });
   for (const out of [stage.stdout!, stage.stderr!]) out.on("data", (d) => (log += d));
   await expect.poll(() => log, { timeout: 15_000 }).toContain("The stage is open");
 });
@@ -49,6 +51,26 @@ for (const [width, height] of [[1280, 720], [1920, 1080]] as const)
     expect(wrong).toEqual([]);
     expect([...scenes]).toEqual(plan.map((p) => String(p.n)));
   });
+
+test("the spoken text presses next as often as its scene needs, and covers every build step", async ({ page }) => {
+  await page.goto("/video");
+  const states: Record<string, number> = {};
+  for (let last = "", here = await at(page); here !== last; here = await at(page)) {
+    last = here;
+    const now = (await scene(page))!;
+    states[now] = (states[now] ?? 0) + 1;
+    await page.keyboard.press("ArrowRight");
+  }
+  for (const s of speech) expect(s.presses, `${s.n}. ${s.title}`).toBe(s.scene ? states[s.scene]! - 1 : 0);
+  expect(speech.flatMap((s) => s.step ?? [])).toEqual(steps);
+  expect(speech.map((s) => s.n)).toEqual(speech.map((_, i) => i + 1));
+  // Nothing that is only for the speaker may reach the voice.
+  for (const s of speech) expect(s.text, s.title).not.toMatch(/[[\]*`>|]|https?:/);
+});
+
+test("the build guide shows the real code", () => {
+  expect(execFileSync(process.execPath, [`${import.meta.dirname}/../../video/guide.ts`, "--check"], { encoding: "utf8" })).toContain("up to date");
+});
 
 test("the opening gives no names away, and scene 8 shows them", async ({ page }) => {
   await page.goto("/video");

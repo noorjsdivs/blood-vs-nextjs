@@ -1,0 +1,23 @@
+Two windows, side by side. I buy a pair on the left. And on the right, nothing happens. That's wrong, because that box is gone.
+
+We could tell every window about every sale. But think about the rush. A hundred sales in a few seconds, times a thousand windows. That's a hundred thousand messages, and most of them are old when they arrive.
+
+So we do something smarter.
+
+A sale only leaves a mark. It says: something changed here. And every 50 milliseconds, a heartbeat looks at the marks. If there is one, it reads the stock once, and sends one message to everybody.
+
+So ten sales in the same moment become one message. You wait 50 milliseconds at most, and nobody can see that.
+
+Blood helps a lot here. The framework already has a hub that knows every open connection, and a ticker that calls us again and again. We write what happens on each tick. This Mutex around the marks is a lock, because more than one thing can touch them.
+
+In the server, we add the live address. When a window connects, it gets the current stock first. So a window that lost its connection is up to date the moment it comes back.
+
+In the browser, the wall gets two new messages. Live, when something arrives, and Say. Live has a few cases: open, a new stock, or the connection is lost. For the last one, we tell people that the stock may be old. A store shouldn't lie.
+
+And listen is the whole live connection. One line: listen to this address, for the event called stock. Connecting again after a break is the framework's job.
+
+And what is Say for? That's for people who use a screen reader. They hear the stock too, but at most every ten seconds. Nobody wants to hear a hundred sales read aloud.
+
+There's also a new address for the owner, restock. It needs a secret key, and it puts all hundred pairs back.
+
+Again, two windows. I buy on the left, and the box falls on the right. I didn't touch that window.

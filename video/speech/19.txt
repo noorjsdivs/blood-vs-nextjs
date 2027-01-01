@@ -1,0 +1,5 @@
+Two stores, done. Before we compare any number, we have to check that they really do the same. Otherwise the numbers mean nothing.
+
+One set of tests runs against both. It buys, it fights over the last pair, it loses the connection, it uses only the keyboard, it switches JavaScript off. Both stores have to pass every one, and they do.
+
+And then pictures. Every page, in eight window sizes, dark and light, compared with the design, pixel by pixel. That's 240 pictures for each store, and the biggest difference was four pixels.

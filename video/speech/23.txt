@@ -1,0 +1,13 @@
+And now the answer. Blood is on the left. Next.js is on the right. Did you pick the right side?
+
+A thousand shoppers arrive in each store. And now they all want to buy. You know what happens inside now. Every sale goes through that one line of SQL, and leaves a mark. And the heartbeat tells everybody.
+
+Here is every pair, in the order they sold. One to a hundred, in both stores. Nobody got pair 101, and nothing was sold twice. For a real store, that matters more than any speed.
+
+So what did it cost? With a thousand open windows, Blood's server uses about 10 megabytes of memory. Next.js uses 201.
+
+The two speed tests here are still open, so let's stay with the memory.
+
+Why is it so different? Blood's server is one compiled program, and it has no garbage collector. Everything you see fits in 10 megabytes.
+
+Next.js runs inside Node.js. So I also tested a plain Node server, without Next.js. For the same thousand connections, that alone needs 54. The rest is Next.js and our store. So a good part of it is the price of a whole JavaScript engine, and you'd pay that with any Node framework.

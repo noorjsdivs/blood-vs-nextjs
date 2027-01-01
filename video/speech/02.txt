@@ -1,0 +1,9 @@
+Here are the results, all of them.
+
+The code your browser downloads for the product page: 85 kilobytes in Blood, 142 and a half in Next.js. On a page that is only text, Next.js sends 140 kilobytes of JavaScript. Blood sends zero.
+
+Memory with a thousand visitors: 10 megabytes against 201. The folder you put on a server: 7 megabytes against 34 and a half. And lines of code. Here Next.js wins, with 904 against 1,107.
+
+These last five are times. My Mac was too busy to measure them fairly, so they stay empty.
+
+Those are the numbers. A number without a reason doesn't help you much, though. So we'll build both stores, and you'll see where each of these lines comes from.

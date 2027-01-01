@@ -1,0 +1,23 @@
+This is the most important function in the whole video. If you watch only one part of the code, watch this one.
+
+A thousand people press the same button. One pair is left. Who gets it?
+
+The function is called buy, and everything in it happens inside tx_write. That's a write transaction. The database lets only one of them in at a time. Everybody else waits outside the door for a moment.
+
+Inside, we ask simple questions. Does this shoe exist? Do we make this size? Is the drop open? Do you already have a pair? If you do, you get your old number back. So pressing twice doesn't hurt.
+
+And then this line. Update stock, set unsold to unsold minus one, where unsold is greater than zero. If there is a pair, we have it. If there isn't, nothing changes, and we answer: too late.
+
+We never read the number first and write it back later. That's the classic mistake. Two people read "one left", both write "zero", and you've sold the same shoe twice.
+
+After that, we count how many are sold. That's your pair number. We save the order, and the transaction ends. Either all of it happened, or none of it.
+
+Look at what comes back, too. Sold, already, too late, not open. It's a list of every possible end. And when the server answers, it has to handle each one. Forget too late, and it doesn't compile.
+
+On the server side, a browser gets a random shopper number in a cookie. Scripts on the page can't read that cookie. We also check that the order really comes from our own page, and not from some other website.
+
+And then we send you on to your pair page. That page is only for you. If somebody else types in the address, they see a "not found".
+
+Let's try it. Size 43, buy. Pair 1 of 100 is yours.
+
+And now watch this. I switch JavaScript off completely, and I open a private window, so I'm a new shopper. Pick a size, buy. Pair number two. It's a plain HTML form, so it doesn't need any of our code in the browser.

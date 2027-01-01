@@ -1,0 +1,19 @@
+The same first slice: four shoes from the database.
+
+Here is the database file. The query is the same SQL, word for word. We open the file, create the tables if they're missing, and prepare our questions once, so they're fast later.
+
+Look at globalThis. During development, Next.js loads our files again and again. Without this line, each time would open a new database connection. Remember this word. It comes back, and then it's more serious.
+
+And the first import says server-only. If somebody imports this file into browser code by mistake, the build stops. In Blood, the empty list of capabilities did that job.
+
+The layout is what shell was in Blood: header, footer, and the page in between.
+
+There's one small script in here, and it runs before the first paint. It reads the theme from the cookie. Why not on the server? Because then every page would have to be made again for every visitor, and our text page could never be a static file. That's a decision, and it's the one I'd make in a real project.
+
+The theme button is our first client component. In Blood it was a form, and here it changes the page directly.
+
+And the home page. Look how short this is. The file is called page, it's in the app folder, and that's the address. No route numbers, no list. The component reads the database directly, because it runs on the server.
+
+One line is easy to miss: await connection. Without it, Next.js would read the stock once, while building, and show that number forever.
+
+Start it, and there are our four shoes. And hot reload is already on. I didn't do anything for it.

@@ -1,0 +1,9 @@
+And things did go wrong. Here are four moments from my diary.
+
+One. My Buy button didn't show a price. It showed the code for the price. In Blood, two dollar signs mean one real dollar sign, and I got that wrong. The compiler said nothing. The browser tests found it.
+
+Two, the hot reload you've already seen. Everything compiled, no error, and the page didn't move. About six minutes.
+
+Three is Next.js, in a small voting app I built before this one. I voted, left the page, and pressed Back. And my vote was gone. It was safe in the database, but the browser showed an old page from its memory.
+
+And four is the one to remember. My first speed measurements were worthless. Other programs were running on my Mac, and the same store was almost five times slower from one try to the next. So if a benchmark video doesn't tell you what else was running, be careful. That includes mine.

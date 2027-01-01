@@ -1,0 +1,13 @@
+A thousand people want these shoes. There are a hundred pairs.
+
+Two stores, the same shoe, the same moment. Watch the boxes. Every box is one real pair.
+
+Gone. In both.
+
+One of these stores is built with Next.js. The other one is written in Blood, a programming language that was only days old when I started.
+
+With a thousand people connected, one of these two servers needs 10 megabytes of memory. The other one needs 201.
+
+So pick a side now. Left or right: which one is Next.js? I'll show you when we run this again with the names on.
+
+Today we build both of them, from an empty folder, and you can build along. But first, I'll show you how it ends.

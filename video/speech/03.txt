@@ -1,0 +1,13 @@
+So, what is Blood? It's a programming language, and it comes with its own web framework.
+
+The server is one program, with no Node.js next to it. The interactive parts run in the browser as WebAssembly. And it's version 0.0.28. So please don't move your company to it tonight.
+
+To make this fair, I set four rules.
+
+One. Same design, same database, same tests.
+
+Two. In the Blood version, we write no JavaScript. The framework brings a little of its own, and I count that too.
+
+Three. I built both with Claude, an AI. So this compares two tools, and my typing speed doesn't matter.
+
+And four. If Next.js wins something, I'll say it.

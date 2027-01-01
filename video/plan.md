@@ -1,6 +1,8 @@
 # Video plan: "Blood vs Next.js: I Built the Same App Twice"
 
-For React and Next.js developers. About 12½ minutes, 12 scenes.
+**The video is now a build-along.** Its full spoken text is in [audio.md](audio.md), and [the README](README.md) shows the order. This file describes the 12 scenes of `/video` and `/notes`, which the intro and the last part use. Read in this order, they are still a complete short version of about 12½ minutes, without the build. The times below belong to that short version.
+
+For React and Next.js developers.
 
 **The idea in one line:** the same store twice, 1,000 shoppers at the same moment, and true numbers, whoever they favour.
 
@@ -50,7 +52,7 @@ For React and Next.js developers. About 12½ minutes, 12 scenes.
 
 ### 3. Warm-up: the same voting app twice (1:30 to 2:15)
 
-**Show:** [the two poll pages next to each other](compare/poll-1440-dark.png), then one vote moving the bars in a second window.
+**Show:** [the two poll pages next to each other](../docs/compare/poll-1440-dark.png), then one vote moving the bars in a second window.
 
 **Say:** "First a small one: live polls. Same page, built twice. On the poll page, Blood sends 88 kB of code and Next.js sends 145." *(LiveVote, compressed)*
 

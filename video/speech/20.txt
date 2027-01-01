@@ -1,0 +1,9 @@
+Before the numbers, one more look at the code. These are the three pieces that matter, next to each other.
+
+Selling a pair. You can read both sides now. The bright lines are the ones that protect the last pair.
+
+Keeping the stock live in the browser. In React, it's an effect, and some state. In Blood, it's one more case in the list of things that can happen.
+
+And telling a thousand windows. Blood had the hub and the ticker ready, and we wrote the room and the heartbeat ourselves in Next.js.
+
+So Blood gave us more for live updates. Next.js gave us more for everything around it: the addresses, hot reload, the build.

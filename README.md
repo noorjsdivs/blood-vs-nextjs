@@ -8,6 +8,7 @@ The second example is [Hundred, a live sneaker drop store](sneaker-drop/README.m
 - [DIARY.md](DIARY.md): errors, workarounds and surprises
 - [shared/SPEC.md](shared/SPEC.md) and [shared/API.md](shared/API.md): what both apps must do
 - [docs/](docs/): notes for each video chapter, and [both apps side by side](docs/compare/)
+- [video/](video/README.md): everything for the video: the spoken text, the build step by step, and the scenes
 - [FEASIBILITY.md](FEASIBILITY.md) and `spikes/`: the first proof that Blood could do this
 
 | | Version |

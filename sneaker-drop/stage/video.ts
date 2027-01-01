@@ -1,4 +1,4 @@
-// The pages /video and /notes: the scenes of docs/video-plan.md, full screen, and the speaker notes that follow them.
+// The pages /video and /notes: the scenes of video/plan.md, full screen, and the speaker notes that follow them.
 // Nothing here is typed in twice. Numbers come from bench/results, code from the stores, and the notes from the plan.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -14,7 +14,7 @@ const escape = (t: string) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": 
 // ---- The plan ----
 export type Scene = { n: number; title: string; from: string; to: string; body: string };
 export function readPlan(): Scene[] {
-  const text = readFileSync(join(repo, "docs/video-plan.md"), "utf8");
+  const text = readFileSync(join(repo, "video/plan.md"), "utf8");
   return [...text.matchAll(/^### (\d+)\. (.+) \((\S+) to (\S+)\)\n([\s\S]*?)(?=^##)/gm)].map(([, n, title, from, to, body]) => ({ n: Number(n), title: title!, from: from!, to: to!, body: body!.trim() }));
 }
 

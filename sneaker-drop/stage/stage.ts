@@ -188,6 +188,8 @@ const files: Record<string, [string, string | Buffer]> = {
 };
 
 const server = createServer(async (req, res) => {
+  // A tests' stage answers only the tests. Another open tab would count as one more visitor.
+  if (process.env.STAGE_GUEST && req.headers["x-stage-guest"] !== process.env.STAGE_GUEST) return res.writeHead(503).end();
   // The same Mac under its other name: go to the address the stores allow.
   if (req.method === "GET" && req.headers.host === `localhost:${PORT}`) return res.writeHead(302, { location: HERE + new URL(req.url!, HERE).pathname }).end();
   // Only this page may press the buttons, and only under this address.

@@ -6,7 +6,7 @@ pub fn main() -> u8 {
     provide { std.sys.Host, std.os.Libc, std.tasks.PoolTasks } {
         let root = std.sys.Env.var("PWD") ?? "."
         let out = "${root}/dist-dev"
-        let cache = "${std.sys.Env.var("HOME") ?? "/tmp"}/.cache/hundred-dev" // Blood refuses a cache inside the project
+        let cache = "${std.sys.Env.var("HOME") ?? "/tmp"}/.cache/hundred-dev${root.replace("/", "-")}" // One per folder. Blood refuses a cache inside the project
         let config = web.dev.Config {
             port: (std.num.parse_u64(std.sys.Env.var("PORT") ?? "4101") ?? 4101u64).to_u16(),
             root_dir: root.clone(),

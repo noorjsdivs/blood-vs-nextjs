@@ -6,7 +6,7 @@ import { expect, type Page } from "./app.ts";
 
 let stage: ChildProcess, log = "";
 test.beforeAll(async () => {
-  stage = spawn(process.execPath, [`${import.meta.dirname}/../stage/stage.ts`]);
+  stage = spawn(process.execPath, [`${import.meta.dirname}/../stage/stage.ts`], { env: { ...process.env, STAGE_GUEST: "tests" } });
   for (const out of [stage.stdout!, stage.stderr!]) out.on("data", (d) => (log += d));
   await expect.poll(() => log, { timeout: 15_000 }).toContain("The stage is open");
 });

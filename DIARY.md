@@ -154,3 +154,6 @@ Written in one go, then about 2 minutes until all 35 tests passed. It had a head
 | Blood's framework compares views before it changes the page, like React does | Surprise | So "no virtual DOM" is not a reason for anything here. Checked in its README before writing any reason down | ~5 min |
 | A plain Node.js server needs 54 MB for 1,000 live connections, without Next.js | Surprise | `bench/why.ts` measures it, and every explanation of the memory says it | ~10 min |
 | In a narrow browser window the stage showed only the Blood store | My mistake: it was fixed to 1280 px | Both stores now stay next to each other at any width | ~10 min |
+| Blood: a second copy of the store on the same Mac couldn't start hot reload: "belongs to workspace ..." | Our mistake: one cache for all copies | One cache per folder. Found by following our own build steps in an empty folder | ~5 min |
+| Blood's lock file can't be copied before the hot reload packages are allowed | Surprise | Each step lets Blood write it with `blood pkg lock`. At the end it is the same file | ~3 min |
+| Three stage tests failed although nothing had changed: one person too many in the store | Our mistake: a browser tab with the stage was still open, and it joins every new stage by itself | The tests' stage now answers only the tests | ~10 min |

@@ -1,0 +1,11 @@
+This is the store. It's called Hundred. A home page with four shoes. A product page, where every box is one pair, and a column is one size. You pick a size, you buy, and you get a number. Pair 1 of 100. And everybody else sees your box disappear.
+
+We build it in the same five slices, twice. First the home page, straight from the database. Then the wall of boxes. Then buying, and that's where two people fight over the last pair. Then the live connection. And then the pages that never change.
+
+After every slice, the store runs, and you can open it in your browser. So you never type for an hour and hope.
+
+All the code is in one document, step by step. I'll explain every part of it, but I'll speed up the typing. If you get lost, open the step with the same name and compare.
+
+At the end, your files are the same as mine, line by line. I have a script that starts in an empty folder, follows every step, builds it, and compares. So I know the steps work.
+
+If you only want the numbers and the reasons, jump to the last part. Everybody else, open a terminal.

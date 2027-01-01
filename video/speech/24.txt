@@ -1,0 +1,7 @@
+A server isn't the only one who has to live with this code. We do too, and you've just seen both sides.
+
+Here Next.js wins. 904 lines against 1,107. You know why: the route numbers, the list of addresses, and those 71 lines for hot reload.
+
+Saving a file and building still have to be measured on a quiet Mac. So you get no number from me yet.
+
+And then there's the part I can't put in a table. When you're stuck in Next.js, somebody has had your problem before. You search, and you find an answer. When you're stuck in Blood, you read the source code of Blood. There's nobody to ask yet.

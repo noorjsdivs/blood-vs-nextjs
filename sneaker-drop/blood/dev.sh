@@ -3,7 +3,7 @@
 set -eu
 cd "$(dirname "$0")"
 . ./env.sh
-mkdir -p dist-dev/assets dist-dev/fonts dist-dev/shoes "$HOME/.cache/hundred-dev"
+mkdir -p dist-dev/assets dist-dev/fonts dist-dev/shoes "$HOME/.cache/hundred-dev$(echo "$PWD" | tr / -)"
 cp ../../shared/fonts/*.woff2 dist-dev/fonts/
 cp ../shared/shoes/*.svg dist-dev/shoes/
 cp ../shared/schema.sql ../shared/seed.sql dist-dev/

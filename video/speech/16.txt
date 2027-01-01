@@ -1,0 +1,13 @@
+Selling a pair. And here they are, side by side, because I want you to see how little is different.
+
+In SQLite, begin immediate means: I'm going to write, let me in first. It's the same thing that tx_write did in Blood. We ask the same questions in the same order. And then the same line: take one, where unsold is greater than zero. If nothing changed, you're too late.
+
+So the part that protects the last pair is not Blood, and it's not Next.js. It's the database, and one good line of SQL. Both stores are equally safe here.
+
+The route is a file called route, in a folder called buy. It reads the form, calls our function, and sends you on.
+
+Maybe you're asking: why not a Server Action? It would be fine. But I wanted a plain form that behaves the same way in both stores, with and without JavaScript. So nobody gets an advantage.
+
+One difference. TypeScript also knows every possible answer here. But it lets me forget one, if I'm not careful. In Blood, the match forced me to write them all.
+
+Size 42, buy. Pair 1 of 100. JavaScript off, private window, and again. Pair 2. The same as before.

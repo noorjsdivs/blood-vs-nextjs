@@ -1,0 +1,11 @@
+So, should you switch?
+
+If your job depends on it, stay with Next.js. It has years of fixes, thousands of libraries, and people who know it. Blood calls itself early pre-alpha, and says that everything can still change.
+
+If you want to build a small live tool, or see where the web could go, try Blood for an evening. You have a whole store to start from now.
+
+And this is what I take with me. A page that never changes doesn't need 140 kilobytes of JavaScript. You don't need a new language to think about that. You can ask that question in your next project, on Monday.
+
+This was one small store, on one Mac, in one browser. My numbers can't tell you more than that.
+
+So, did you guess the right store at the start? Blood was on the left. Write me which side you picked, and why. And if you built along, tell me which step was the hardest. All the code, the steps and the raw numbers are in the project. See you in the next one.

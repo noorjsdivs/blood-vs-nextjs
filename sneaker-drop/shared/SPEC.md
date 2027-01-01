@@ -127,7 +127,7 @@ A reading that hasn't been measured yet says "not yet".
 
 ### The video walkthrough
 
-`/video` shows the scenes of `docs/video-plan.md` full screen, moved with the arrow keys. `/notes` shows the plan's words for the current scene in a second window, and can move both.
+`/video` shows the scenes of `video/plan.md` full screen, moved with the arrow keys. `/notes` shows the plan's words for the current scene in a second window, and can move both.
 Nothing in them is typed in twice: numbers come from `bench/results`, code from the stores, notes from the plan. A time without a valid result says "Not measured yet".
 
 ## Tests, on both stores

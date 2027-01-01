@@ -1,6 +1,6 @@
 {
  "about": "Lines of code per file, without blank lines and comments.",
- "date": "2027-01-01T09:52:17.934Z",
+ "date": "2027-01-01T11:00:29.402Z",
  "machine": {
   "cpu": "Apple M4 Pro",
   "cores": 14,
@@ -41,7 +41,7 @@
    "type": "sh",
    "file": "blood/dev.sh",
    "lines": 17,
-   "characters": 567
+   "characters": 590
   },
   {
    "app": "blood",
@@ -49,7 +49,7 @@
    "type": "blood",
    "file": "blood/dev/main.blood",
    "lines": 29,
-   "characters": 1030
+   "characters": 1071
   },
   {
    "app": "blood",
