@@ -1,14 +1,16 @@
-# Blood vs Next.js: the same app, built twice
+# Blood programming language vs Next.js: the same full-stack app, built twice
 
 [![Blood Programming Language Is Actually Insane: the video](video/youtube/thumbnail.jpg)](https://youtu.be/8nPyECoE5eo)
 
 **[Watch the full build on YouTube](https://youtu.be/8nPyECoE5eo)** (40 minutes), by [Noor Mohammad](https://noormohammad.reactbd.com/) from [ReactBD](https://www.youtube.com/@reactjsBD).
 
-One live sneaker store, built once in the new [Blood programming language](https://blood-lang.org) and once in [Next.js](https://nextjs.org), with the same design and the same tests. Then both were measured.
+One live sneaker store, built once in the new [Blood programming language](https://blood-lang.org) and once in [Next.js](https://nextjs.org), with the same design and the same tests. Then both were measured: server memory, speed, bundle size, hot reload and build time.
 
-![The same store in Blood and in Next.js, side by side](sneaker-drop/screenshots/both-rush-720.png)
+Blood is a new language from the team behind OpenCode. It compiles to machine code for the server and to WebAssembly for the browser. You can use this repo as a Blood language tutorial: [every build step](video/build.md) starts from an empty folder.
 
-## The results
+![The same live store built in the Blood programming language and in Next.js, side by side](sneaker-drop/screenshots/both-rush-720.png)
+
+## Blood vs Next.js: the results
 
 | | Blood | Next.js | Better |
 |---|---|---|---|
