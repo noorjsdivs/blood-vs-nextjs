@@ -14,8 +14,8 @@ const SHOES = {
   nightbus: { name: "Night Bus", price: 160, alt: "Navy low-top sneaker with yellow laces and a yellow stripe", field: "bg-nightbus" },
   lowtide: { name: "Low Tide", price: 130, alt: "Teal low-top sneaker with a sand sole and white laces", field: "bg-lowtide" },
 };
-const SUN = `<svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg>`;
-const MOON = `<svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>`;
+const SUN = `<svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg>`;
+const MOON = `<svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>`;
 const LINK = "inline-flex min-h-tap items-center font-medium underline-offset-4 hover:underline";
 const BUTTON = "inline-flex min-h-14 items-center justify-center rounded-control bg-lime px-6 text-lg font-bold text-ink hover:bg-lime-press";
 const pairs = (n) => `${n} ${n === 1 ? "pair" : "pairs"}`;
@@ -43,7 +43,7 @@ const GO = "inline-flex min-h-tap items-center font-bold underline underline-off
 function drop(s) {
   const p = SHOES[s.id], total = s.left.reduce((a, b) => a + b, 0), at = SIZES.indexOf(s.size), mine = at < 0 ? 0 : s.left[at];
   const gone = at >= 0 && !mine;
-  const hint = s.late ? `Too late for ${s.late}. Pick another.` : s.order ? "" : total === 0 ? "" : gone ? "Pick another size." : at >= 0 ? `Size ${s.size}: ${pairs(mine)} left.` : "Pick one. Each box is one pair.";
+  const hint = s.late ? `Too late for ${s.late}. Pick another.` : s.order || s.soon || total === 0 ? "" : gone ? "Pick another size." : at >= 0 ? `Size ${s.size}: ${pairs(mine)} left.` : "Pick one. Each box is one pair.";
   const action = s.order ? `<p class="${DONE}">Pair ${s.order} is yours. <a href="#" class="${GO}">See your order</a></p>`
     : total === 0 ? `<p class="${DONE}">All 100 are gone. <a href="/" class="${GO}">See other drops</a></p>`
     : s.soon ? `<p class="${DONE}">This drop hasn't opened yet.</p>`

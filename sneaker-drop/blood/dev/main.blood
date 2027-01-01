@@ -1,0 +1,32 @@
+/// Watches the source, rebuilds, and swaps the new code into open pages.
+/// The framework's supervisor expects its own names: one WebAssembly file, and a server that takes these flags.
+namespace hundred.dev
+
+pub fn main() -> u8 {
+    provide { std.sys.Host, std.os.Libc, std.tasks.PoolTasks } {
+        let root = std.sys.Env.var("PWD") ?? "."
+        let out = "${root}/dist-dev"
+        let cache = "${std.sys.Env.var("HOME") ?? "/tmp"}/.cache/hundred-dev" // Blood refuses a cache inside the project
+        let config = web.dev.Config {
+            port: (std.num.parse_u64(std.sys.Env.var("PORT") ?? "4101") ?? 4101u64).to_u16(),
+            root_dir: root.clone(),
+            blood_bin: "blood",
+            wasm_entry: "hundred.wasm.dev.bw_call",
+            wasm_out: "${out}/app.wasm",
+            release_wasm_out: "",
+            server_entry: "hundred.server.main",
+            server_out_dir: "${out}/bin",
+            db_path: std.sys.Env.var("HUNDRED_DB") ?? "hundred.db",
+            client_db: "${cache}/db-client",
+            server_db: "${cache}/db-server",
+            obj_cache: "${cache}/obj-cache",
+            js_dir: "${root}/dev/vendor",
+            watch_dirs: ["${root}/contract", "${root}/ui", "${root}/server", "${out}/assets"],
+            demo_edits_enabled: false,
+            demo_edits: [],
+            use_x64_backend: false,
+        }
+        let r: Option<()> = try { web.dev.run(config)? }
+        if r is .Some(_) { 0u8 } else { 1u8 }
+    }
+}

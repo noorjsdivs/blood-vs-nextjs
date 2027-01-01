@@ -1,0 +1,10 @@
+/// The live stock wall. It runs on the server first, then in the browser as WebAssembly.
+Package {
+    name: "hundred.ui"
+    src: "."
+    caps: []
+    deps: [
+        Dep { name: "web", source: .Git { url: "https://github.com/anomalyco/blood-web.git", rev: "d911f71ef4308dad524a250ea89bcdeea77603f5", path: "pkg/web" } }
+        Dep { name: "hundred" }
+    ]
+}

@@ -1,0 +1,197 @@
+/// The stock wall: pairs left, 100 boxes that are also the size picker, and the Buy button.
+/// Buying is a plain form, so it works before this code runs. The code keeps the stock live.
+namespace hundred.ui.wall
+
+@derive(Eq, Show, Default, web.Wire)
+pub struct Props {
+    pub slug: str = ""
+    pub price: i64 = 0i64
+    pub open: bool = false
+    pub version: i64 = 0i64
+    pub sizes: Vec<Size> = []
+    pub here: i64 = 0i64
+    /// This browser's pair number. 0 means none.
+    pub pair: i64 = 0i64
+    /// The size that sold out before this browser's order arrived, or 0.
+    pub late: i64 = 0i64
+}
+
+@derive(Copy, Eq, Show, web.Wire)
+pub struct Size {
+    pub size: i64
+    pub made: i64
+    pub unsold: i64
+}
+
+@derive(Eq, Show, web.Wire)
+pub struct State {
+    pub drop: Props
+    /// The picked size, or 0.
+    pub picked: i64
+    pub offline: bool
+    pub said: str
+    /// Stock changed since the last announcement.
+    pub unsaid: bool
+}
+
+pub enum Msg {
+    Pick(str)
+    Live(web.StreamEvent)
+    Say
+}
+
+pub fn init(move p: Props) -> State {
+    State { drop: p, picked: 0i64, offline: false, said: "", unsaid: false }
+}
+
+priv fn total(p: Props) -> i64 {
+    let n: i64 = 0i64
+    for i in 0..p.sizes.len() { n += p.sizes[i].unsold }
+    n
+}
+
+priv fn unsold_in(p: Props, size: i64) -> i64 {
+    for i in 0..p.sizes.len() {
+        if p.sizes[i].size == size { return p.sizes[i].unsold }
+    }
+    0i64
+}
+
+/// Takes the stock from the server unless we already show newer stock.
+priv fn apply(mut s: State, stock: hundred.Stock) {
+    s.drop.here = stock.here
+    if stock.version < s.drop.version || stock.unsold.len() != s.drop.sizes.len() { return }
+    if stock.version > s.drop.version { s.unsaid = true }
+    s.drop.version = stock.version
+    for i in 0..stock.unsold.len() { s.drop.sizes[i].unsold = stock.unsold[i] }
+}
+
+pub fn on(mut s: State, move msg: Msg, mut _c: web.Cmds<Msg>) {
+    match move msg {
+        .Pick(value) => {
+            s.picked = std.num.parse_i64(value) ?? 0i64
+            s.drop.late = 0i64
+        },
+        .Live(ev) => match ev {
+            .Open => s.offline = false,
+            .Event { data, .. } => {
+                s.offline = false
+                if (try { std.json.decode<hundred.Stock>(data)? }) is .Ok(stock) { apply(mut s, stock) }
+            },
+            .Retrying(_) => s.offline = true,
+            .Stopped(_) => s.offline = true,
+        },
+        .Say => {
+            s.unsaid = false
+            s.said = "${hundred.pairs(total(s.drop))} left."
+        },
+    }
+}
+
+pub fn listen(s: State, mut sub: web.Subs<Msg>) {
+    sub.events("live", hundred.live_path(s.drop.slug), events: ["stock"]) { move ev => .Live(move ev) }
+    if s.unsaid { sub.after("say", std.time.seconds(10i64), .Say) }
+}
+
+priv fn people(s: State) -> str {
+    if s.offline { return "Reconnecting. Stock may be out of date." }
+    if s.drop.here == 1i64 { "1 person here" } else { "${hundred.thousands(s.drop.here)} people here" }
+}
+
+priv fn draw_size(s: State, z: Size, mut v: web.View<Msg>) {
+    let empty = z.unsold == 0i64
+    let stock = if empty { "sold out" } else { "${hundred.pairs(z.unsold)} left" }
+    let label = "Size ${z.size}, ${stock}"
+    v.el("label", class: "size flex cursor-pointer flex-col justify-end gap-1 rounded-control") { v =>
+        v.el("input", class: "sr-only", label: label, disabled: empty || !s.drop.open || s.drop.pair > 0i64) { v =>
+            v.attr("type", "radio")
+            v.attr("name", "size")
+            v.attr("value", "${z.size}")
+            v.attr("required", "")
+        }
+        v.span(class: "stack", decorative: true) { v =>
+            for i in 0i64..z.made {
+                v.span(class: "box") { v => if i >= z.unsold { v.attr("data-sold", "") } }
+            }
+        }
+        v.span(class: if empty { "flex min-h-9 items-center justify-center font-display text-lg font-bold tabular-nums text-muted line-through" } else { "flex min-h-9 items-center justify-center font-display text-lg font-bold tabular-nums" }, decorative: true) { v => v.text("${z.size}") }
+    }
+}
+
+priv const DONE: str = "flex min-h-14 items-center justify-between gap-3 rounded-control border-2 border-text px-4 font-medium"
+priv const GO: str = "inline-flex min-h-tap items-center font-bold underline underline-offset-4"
+
+priv fn draw_action(s: State, all: i64, gone: bool, mut v: web.View<Msg>) {
+    if s.drop.pair > 0i64 {
+        v.p(class: DONE) { v =>
+            v.span { v => v.text("Pair ${s.drop.pair} is yours.") }
+            v.link(hundred.pair_path(s.drop.slug, s.drop.pair), class: GO) { v => v.text("See your order") }
+        }
+        return
+    }
+    if !s.drop.open {
+        v.p(class: DONE) { v => v.text("This drop hasn't opened yet.") }
+        return
+    }
+    if all == 0i64 {
+        v.p(class: DONE) { v =>
+            v.span { v => v.text("All 100 are gone.") }
+            v.link("/", class: GO) { v => v.text("See other drops") }
+        }
+        return
+    }
+    v.el("button", class: "inline-flex min-h-14 w-full items-center justify-center rounded-control bg-lime px-6 text-lg font-bold text-ink hover:bg-lime-press disabled:bg-slab disabled:text-on-slab", disabled: gone) { v =>
+        v.attr("type", "submit")
+        v.text(if gone { "Size ${s.picked} just sold out" } else if s.picked > 0i64 { "Buy size ${s.picked} for ${hundred.dollars(s.drop.price)}" } else { "Buy for ${hundred.dollars(s.drop.price)}" })
+    }
+}
+
+pub fn draw(s: State, mut v: web.View<Msg>) {
+    let all = total(s.drop)
+    let mine = unsold_in(s.drop, s.picked)
+    let can_buy = s.drop.open && s.drop.pair == 0i64 && all > 0i64
+    let gone = can_buy && s.picked > 0i64 && mine == 0i64
+    let late = can_buy && s.drop.late > 0i64
+    v.el("form", class: "flex flex-1 flex-col justify-between gap-3 px-gutter pt-4 sm:gap-5 sm:pt-gutter sm:pb-gutter") { v =>
+        v.attr("method", "post")
+        v.attr("action", hundred.buy_path(s.drop.slug))
+        v.div(class: "flex items-end justify-between gap-4") { v =>
+            v.p(class: "flex items-end gap-3 font-display font-bold") { v =>
+                v.span(class: "text-count tabular-nums") { v => v.text("${all}") }
+                v.span(class: "text-title") { v =>
+                    v.text(if all == 1i64 { "pair" } else { "pairs" })
+                    v.br()
+                    v.text("left")
+                }
+            }
+            v.p(class: "text-right text-sm text-muted tabular-nums") { v => v.text(people(s)) }
+        }
+        v.el("fieldset", class: "min-w-0") { v =>
+            v.on_change { move value => .Pick(move value) }
+            v.el("legend", class: "mb-2 flex w-full flex-wrap justify-between gap-x-4 sm:mb-3") { v =>
+                v.span(class: "font-semibold") { v => v.text("EU size") }
+                if gone || late {
+                    v.span(key: "alert", class: "font-semibold", role: "alert") { v =>
+                        v.text(if late { "Too late for ${s.drop.late}. Pick another." } else { "Pick another size." })
+                    }
+                } else if can_buy {
+                    v.span(key: "hint", class: "text-muted") { v =>
+                        v.text(if s.picked > 0i64 { "Size ${s.picked}: ${hundred.pairs(mine)} left." } else { "Pick one. Each box is one pair." })
+                    }
+                }
+            }
+            v.div(class: "grid grid-cols-10 gap-1 sm:gap-1.5") { v =>
+                for i in 0..s.drop.sizes.len() { draw_size(s, s.drop.sizes[i], mut v) }
+            }
+        }
+        v.div(class: "sticky bottom-0 -mx-gutter flex flex-col gap-2 bg-page px-gutter pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:static sm:mx-0 sm:p-0") { v =>
+            draw_action(s, all, gone, mut v)
+            v.p(class: "text-sm text-muted") { v => v.text("One pair each. Demo: nothing is charged.") }
+        }
+        v.p(class: "sr-only", role: "status") { v => v.text(s.said) }
+    }
+}
+
+pub fn app() -> web.App<State, Msg, Props> {
+    web.App.from("wall", init, draw, on).listen(listen)
+}

@@ -57,7 +57,7 @@
 
 /* The column of the picked size. `size` is the label around a radio button and its stack. */
 @utility size {
-  &:hover:not(:has(:disabled)) { --box: var(--text); }
+  &:hover:not(:has(:disabled, :checked)) { --box: var(--text); }
   &:has(:checked) { --box: var(--color-lime); }
   &:has(:disabled) { cursor: not-allowed; }
   &:has(:focus-visible) { outline: 3px solid var(--text); outline-offset: 2px; }

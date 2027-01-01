@@ -1,0 +1,6 @@
+/* Tailwind looks for class names only in the .blood files. */
+@import "tailwindcss" source(none);
+@import "../../shared/theme.css";
+@import "../shared/store.css";
+@source "./ui/**/*.blood";
+@source "./server/**/*.blood";

@@ -1,0 +1,7 @@
+/// The same wall for development. This entry can hand its state to a newer build, which the small one leaves out.
+namespace hundred.wasm.dev
+
+@export("bw_call")
+pub fn bw_call(op: u32, h: u64, arg: u32, input: [u8], mut out: [u8]) -> u64 {
+    web.host.dispatch(hundred.ui.wall.app(), op, h, arg, input, mut out)
+}

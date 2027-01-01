@@ -1,0 +1,277 @@
+/// Hundred server: pages, orders, live stock and files.
+namespace hundred.server
+
+priv const R_HOME: u32 = 1u32
+priv const R_ABOUT: u32 = 2u32
+priv const R_DROP: u32 = 3u32
+priv const R_PAIR: u32 = 4u32
+priv const R_THEME: u32 = 5u32
+priv const R_BUY: u32 = 6u32
+priv const R_RESTOCK: u32 = 7u32
+priv const R_LIVE: u32 = 8u32
+priv const R_ASSET: u32 = 9u32
+priv const R_FONT: u32 = 10u32
+priv const R_SHOE: u32 = 11u32
+priv const R_HEALTH: u32 = 12u32
+priv const YEAR: str = "Path=/; Max-Age=31536000; SameSite=Lax"
+
+@derive(cli.Command)
+pub struct Args {
+    @cli.Command(long: "root", help: "Folder made by build.sh", default: "dist")
+    pub root: str
+    // The rest is how the framework's hot reload (dev.sh) starts the server.
+    @cli.Command(long: "dev", help: "Hot reload")
+    pub dev: bool
+    @cli.Command(long: "port", help: "Port (instead of PORT)", default: "")
+    pub port: str
+    @cli.Command(long: "port-file", help: "File to write the port to", default: "")
+    pub port_file: str
+    @cli.Command(long: "db", help: "Database (instead of HUNDRED_DB)", default: "")
+    pub db: str
+    @cli.Command(long: "wasm", help: "Not used", default: "")
+    pub wasm: str
+    @cli.Command(long: "release-wasm", help: "Not used", default: "")
+    pub release_wasm: str
+}
+
+/// The built files, and their addresses with a content hash so browsers can cache them for good.
+pub shareable service Site {
+    fn root() -> str
+    fn asset(name: str) -> str
+    fn dev() -> bool
+    /// Turns restocking on. Empty when the server was started without one.
+    fn key() -> str
+}
+
+/// While developing, the WebAssembly file is made by the framework's supervisor.
+pub layer Site.At(path: str, hashes: Map<str, str>, dev_mode: bool, owner_key: str): Site {
+    fn root() -> str { path.clone() }
+    fn asset(name: str) -> str {
+        if !dev_mode { return "/assets/${name}?v=${hashes.lookup(name) ?? "0"}" }
+        if name.ends_with(".wasm") { "/__bw_dev/todo.wasm" } else { "/assets/${name}" }
+    }
+    fn dev() -> bool { dev_mode }
+    fn key() -> str { owner_key.clone() }
+}
+
+priv fn cookie(req: http.Request, name: str) -> str {
+    let pairs = (req.header("Cookie") ?? "").split(";")
+    for i in 0..pairs.len() {
+        let pair = pairs[i].trim()
+        if pair.starts_with("${name}=") { return pair[(name.len() + 1u64)..pair.len()].clone() }
+    }
+    ""
+}
+
+/// The shopper id from the cookie, or "" if there is none we could have made.
+priv fn shopper_of(req: http.Request) -> str {
+    let id = cookie(req, "shopper")
+    if id.len() != 32u64 { return "" }
+    for i in 0..id.len() {
+        let b = id.byte(i)
+        if !((b >= '0' && b <= '9') || (b >= 'a' && b <= 'f')) { return "" }
+    }
+    id
+}
+
+priv fn is_theme(s: str) -> bool { s == "dark" || s == "light" }
+
+priv fn look_of(req: http.Request) -> Look {
+    let theme = cookie(req, "theme")
+    .{ theme: if is_theme(theme) { theme } else { "" }, gzip: web.http.accepts_gzip(req) }
+}
+
+priv fn slug_of(req: http.Request) -> str { req.param(0u64) ?? "" }
+
+priv fn number(text: str) -> i64 {
+    if text.is_empty() || text.len() > 9u64 { return 0i64 }
+    for i in 0..text.len() {
+        if text.byte(i) < '0' || text.byte(i) > '9' { return 0i64 }
+    }
+    std.num.parse_i64(text) ?? 0i64
+}
+
+priv fn now() -> i64 needs { std.sys.Clock } { std.sys.Clock.wall().ns / 1_000_000_000i64 }
+
+priv fn problem(status: u16, code: str) -> http.Response {
+    web.http.json_response(status, "{\"error\":\"${code}\"}").with_header("Cache-Control", "no-store")
+}
+
+/// Logs a database failure and answers 500.
+priv fn failed(e: sql.Error) -> http.Response needs { std.sys.Stdio } {
+    std.sys.Stdio.eprintln("database error: ${std.text.show(e)}")
+    problem(500u16, "server")
+}
+
+priv fn body_text(req: http.Request) -> str { std.text.from_utf8_lossy(req.body_bytes()) }
+
+/// A normal form post, answered with where to go next. Works with no script on the page.
+priv fn order(req: http.Request) -> http.Response needs { sql.Db, Pulse, std.sys.Clock, std.sys.Random, std.sys.Stdio } {
+    if !web.http.check_csrf(req) { return problem(403u16, "forbidden") }
+    let slug = slug_of(req)
+    let id = drop_id(slug) catch { e => return failed(e) }
+    let size = number(http.Form.get_cloned(http.Form.parse(body_text(req)), "size") ?? "")
+    let shopper = shopper_of(req)
+    let is_new = shopper.is_empty()
+    if is_new {
+        let bytes = std.sys.Random.bytes(16u64) catch { _ => return problem(500u16, "random") }
+        shopper = std.enc.hex_str(bytes)
+    }
+    let result = buy(id, size, shopper, now()) catch { e => return failed(e) }
+    let next = match result {
+        .Sold(pair) => {
+            Pulse.changed(id)
+            hundred.pair_path(slug, pair)
+        },
+        .Already(pair) => hundred.pair_path(slug, pair),
+        .TooLate => "${hundred.drop_path(slug)}?late=${size}",
+        .NotOpen => hundred.drop_path(slug),
+        .BadSize => return problem(400u16, "bad_size"),
+        .NoDrop => return problem(404u16, "not_found"),
+    }
+    let r = web.http.see_other(next)
+    if is_new { r.with_header("Set-Cookie", "shopper=${shopper}; HttpOnly; ${YEAR}") } else { r }
+}
+
+priv fn refill(req: http.Request) -> http.Response needs { sql.Db, Site, Pulse, std.sys.Stdio } {
+    let key = Site.key()
+    let id = drop_id(slug_of(req)) catch { e => return failed(e) }
+    if key.is_empty() || id == 0i64 { return problem(404u16, "not_found") }
+    if (req.bearer() ?? "") != key { return problem(401u16, "unauthorized") }
+    restock(id) catch { e => return failed(e) }
+    Pulse.changed(id)
+    http.Response.no_content()
+}
+
+/// Saves the theme cookie and goes back. Works with no script on the page.
+priv fn theme(req: http.Request) -> http.Response {
+    if !web.http.check_csrf(req) { return problem(403u16, "forbidden") }
+    let pairs = http.Form.parse(body_text(req))
+    let value = http.Form.get_cloned(pairs, "theme") ?? ""
+    if !is_theme(value) { return problem(400u16, "bad_request") }
+    let from = req.header("Referer") ?? ""
+    let host = "http://${req.header("Host") ?? ""}"
+    let back = if from.starts_with("${host}/") { from[host.len()..from.len()].clone() } else { "/" }
+    web.http.see_other(back).with_header("Set-Cookie", "theme=${value}; ${YEAR}")
+}
+
+pub layer Hundred: http.Exchange needs { sql.Db, http.SseHub, Site, Pulse, std.sys.Fs, std.sys.Clock, std.sys.Random, std.sys.Stdio } {
+    fn routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
+        b.add(.Get, "/", R_HOME)?
+        b.add(.Get, "/about", R_ABOUT)?
+        b.add(.Get, "/drops/{slug}", R_DROP)?
+        b.add(.Get, "/drops/{slug}/pairs/{pair}", R_PAIR)?
+        b.add(.Post, "/theme", R_THEME)?
+        b.add(.Post, "/api/drops/{slug}/buy", R_BUY)?
+        b.add(.Post, "/api/drops/{slug}/restock", R_RESTOCK)?
+        b.add_stream(.Get, "/api/drops/{slug}/live", R_LIVE)?
+        b.add(.Get, "/assets/{name}", R_ASSET)?
+        b.add(.Get, "/fonts/{name}", R_FONT)?
+        b.add(.Get, "/shoes/{name}", R_SHOE)?
+        if Site.dev() { b.add(.Get, "/__health", R_HEALTH)? }
+    }
+
+    fn handle(meta: http.RequestMeta, mut req: http.Request, _body: http.CompletedBody) -> http.Outcome {
+        if http.unmatched_response(req) is .Some(r) {
+            if r.status == 404u16 && req.method() is .Get { return .Reply(missing_page(look_of(req))) }
+            return .Reply(move r)
+        }
+        let rid = meta.route_id
+        if rid == R_LIVE { return live(meta, req) }
+        .Reply(reply(rid, req))
+    }
+
+    fn on_close(meta: http.RequestMeta, _reason: http.StreamCloseReason) {
+        http.SseHub.unsubscribe_all(meta.conn_id)
+    }
+}
+
+priv fn reply(rid: u32, req: http.Request) -> http.Response needs { sql.Db, http.SseHub, Site, Pulse, std.sys.Fs, std.sys.Clock, std.sys.Random, std.sys.Stdio } {
+    if rid == R_HOME {
+        let drops = list_drops() catch { e => return failed(e) }
+        return home_page(look_of(req), drops)
+    }
+    if rid == R_DROP || rid == R_PAIR {
+        let found = load_drop(slug_of(req), shopper_of(req)) catch { e => return failed(e) }
+        let .Some(seen) = found else { return missing_page(look_of(req)) }
+        if rid == R_PAIR {
+            if seen.pair == 0i64 || number(req.param(1u64) ?? "") != seen.pair { return missing_page(look_of(req)) }
+            return pair_page(look_of(req), move seen)
+        }
+        let late = number(web.query(std.text.from_utf8_lossy(req.query()), "late") ?? "")
+        let real = false
+        for i in 0..seen.sizes.len() { if seen.sizes[i].size == late { real = true } }
+        let watching = here(seen.drop.id) + 1i64
+        return drop_page(look_of(req), move seen, if real { late } else { 0i64 }, watching)
+    }
+    if rid == R_ABOUT { return about_page(look_of(req)) }
+    if rid == R_BUY { return order(req) }
+    if rid == R_RESTOCK { return refill(req) }
+    if rid == R_THEME { return theme(req) }
+    if rid == R_HEALTH { return http.Response.text(200u16, "ok") }
+    if web.http.serve_runtime_prefix(req) is .Some(r) { return r }
+    let name = req.param(0u64) ?? ""
+    if !web.http.is_safe_asset_name(name) { return http.Response.status(404u16) }
+    let folder = if rid == R_FONT { "fonts" } else if rid == R_SHOE { "shoes" } else { "assets" }
+    web.http.serve_file_request(req, "${Site.root()}/${folder}/${name}", Site.dev())
+}
+
+/// Opens a live stream. The current stock is sent first, so a returning window catches up.
+priv fn live(meta: http.RequestMeta, req: http.Request) -> http.Outcome needs { sql.Db, http.SseHub, Pulse, std.sys.Stdio } {
+    let id = drop_id(slug_of(req)) catch { e => return .Reply(failed(e)) }
+    if id == 0i64 { return .Reply(problem(404u16, "not_found")) }
+    let out = web.http.sse_subscribe(meta.conn_id, topic(id), 15_000u64)
+    if out is .Sse { .. } {
+        Pulse.watch(id)
+        let stock = load_stock(id, here(id)) catch { e => return .Reply(failed(e)) }
+        let _ = http.SseHub.push_to(meta.conn_id, frame(stock))
+    }
+    out
+}
+
+pub fn main() -> u8 fails { std.sys.IoError, sql.Error, http.RouteConflict, std.Malformed } {
+    provide { std.sys.Host } {
+        std.sys.Process.ignore_sigpipe()
+        let args = cli.parse_self<Args>() catch { u => return cli.report(move u) }
+        let port = std.num.parse_u64(pick(args.port, "PORT", "4101")) ?? 4101u64
+        let db = pick(args.db, "HUNDRED_DB", "hundred.db")
+        // The supervisor passes the project folder as root.
+        let root = if args.dev { "${args.root}/dist-dev" } else { args.root.clone() }
+        let hashes = Map.new<str, str>()
+        if !args.dev {
+            for name in ["app.css", "wall.wasm"] {
+                let path = "${root}/assets/${name}"
+                let data = std.sys.Fs.read(path)?
+                hashes.insert(name.clone(), std.enc.hex_str(std.crypto.sha256(data)[0u64..6u64]))
+                let _ = web.http.precompress_file(path)
+            }
+            for name in ["switchback", "paperboy", "nightbus", "lowtide"] { let _ = web.http.precompress_file("${root}/shoes/${name}.svg") }
+        }
+        provide {
+            Site.At(root.clone(), hashes, args.dev, std.sys.Env.var("HUNDRED_KEY") ?? ""),
+            sql.sqlite.Open(db, readers: 2u64, busy_ms: 5000u64),
+            http.SseHub.Memory(.{}),
+            Pulse.Memory,
+            Beat,
+            http.WorkerLane.None,
+            http.PipeLane.None,
+            Hundred,
+        } {
+            init_db(root)?
+            let (srv, handle) = http.BoundServer.bind(.{ addr: http.LOOPBACK, port: port.to_u16(), tick_ms: .Some(TICK_MS) })?
+            defer handle.release()
+            if !args.port_file.is_empty() {
+                std.sys.write_text(args.port_file, "${srv.port()}") catch { e => std.sys.Stdio.eprintln("port file: ${std.text.show(e)}") }
+            }
+            std.sys.Stdio.eprintln("Hundred (Blood) on http://127.0.0.1:${srv.port()}")
+            srv.run()?
+        }
+        0u8
+    }
+}
+
+/// The flag if given, else the environment variable, else the default.
+priv fn pick(flag: str, name: str, fallback: str) -> str needs { std.sys.Env } {
+    if flag.is_empty() { std.sys.Env.var(name) ?? fallback.clone() } else { flag.clone() }
+}
+

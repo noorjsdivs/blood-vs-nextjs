@@ -1,0 +1,80 @@
+/// Live updates. Sales only leave a mark; every 50 ms the marks become one message per drop for everybody.
+namespace hundred.server
+
+pub const TICK_MS: u64 = 50u64
+
+priv struct Mark {
+    pub id: i64
+    pub changed: bool
+    /// People watching at the last message.
+    pub here: i64
+}
+
+pub shareable service Pulse {
+    fn watch(id: i64)
+    fn changed(id: i64)
+    /// Drops somebody has watched: id, changed since the last call, people at the last message.
+    fn take() -> Vec<(i64, bool, i64)>
+    fn told(id: i64, here: i64)
+}
+
+pub layer Pulse.Memory: Pulse {
+    let state: std.sync.Mutex<Vec<Mark>> = std.sync.Mutex.new(no_marks())
+    defer drop_marks(move state)
+
+    fn watch(id: i64) {
+        state.with { mut marks: Vec<Mark> =>
+            for i in 0..marks.len() { if marks[i].id == id { return } }
+            marks.push(.{ id, changed: false, here: 0i64 })
+        }
+    }
+    fn changed(id: i64) {
+        state.with { mut marks: Vec<Mark> =>
+            for i in 0..marks.len() { if marks[i].id == id { marks[i].changed = true } }
+        }
+    }
+    fn take() -> Vec<(i64, bool, i64)> {
+        state.with { mut marks: Vec<Mark> =>
+            let out: Vec<(i64, bool, i64)> = []
+            for i in 0..marks.len() {
+                out.push((marks[i].id, marks[i].changed, marks[i].here))
+                marks[i].changed = false
+            }
+            out
+        }
+    }
+    fn told(id: i64, here: i64) {
+        state.with { mut marks: Vec<Mark> =>
+            for i in 0..marks.len() { if marks[i].id == id { marks[i].here = here } }
+        }
+    }
+}
+
+priv fn no_marks() -> Vec<Mark> { [] }
+priv fn drop_marks(move state: std.sync.Mutex<Vec<Mark>>) { let _ = std.sync.Mutex.into_inner<Vec<Mark>>(move state) }
+
+pub fn topic(id: i64) -> str { "drop-${id}" }
+pub fn here(id: i64) -> i64 needs { http.SseHub } { http.SseHub.subscriber_count(topic(id)).to_i64() }
+pub fn frame(stock: hundred.Stock) -> http.SseFrame { .{ event: "stock", data: std.json.encode(stock) } }
+
+pub layer Beat: http.Ticker needs { sql.Db, http.SseHub, Pulse, std.sys.Stdio } {
+    fn on_tick(_now_ms: u64) -> http.TickAction {
+        let marks = Pulse.take()
+        for i in 0..marks.len() {
+            let (id, changed, before) = marks[i]
+            let now = here(id)
+            if !changed && now == before { continue }
+            Pulse.told(id, now)
+            if now == 0i64 { continue }
+            let stock = load_stock(id, now) catch {
+                e => {
+                    std.sys.Stdio.eprintln("database error: ${std.text.show(e)}")
+                    Pulse.changed(id)
+                    continue
+                },
+            }
+            let _ = http.SseHub.publish(topic(id), frame(stock))
+        }
+        .Continue
+    }
+}

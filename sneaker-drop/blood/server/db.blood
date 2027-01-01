@@ -1,0 +1,120 @@
+/// All database work. Tables are in shared/schema.sql.
+namespace hundred.server
+
+@derive(sql.Row)
+pub struct DropRow {
+    pub id: i64
+    pub slug: str
+    pub name: str
+    pub alt: str
+    pub price: i64
+    pub opens: str
+    pub version: i64
+    pub unsold: i64
+}
+
+@derive(sql.Row)
+pub struct SizeRow {
+    pub size: i64
+    pub made: i64
+    pub unsold: i64
+}
+
+/// A drop as one browser sees it.
+pub struct Seen {
+    pub drop: DropRow
+    pub sizes: Vec<hundred.ui.wall.Size>
+    /// This browser's pair and its size, or 0.
+    pub pair: i64
+    pub size: i64
+}
+
+pub enum Bought {
+    Sold(i64)
+    Already(i64)
+    TooLate
+    NotOpen
+    BadSize
+    NoDrop
+}
+
+priv const DROPS: str = "SELECT d.id AS id, d.slug AS slug, d.name AS name, d.alt AS alt, d.price AS price, d.opens AS opens, d.version AS version, sum(s.unsold) AS unsold FROM drops d JOIN stock s ON s.drop_id = d.id"
+
+/// Builds a query for use inside a transaction from text with `?` placeholders.
+priv fn query(text: str, params: [sql.Val]) -> sql.Query {
+    let b = sql.begin(params.len(), text.len())
+    let parts = text.split("?")
+    for i in 0..parts.len() {
+        b.lit(parts[i].clone())
+        if i < params.len() { b.push_val(params[i].clone()) }
+    }
+    b.finish()
+}
+
+/// Creates and fills a new database. An existing one is left alone.
+pub fn init_db(root: str) needs { sql.Db, std.sys.Fs } fails { sql.Error, std.sys.IoError, std.Malformed } {
+    let tables = sql.scalar<i64>("SELECT count(*) AS n FROM sqlite_master WHERE type = 'table' AND name = 'drops'", [])?
+    if tables > 0i64 { return }
+    sql.exec_script(std.sys.Fs.read_text("${root}/schema.sql")?)?
+    sql.exec_script(std.sys.Fs.read_text("${root}/seed.sql")?)?
+}
+
+pub fn list_drops() -> Vec<DropRow> needs { sql.Db } fails { sql.Error } {
+    sql.query_as<DropRow>("${DROPS} GROUP BY d.id ORDER BY d.id", [])?
+}
+
+/// 0 when there is no such drop.
+pub fn drop_id(slug: str) -> i64 needs { sql.Db } fails { sql.Error } {
+    sql.scalar<i64>("SELECT coalesce(max(id), 0) AS id FROM drops WHERE slug = ?", [sql.text(slug)])?
+}
+
+/// Everything a drop's pages need, read in one transaction so the numbers agree.
+pub fn load_drop(slug: str, shopper: str) -> Option<Seen> needs { sql.Db } fails { sql.Error } {
+    sql.tx { mut tx =>
+        let found = tx.query_opt<DropRow>(query("${DROPS} WHERE d.slug = ? GROUP BY d.id", [sql.text(slug)]))?
+        let .Some(drop) = found else { return .None }
+        let rows = tx.query_as<SizeRow>(query("SELECT size, made, unsold FROM stock WHERE drop_id = ? ORDER BY size", [sql.int(drop.id)]))?
+        let sizes: Vec<hundred.ui.wall.Size> = []
+        for r in move rows { sizes.push(.{ size: r.size, made: r.made, unsold: r.unsold }) }
+        let pair = tx.scalar_opt<i64>(query("SELECT pair FROM orders WHERE drop_id = ? AND shopper = ?", [sql.int(drop.id), sql.text(shopper)]))? ?? 0i64
+        let size = tx.scalar_opt<i64>(query("SELECT size FROM orders WHERE drop_id = ? AND shopper = ?", [sql.int(drop.id), sql.text(shopper)]))? ?? 0i64
+        .Some(Seen { drop, sizes, pair, size })
+    }?
+}
+
+pub fn load_stock(id: i64, here: i64) -> hundred.Stock needs { sql.Db } fails { sql.Error } {
+    sql.tx { mut tx =>
+        let version = tx.scalar<i64>(query("SELECT version FROM drops WHERE id = ?", [sql.int(id)]))?
+        let rows = tx.query_as<SizeRow>(query("SELECT size, made, unsold FROM stock WHERE drop_id = ? ORDER BY size", [sql.int(id)]))?
+        let unsold: Vec<i64> = []
+        for r in move rows { unsold.push(r.unsold) }
+        hundred.Stock { version, unsold, here }
+    }?
+}
+
+/// Takes a pair and saves the order in one write transaction, so pair 101 can't be sold.
+pub fn buy(id: i64, size: i64, shopper: str, now: i64) -> Bought needs { sql.Db } fails { sql.Error } {
+    sql.tx_write { mut tx =>
+        let opens = tx.scalar_opt<str>(query("SELECT opens FROM drops WHERE id = ?", [sql.int(id)]))?
+        let .Some(when) = opens else { return .NoDrop }
+        let ours = tx.scalar<i64>(query("SELECT count(*) AS n FROM stock WHERE drop_id = ? AND size = ?", [sql.int(id), sql.int(size)]))?
+        if ours == 0i64 { return .BadSize }
+        if !when.is_empty() { return .NotOpen }
+        let had = tx.scalar_opt<i64>(query("SELECT pair FROM orders WHERE drop_id = ? AND shopper = ?", [sql.int(id), sql.text(shopper)]))?
+        if had is .Some(pair) { return .Already(pair) }
+        let taken = tx.scalar_opt<i64>(query("UPDATE stock SET unsold = unsold - 1 WHERE drop_id = ? AND size = ? AND unsold > 0 RETURNING unsold", [sql.int(id), sql.int(size)]))?
+        if taken is .None { return .TooLate }
+        let pair = tx.scalar<i64>(query("SELECT sum(made) - sum(unsold) AS pair FROM stock WHERE drop_id = ?", [sql.int(id)]))?
+        let _ = tx.exec(query("INSERT INTO orders (drop_id, pair, size, shopper, placed_at) VALUES (?, ?, ?, ?, ?)", [sql.int(id), sql.int(pair), sql.int(size), sql.text(shopper), sql.int(now)]))?
+        let _ = tx.exec(query("UPDATE drops SET version = version + 1 WHERE id = ?", [sql.int(id)]))?
+        .Sold(pair)
+    }?
+}
+
+pub fn restock(id: i64) needs { sql.Db } fails { sql.Error } {
+    sql.tx_write { mut tx =>
+        let _ = tx.exec(query("DELETE FROM orders WHERE drop_id = ?", [sql.int(id)]))?
+        let _ = tx.exec(query("UPDATE stock SET unsold = made WHERE drop_id = ?", [sql.int(id)]))?
+        let _ = tx.exec(query("UPDATE drops SET version = version + 1 WHERE id = ?", [sql.int(id)]))?
+    }?
+}

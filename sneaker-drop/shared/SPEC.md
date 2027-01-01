@@ -57,7 +57,7 @@ Nothing moves on load, or with reduced motion.
 
 - Without code the button always says "Buy for $140", and the browser itself asks for a size.
 - A size with no pairs can't be picked. Its number is crossed out.
-- "412 people here" counts open live connections. While the connection is down it says "Reconnecting. Stock may be out of date."
+- "412 people here" counts open live connections. The HTML already counts the person asking for the page, so the number doesn't jump when the page connects. While the connection is down it says "Reconnecting. Stock may be out of date."
   Buying still works then. Retries never stop.
 - A sold-out drop stays live, because a restock can bring it back.
 

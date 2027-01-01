@@ -1,0 +1,32 @@
+/// What the live connection sends, and words used in more than one place. See shared/API.md.
+namespace hundred
+
+@derive(Eq, Show, std.Json, web.Wire)
+pub struct Stock {
+    pub version: i64
+    /// Pairs left per size, smallest size first.
+    pub unsold: Vec<i64>
+    pub here: i64
+}
+
+pub fn drop_path(slug: str) -> str { "/drops/${slug}" }
+pub fn pair_path(slug: str, pair: i64) -> str { "/drops/${slug}/pairs/${pair}" }
+pub fn buy_path(slug: str) -> str { "/api/drops/${slug}/buy" }
+pub fn live_path(slug: str) -> str { "/api/drops/${slug}/live" }
+
+/// "1 pair", "63 pairs"
+pub fn pairs(n: i64) -> str { if n == 1i64 { "1 pair" } else { "${n} pairs" } }
+
+/// 1234567 -> "1,234,567"
+pub fn thousands(n: i64) -> str {
+    let digits = "${n}"
+    let out: str = ""
+    for i in 0..digits.len() {
+        if i > 0u64 && (digits.len() - i) % 3u64 == 0u64 { out.push(",") }
+        out.push(digits[i..(i + 1u64)])
+    }
+    out
+}
+
+/// 140 -> "$140". In Blood text, `$$` is one dollar sign.
+pub fn dollars(n: i64) -> str { "$$${n}" }

@@ -89,3 +89,19 @@ First file at 22:07, all tests passing about 6 minutes later.
 | Stopping Blood's hot reload tool during a rebuild left it running for a few more seconds | Surprise | It finished and stopped by itself | <1 min |
 | My first fresh-clone check wasn't one: the folder name was taken, so everything ran in the main repo | My mistake | Did it again in a new folder, stopping at the first error. 62 of 62 tests passed there | ~3 min |
 | My first "Blood against itself" run still compared Blood with Next.js | My mistake: the edit to the script didn't apply | Checked the edit, then ran it again | ~3 min |
+
+## Hundred, the Blood store (1 Jan 2027)
+
+About 7 minutes from the accepted design to the first working build, then about 35 minutes of tests, checks and fixes, with a night in between.
+
+| What happened | Type | Fix | Cost |
+|---|---|---|---|
+| The live wall compiled the first time. The server needed three small fixes | Good surprise | - | ~1 min |
+| `class: "… ${name}"` is refused: the text doesn't live long enough | Known rule | Put the text in a `let` first | <1 min |
+| The button said "Buy for ${s.drop.price}" | My mistake. In Blood, `$$` is one dollar sign, so `$${x}` prints the words `${x}`. No warning | `"$$${n}"`, in one helper. The browser tests found it, the compiler didn't | ~2 min |
+| A picked size turned white instead of lime until the mouse moved away | Bug in our own approved design: the hover rule won over the picked rule | One line in `store.css`, and a test. Found by comparing pictures | ~4 min |
+| The drawing of a drop that isn't open said "Pick one", and nothing can be picked there | Mistake in the drawing | Drawing corrected | <1 min |
+| Hot reload rebuilt the code, but the open page didn't change, and there was no error | My mistake: `dispatch_prod` is the small production entry and leaves out swapping | A second entry with `dispatch`, for development only | ~6 min |
+| `dev.sh` kept running when it was told to stop | My mistake in the script | It now passes the stop signal on | ~1 min |
+| No radio button in the framework | Missing feature | Plain `input` element. The browser keeps the choice, so a size picked before the code arrives isn't lost | - |
+| Pages refuse to be shown inside another page | Safe default | The stage's address is allowed, and only that one | - |
