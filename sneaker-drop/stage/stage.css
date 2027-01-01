@@ -2,3 +2,75 @@
 @import "../../shared/theme.css";
 @import "../shared/store.css";
 @source "./page.html";
+@source "./stage.ts";
+@source "./video.ts";
+
+
+/* One step of the rush: a dot, the words, and how far it is. Set data-state to done or now, and --done from 0 to 1. */
+@utility step-line {
+  --done: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: --spacing(3);
+  height: --spacing(7);
+  color: var(--muted);
+  &::before {
+    content: "";
+    width: --spacing(3);
+    height: --spacing(3);
+    border: 2px solid var(--rule);
+    border-radius: var(--radius-full);
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 --spacing(6);
+    height: 2px;
+    background: var(--text);
+    transform: scaleX(var(--done));
+    transform-origin: left;
+    transition: transform 200ms linear;
+  }
+  &[data-state="done"] { --done: 0; color: var(--text); }
+  &[data-state="done"]::before { border-color: var(--text); background: var(--text); }
+  &[data-state="now"] { color: var(--text); font-weight: 600; }
+  &[data-state="now"]::before { border-color: var(--text); }
+}
+
+/* A reading's bar. --share from 0 to 1, compared with the larger of the two. */
+@utility reading-bar {
+  height: --spacing(3);
+  background: var(--bar);
+  transform: scaleX(var(--share, 0));
+  transition: transform 300ms var(--ease-board);
+}
+
+/* ---- The video walkthrough ---- */
+@theme {
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+/* A step that isn't shown yet takes no space. Code is always there, and its step lights up the lines that matter. */
+[data-step]:not([data-on], [data-lights], .step-line) { display: none; }
+
+.code { font-size: min(0.95vw, 1.72dvh); line-height: 1.45; }
+
+/* Starts at the same height every time, so the heading stays still while the steps come in. */
+@utility scene-page {
+  gap: 3.4dvh;
+  padding-block: 8dvh 4dvh;
+}
+@utility bar-row {
+  height: 6.4dvh;
+}
+@utility code-line {
+  display: block;
+  padding-left: calc((var(--deep) + 3) * 1ch);
+  text-indent: -2ch;
+  border-left: 3px solid transparent;
+  overflow-wrap: anywhere;
+  transition: opacity 200ms;
+}
+[data-lights][data-on] .code-line { opacity: 0.45; }
+[data-lights][data-on] .code-line[data-mark] { opacity: 1; border-color: var(--color-lime); background: var(--hover); }

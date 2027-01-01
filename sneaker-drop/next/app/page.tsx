@@ -8,8 +8,11 @@ export default async function HomePage() {
   await connection(); // read the database on every request, not at build time
   const [first, ...others] = listDrops();
   return (
-    <main id="content" tabIndex={-1} className="flex flex-1 flex-col outline-none">
-      <h1 className="px-gutter pt-3 pb-6 font-display text-question-md font-bold text-balance md:pt-4 md:pb-8">100 pairs of each shoe. No second run.</h1>
+    <main id="content" tabIndex={-1} className="first-screen flex flex-col outline-none">
+      <div className="flex flex-col gap-3 px-gutter pt-3 pb-6 md:pt-4 md:pb-8">
+        <h1 className="font-display text-question-md font-bold text-balance">100 pairs of each shoe. No second run.</h1>
+        <p className="max-w-prose text-lg text-balance text-muted">One pair each, first come, first served. Open a drop and watch the boxes go.</p>
+      </div>
       <ul className="grid flex-1 grid-cols-1 md:grid-cols-3">
         {first && <DropItem drop={first} large />}
         {others.map((drop) => (
@@ -43,7 +46,14 @@ function DropItem({ drop, large = false }: { drop: Drop; large?: boolean }) {
         <span className="flex flex-1 items-center justify-center py-2">
           <Shoe drop={drop} className={large ? "w-full max-w-3xl" : "w-full max-w-56"} first={large} />
         </span>
-        <span className={`font-semibold ${large ? "text-lg" : ""}`}>{stateOf(drop)}</span>
+        {large ? (
+          <span className="flex items-baseline justify-between gap-4">
+            <span className="font-display text-title font-bold">{stateOf(drop)}</span>
+            <span className="text-lg font-semibold underline underline-offset-4">Choose your size</span>
+          </span>
+        ) : (
+          <span className="font-semibold">{stateOf(drop)}</span>
+        )}
       </Link>
     </li>
   );

@@ -5,6 +5,10 @@ CREATE TABLE drops (
   alt TEXT NOT NULL,
   price INTEGER NOT NULL,            -- whole dollars
   opens TEXT NOT NULL,               -- empty when open, otherwise the words shown on the home page
+  story TEXT NOT NULL,
+  upper TEXT NOT NULL,
+  sole TEXT NOT NULL,
+  fit TEXT NOT NULL,
   version INTEGER NOT NULL DEFAULT 0 -- goes up by 1 with every sale and every restock
 );
 

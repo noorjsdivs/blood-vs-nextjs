@@ -11,6 +11,7 @@ pub struct Stock {
 
 pub fn drop_path(slug: str) -> str { "/drops/${slug}" }
 pub fn pair_path(slug: str, pair: i64) -> str { "/drops/${slug}/pairs/${pair}" }
+pub fn record_path(slug: str) -> str { "/drops/${slug}/record" }
 pub fn buy_path(slug: str) -> str { "/api/drops/${slug}/buy" }
 pub fn live_path(slug: str) -> str { "/api/drops/${slug}/live" }
 

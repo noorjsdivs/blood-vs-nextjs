@@ -7,6 +7,7 @@ pub struct Look {
     pub gzip: bool
 }
 
+priv const LINE: str = "inline-flex min-h-tap items-center font-semibold underline underline-offset-4"
 priv const LINK: str = "inline-flex min-h-tap items-center font-medium underline-offset-4 hover:underline"
 
 /// The stage shows both stores inside one page, so it is the one place allowed to frame them.
@@ -51,7 +52,7 @@ priv fn theme_button(value: str, label: str, class: str, paths: str, mut v: web.
 /// Skip link, theme wrapper and header around every page.
 priv fn shell(look: Look, mut v: web.View<()>, body: (mut web.View<()>) -> ()) {
     v.link("#content", class: "sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-10 focus:bg-text focus:px-4 focus:py-3 focus:text-page") { v => v.text("Skip to content") }
-    v.div(class: "flex min-h-dvh flex-col") { v =>
+    v.div { v =>
         if !look.theme.is_empty() { v.attr("data-theme", look.theme) }
         v.header(class: "flex w-full items-center gap-5 px-gutter md:gap-8 md:py-2") { v =>
             v.link("/", class: "mr-auto inline-flex min-h-tap items-center font-display text-title font-bold tracking-tight") { v => v.text("Hundred") }
@@ -67,6 +68,10 @@ priv fn shell(look: Look, mut v: web.View<()>, body: (mut web.View<()>) -> ()) {
             }
         }
         body(mut v)
+        v.footer(class: "flex flex-wrap items-center justify-between gap-x-8 border-t border-rule px-gutter py-2 text-sm text-muted") { v =>
+            v.p(class: "py-2") { v => v.text("Hundred is a demo. No payment is taken and nothing ships.") }
+            v.link("/about", class: "inline-flex min-h-tap items-center font-medium text-text underline-offset-4 hover:underline") { v => v.text("How a drop works") }
+        }
     }
 }
 
@@ -96,8 +101,11 @@ priv fn state_of(d: DropRow) -> str {
 pub fn home_page(look: Look, drops: Vec<DropRow>) -> http.Response needs { Site } {
     framed(web.http.page(head("Hundred", ""), .Static, look.gzip) { v =>
         shell(look, mut v) { v =>
-            v.main(id: "content", tab: .Skip, class: "flex flex-1 flex-col outline-none") { v =>
-                v.h1(class: "px-gutter pt-3 pb-6 font-display text-question-md font-bold text-balance md:pt-4 md:pb-8") { v => v.text("100 pairs of each shoe. No second run.") }
+            v.main(id: "content", tab: .Skip, class: "first-screen flex flex-col outline-none") { v =>
+                v.div(class: "flex flex-col gap-3 px-gutter pt-3 pb-6 md:pt-4 md:pb-8") { v =>
+                    v.h1(class: "font-display text-question-md font-bold text-balance") { v => v.text("100 pairs of each shoe. No second run.") }
+                    v.p(class: "max-w-prose text-lg text-balance text-muted") { v => v.text("One pair each, first come, first served. Open a drop and watch the boxes go.") }
+                }
                 v.ul(class: "grid flex-1 grid-cols-1 md:grid-cols-3") { v =>
                     for i in 0..drops.len() { list_item(drops[i], i == 0u64, mut v) }
                 }
@@ -115,7 +123,14 @@ priv fn list_item(d: DropRow, first: bool, mut v: web.View<()>) {
                 v.span(class: "font-display text-title font-bold") { v => v.text(hundred.dollars(d.price)) }
             }
             v.span(class: "flex flex-1 items-center justify-center py-2") { v => shoe(d, if first { "w-full max-w-3xl" } else { "w-full max-w-56" }, first, mut v) }
-            v.span(class: if first { "text-lg font-semibold" } else { "font-semibold" }) { v => v.text(state_of(d)) }
+            if first {
+                v.span(class: "flex items-baseline justify-between gap-4") { v =>
+                    v.span(class: "font-display text-title font-bold") { v => v.text(state_of(d)) }
+                    v.span(class: "text-lg font-semibold underline underline-offset-4") { v => v.text("Choose your size") }
+                }
+            } else {
+                v.span(class: "font-semibold") { v => v.text(state_of(d)) }
+            }
         }
     }
 }
@@ -136,7 +151,7 @@ pub fn drop_page(look: Look, move s: Seen, late: i64, here: i64) -> http.Respons
     }
     framed(web.http.page(head("${d.name} | Hundred", wasm), .Island, look.gzip) { v =>
         shell(look, mut v) { v =>
-            v.main(id: "content", tab: .Skip, class: "grid flex-1 grid-cols-1 grid-rows-[auto_1fr] outline-none sm:grid-cols-2 sm:grid-rows-1") { v =>
+            v.main(id: "content", tab: .Skip, class: "first-screen grid grid-cols-1 grid-rows-[auto_1fr] outline-none sm:grid-cols-2 sm:grid-rows-1") { v =>
                 let side = "flex flex-col px-gutter pt-4 pb-3 text-ink sm:py-gutter ${backdrop(d.slug)}"
                 v.div(class: side) { v =>
                     v.div(class: "flex items-baseline justify-between gap-4 sm:flex-col sm:justify-start sm:gap-3") { v =>
@@ -147,8 +162,90 @@ pub fn drop_page(look: Look, move s: Seen, late: i64, here: i64) -> http.Respons
                 }
                 v.mount(hundred.ui.wall.app().with(props.clone()), src: wasm, class: "flex min-w-0 flex-col")
             }
+            details(d, mut v)
         }
     }, .Island)
+}
+
+priv fn fact(name: str, value: str, mut v: web.View<()>) {
+    v.dt(class: "text-muted") { v => v.text(name) }
+    v.dd(class: "font-medium") { v => v.text(value) }
+}
+
+/// The shoe's story and the size guide, below the fold. Never part of the browser's code.
+priv fn details(d: DropRow, mut v: web.View<()>) {
+    // Foot length in cm for sizes 38 to 47
+    let foot = ["23.8", "24.5", "25.2", "25.8", "26.5", "27.2", "27.8", "28.5", "29.2", "29.8"]
+    let title = "About ${d.name}"
+    v.el("aside", class: "grid gap-x-gutter gap-y-10 border-t border-rule px-gutter py-gutter md:grid-cols-2", label: title) { v =>
+        v.section(class: "flex flex-col gap-5") { v =>
+            v.h2(class: "font-display text-question-sm font-bold text-balance") { v => v.text(title) }
+            v.p(class: "max-w-prose text-lg") { v => v.text(d.story) }
+            v.dl(class: "grid max-w-prose grid-cols-[auto_1fr] gap-x-6 gap-y-2") { v =>
+                fact("Upper", d.upper, mut v)
+                fact("Sole", d.sole, mut v)
+                fact("Made", "100 pairs, and never again", mut v)
+            }
+            v.p { v => v.link(hundred.record_path(d.slug), class: LINE) { v => v.text("See every pair, in the order they sold") } }
+        }
+        v.section(class: "flex flex-col gap-5") { v =>
+            v.h2(class: "font-display text-question-sm font-bold text-balance") { v => v.text("Find your size") }
+            v.p(class: "max-w-prose text-lg") { v => v.text("${d.fit}. Measure your foot from heel to toe, and pick the size above that length.") }
+            v.dl(class: "grid grid-cols-5 gap-x-2 gap-y-4 tabular-nums") { v =>
+                for i in 0..foot.len() {
+                    v.div(class: "border-t border-rule pt-2") { v =>
+                        v.dt(class: "font-display text-title font-bold") { v => v.text("${38u64 + i}") }
+                        v.dd(class: "text-sm text-muted") { v => v.text("${foot[i]} cm") }
+                    }
+                }
+            }
+        }
+    }
+}
+
+priv fn time_span(n: i64) -> str {
+    if n == 1i64 { return "1 second" }
+    if n < 120i64 { return "${n} seconds" }
+    if n < 7200i64 { "${n / 60i64} minutes" } else { "${n / 3600i64} hours" }
+}
+
+priv fn summary(d: DropRow, orders: Vec<OrderRow>) -> str {
+    let n = orders.len()
+    if !d.opens.is_empty() { return "This drop hasn't opened yet. All 100 pairs are waiting." }
+    if n == 0u64 { return "Nobody has bought a pair yet. All 100 are waiting." }
+    if n == 1u64 { return "1 sold, 99 left." }
+    let took = time_span(orders[n - 1u64].placed_at - orders[0].placed_at)
+    if n == 100u64 { "All 100 sold in ${took}." } else { "${n} sold, ${100u64 - n} left. The newest sold ${took} after the first." }
+}
+
+/// All 100 pairs of a drop, in the order they sold.
+pub fn record_page(look: Look, move s: Seen, orders: Vec<OrderRow>) -> http.Response needs { Site } {
+    let d = s.drop
+    framed(web.http.page(head("Every pair of ${d.name} | Hundred", ""), .Static, look.gzip) { v =>
+        shell(look, mut v) { v =>
+            v.main(id: "content", tab: .Skip, class: "first-screen flex flex-col gap-6 px-gutter pt-3 pb-gutter outline-none md:pt-4") { v =>
+                v.h1(class: "font-display text-question-md font-bold text-balance") { v => v.text("Every pair of ${d.name}") }
+                v.div(class: "flex flex-wrap items-end justify-between gap-x-8 gap-y-2") { v =>
+                    v.div(class: "max-w-prose") { v =>
+                        v.p(class: "text-lg font-semibold") { v => v.text(summary(d, orders)) }
+                        v.p(class: "text-muted") { v => v.text("The large number is the pair, in the order they sold. Below it is the EU size. Lime is yours.") }
+                    }
+                    v.link(hundred.drop_path(d.slug), class: LINE) { v => v.text("Back to ${d.name}") }
+                }
+                v.ol(class: "grid grid-cols-5 gap-1 tabular-nums sm:grid-cols-10 sm:gap-1.5") { v =>
+                    for i in 0u64..100u64 {
+                        let pair = i + 1u64
+                        let sold = i < orders.len()
+                        let look = if !sold { "flex min-h-16 flex-col justify-between p-2 border border-rule text-muted" } else if pair.to_i64() == s.pair { "flex min-h-16 flex-col justify-between p-2 bg-lime text-ink" } else { "flex min-h-16 flex-col justify-between p-2 bg-text text-page" }
+                        v.li(class: look) { v =>
+                            v.span(class: "font-display text-title font-bold") { v => v.text("${pair}") }
+                            if sold { v.span(class: "text-sm") { v => v.text("${orders[i].size}") } } else { v.span(class: "sr-only") { v => v.text("not sold") } }
+                        }
+                    }
+                }
+            }
+        }
+    }, .Static)
 }
 
 priv fn label_cell(name: str, value: str, mut v: web.View<()>) {
@@ -162,7 +259,7 @@ pub fn pair_page(look: Look, move s: Seen) -> http.Response needs { Site } {
     let d = s.drop
     framed(web.http.page(head("Pair ${s.pair} | Hundred", ""), .Static, look.gzip) { v =>
         shell(look, mut v) { v =>
-            v.main(id: "content", tab: .Skip, class: "grid flex-1 grid-cols-1 outline-none sm:grid-cols-2") { v =>
+            v.main(id: "content", tab: .Skip, class: "first-screen grid grid-cols-1 outline-none sm:grid-cols-2") { v =>
                 let side = "flex items-center justify-center px-gutter py-6 ${backdrop(d.slug)}"
                 v.div(class: side) { v => shoe(d, "w-full max-w-shoe sm:max-w-none", true, mut v) }
                 v.div(class: "flex flex-col justify-center gap-8 px-gutter py-8") { v =>
@@ -172,9 +269,12 @@ pub fn pair_page(look: Look, move s: Seen) -> http.Response needs { Site } {
                         label_cell("EU size", "${s.size}", mut v)
                         label_cell("Price", hundred.dollars(d.price), mut v)
                     }
-                    v.p(class: "max-w-prose text-muted") { v =>
-                        v.text("This is a demo store: no payment was taken and nothing ships. ")
-                        v.link(hundred.drop_path(d.slug), class: "inline-flex min-h-tap items-center font-semibold text-text underline underline-offset-4") { v => v.text("Watch the rest sell") }
+                    v.div { v =>
+                        v.p(class: "max-w-prose text-muted") { v => v.text("This is a demo store: no payment was taken and nothing ships.") }
+                        v.p(class: "flex flex-wrap gap-x-8") { v =>
+                            v.link(hundred.drop_path(d.slug), class: LINE) { v => v.text("Watch the rest sell") }
+                            v.link(hundred.record_path(d.slug), class: LINE) { v => v.text("See every pair") }
+                        }
                     }
                 }
             }
@@ -182,22 +282,71 @@ pub fn pair_page(look: Look, move s: Seen) -> http.Response needs { Site } {
     }, .Static)
 }
 
-priv fn section(title: str, body: str, mut v: web.View<()>) {
-    v.section(class: "max-w-prose") { v =>
-        v.h2(class: "mb-2 font-display text-title font-bold") { v => v.text(title) }
-        v.p { v => v.text(body) }
+/// A small wall of five sizes, drawn on the server. `mine` is the lime column.
+priv fn small_wall(left: [i64], mine: i64, mut v: web.View<()>) {
+    let made: [i64] = [4, 6, 7, 5, 3]
+    v.div(class: "flex items-end gap-1.5", decorative: true) { v =>
+        for c in 0..made.len() {
+            v.span(class: if c.to_i64() == mine { "stack flex-1 mine" } else { "stack flex-1" }) { v =>
+                for b in 0i64..made[c] { v.span(class: "box") { v => if b >= left[c] { v.attr("data-sold", "") } } }
+            }
+        }
+    }
+}
+
+priv fn step(title: str, body: str, left: [i64], mine: i64, mut v: web.View<()>) {
+    v.li(class: "flex flex-col gap-4") { v =>
+        small_wall(left, mine, mut v)
+        v.div { v =>
+            v.h2(class: "mb-2 font-display text-title font-bold") { v => v.text(title) }
+            v.p { v => v.text(body) }
+        }
+    }
+}
+
+priv fn question(ask: str, answer: str, mut v: web.View<()>) {
+    v.div(class: "max-w-prose") { v =>
+        v.dt(class: "mb-1 text-lg font-semibold") { v => v.text(ask) }
+        v.dd { v => v.text(answer) }
+    }
+}
+
+priv fn part(name: str, value: str, mut v: web.View<()>) {
+    v.div { v =>
+        v.dt(class: "text-muted") { v => v.text(name) }
+        v.dd(class: "text-lg font-semibold") { v => v.text(value) }
     }
 }
 
 pub fn about_page(look: Look) -> http.Response needs { Site } {
     framed(web.http.page(head("How it works | Hundred", ""), .Static, look.gzip) { v =>
         shell(look, mut v) { v =>
-            v.main(id: "content", tab: .Skip, class: "flex flex-1 flex-col gap-10 px-gutter pt-3 pb-gutter outline-none md:pt-4") { v =>
+            v.main(id: "content", tab: .Skip, class: "first-screen flex flex-col gap-gutter px-gutter pt-3 pb-gutter outline-none md:pt-4") { v =>
                 v.h1(class: "font-display text-question-md font-bold text-balance") { v => v.text("How a drop works") }
-                v.div(class: "grid max-w-page gap-x-gutter gap-y-8 md:grid-cols-3") { v =>
-                    section("100 pairs, once", "We make 100 pairs of each shoe. Every box on the wall is one real pair in stock. When a box is gone, somebody bought it.", mut v)
-                    section("One pair each", "You can buy one pair per drop. If two people want the last pair at the same moment, the first order gets it and the other is told at once.", mut v)
-                    section("Built twice", "This store exists in two versions that look and behave the same. This one is built with Blood.", mut v)
+                v.ol(class: "grid max-w-page gap-x-gutter gap-y-10 sm:grid-cols-2 lg:grid-cols-4") { v =>
+                    step("1. The drop opens", "We make 100 pairs of each shoe. Every box on the wall is one real pair in stock.", [4, 6, 7, 5, 3], -1, mut v)
+                    step("2. You pick a size", "Each column is one size. The one you pick turns lime. Lime always means yours.", [4, 6, 7, 5, 3], 2, mut v)
+                    step("3. The boxes go", "When somebody buys a pair, its box disappears for everybody, in every open window.", [2, 3, 4, 2, 1], 2, mut v)
+                    step("4. One pair is left", "Two people press Buy at the same moment. The first order gets it. The other is told at once.", [0, 0, 1, 0, 0], 2, mut v)
+                }
+                v.section(class: "flex max-w-page flex-col gap-6 border-t border-rule pt-gutter") { v =>
+                    v.h2(class: "font-display text-question-sm font-bold") { v => v.text("Good to know") }
+                    v.dl(class: "grid gap-x-gutter gap-y-8 md:grid-cols-2") { v =>
+                        question("Can a pair be sold twice?", "No. Taking the pair and saving the order are one step in the database. Either both happen or neither does.", mut v)
+                        question("What if my connection drops?", "The page tells you, and connects again by itself. You can still buy while you wait.", mut v)
+                        question("Does it work without JavaScript?", "Yes. Buying is a plain form. Only the live stock needs code in your browser.", mut v)
+                        question("Can I buy two?", "No. It is one pair per browser for each drop. If you try again, you see the pair you already have.", mut v)
+                    }
+                }
+                v.section(class: "flex max-w-page flex-col gap-6 border-t border-rule pt-gutter") { v =>
+                    v.h2(class: "font-display text-question-sm font-bold") { v => v.text("Built twice") }
+                    v.p(class: "max-w-prose text-lg") { v => v.text("This store exists in two versions that look and behave the same. This one is built with Blood.") }
+                    v.dl(class: "grid gap-x-gutter gap-y-6 sm:grid-cols-2 lg:grid-cols-4") { v =>
+                        part("Server", "One program, written in Blood", mut v)
+                        part("Live wall", "Blood, running as WebAssembly", mut v)
+                        part("Live stock", "Server-Sent Events", mut v)
+                        part("Database", "SQLite", mut v)
+                    }
                 }
             }
         }
@@ -207,7 +356,7 @@ pub fn about_page(look: Look) -> http.Response needs { Site } {
 pub fn missing_page(look: Look) -> http.Response needs { Site } {
     let markup = web.page_bytes(head("Not found | Hundred", "")) { v =>
         shell(look, mut v) { v =>
-            v.main(id: "content", tab: .Skip, class: "flex flex-1 flex-col items-start gap-8 px-gutter pt-3 pb-gutter outline-none md:pt-4") { v =>
+            v.main(id: "content", tab: .Skip, class: "first-screen flex flex-col items-start gap-8 px-gutter pt-3 pb-gutter outline-none md:pt-4") { v =>
                 v.h1(class: "font-display text-question-md font-bold text-balance") { v => v.text("This page doesn't exist.") }
                 v.link("/", class: "inline-flex min-h-14 items-center justify-center rounded-control bg-lime px-6 text-lg font-bold text-ink hover:bg-lime-press") { v => v.text("See all drops") }
             }

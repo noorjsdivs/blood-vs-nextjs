@@ -10,7 +10,7 @@ test("buying saves the order and leads to your pair", async ({ app }) => {
   const attributes = first.cookie!.split("; ").slice(1).map((a) => a.toLowerCase()).filter((a) => !a.startsWith("expires=")).sort();
   expect(attributes).toEqual(["httponly", "max-age=31536000", "path=/", "samesite=lax"]);
   const id = first.cookie!.slice(8, 40);
-  expect(app.sql("SELECT drop_id, pair, size, shopper FROM orders")).toMatchObject([{ drop_id: 1, pair: 1, size: 42, shopper: id }]);
+  expect(app.sql("SELECT drop_id, pair, size, shopper FROM orders WHERE drop_id = 1")).toMatchObject([{ drop_id: 1, pair: 1, size: 42, shopper: id }]);
   expect(stock(app)).toEqual(FULL.map((n, i) => (SIZES[i] === 42 ? n - 1 : n)));
   expect(app.sql("SELECT version FROM drops WHERE id = 1")).toMatchObject([{ version: 1 }]);
 });
@@ -33,7 +33,7 @@ test("refused orders change nothing", async ({ app }) => {
   expect((await app.buy("nope", "size=42")).status).toBe(404);
   expect(await app.buy("nightbus", "size=42")).toMatchObject({ status: 303, where: "/drops/nightbus" });
   expect(await app.buy("paperboy", "size=42")).toMatchObject({ status: 303, where: "/drops/paperboy?late=42" });
-  expect(app.sql("SELECT count(*) AS n FROM orders")).toMatchObject([{ n: 0 }]);
+  expect(app.sql("SELECT count(*) AS n FROM orders WHERE drop_id = 1")).toMatchObject([{ n: 0 }]);
   expect(sum(stock(app))).toBe(100);
 });
 
@@ -51,8 +51,8 @@ test("1,000 orders at the same moment sell exactly 100 pairs", async ({ app }) =
   expect(pairs).toEqual(Array.from({ length: 100 }, (_, i) => i + 1));
   expect(replies.filter((r) => r.where.includes("?late=")).length).toBe(900);
   expect(sum(stock(app))).toBe(0);
-  expect(app.sql("SELECT count(*) AS orders, count(DISTINCT shopper) AS shoppers FROM orders")).toMatchObject([{ orders: 100, shoppers: 100 }]);
-  expect(app.sql("SELECT size, count(*) AS n FROM orders GROUP BY size ORDER BY size").map((r) => r.n)).toEqual(FULL);
+  expect(app.sql("SELECT count(*) AS orders, count(DISTINCT shopper) AS shoppers FROM orders WHERE drop_id = 1")).toMatchObject([{ orders: 100, shoppers: 100 }]);
+  expect(app.sql("SELECT size, count(*) AS n FROM orders WHERE drop_id = 1 GROUP BY size ORDER BY size").map((r) => r.n)).toEqual(FULL);
 });
 
 test("live: stock first, then grouped changes in order", async ({ app }) => {
@@ -91,7 +91,7 @@ test("restocking needs the owner's key and puts every pair back", async ({ app }
   expect(await app.restock()).toBe(204);
   await expect.poll(() => live.all.at(-1)).toMatchObject({ version: 2, unsold: FULL });
   live.close();
-  expect(app.sql("SELECT count(*) AS n FROM orders")).toMatchObject([{ n: 0 }]);
+  expect(app.sql("SELECT count(*) AS n FROM orders WHERE drop_id = 1")).toMatchObject([{ n: 0 }]);
   expect((await app.buy("switchback", "size=42", shopper(1))).where).toBe("/drops/switchback/pairs/1");
 
   await app.stop();

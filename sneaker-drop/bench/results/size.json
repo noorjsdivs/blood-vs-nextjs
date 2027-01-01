@@ -1,6 +1,6 @@
 {
  "about": "Bytes sent for a first visit, by type, compressed. The live stream is not counted.",
- "date": "2027-01-01T08:31:56.862Z",
+ "date": "2027-01-01T09:54:50.241Z",
  "machine": {
   "cpu": "Apple M4 Pro",
   "cores": 14,
@@ -14,15 +14,15 @@
   {
    "app": "blood",
    "run": 1,
-   "at": "2027-01-01T08:29:07.061Z",
-   "load": 51.228515625,
-   "freeBefore": 0,
+   "at": "2027-01-01T09:52:22.227Z",
+   "load": 22.94580078125,
+   "freeBefore": 3.9040114613180514,
    "pages": {
     "/": {
      "javascript": 0,
      "wasm": 0,
-     "css": 4554,
-     "html": 1512,
+     "css": 4702,
+     "html": 1714,
      "font": 58800,
      "svg": 2846,
      "other": 0,
@@ -30,19 +30,19 @@
       "gzip": 0,
       "brotli": 0
      },
-     "total": 67712,
+     "total": 68062,
      "files": [
       {
        "url": "/",
        "kind": "html",
        "encoding": "gzip",
-       "sent": 1512
+       "sent": 1714
       },
       {
-       "url": "/assets/app.css?v=a065c6a2fe87",
+       "url": "/assets/app.css?v=390b2481cffd",
        "kind": "css",
        "encoding": "br",
-       "sent": 4554
+       "sent": 4702
       },
       {
        "url": "/shoes/switchback.svg",
@@ -57,16 +57,16 @@
        "sent": 708
       },
       {
-       "url": "/shoes/nightbus.svg",
-       "kind": "svg",
-       "encoding": "br",
-       "sent": 712
-      },
-      {
        "url": "/shoes/lowtide.svg",
        "kind": "svg",
        "encoding": "br",
        "sent": 715
+      },
+      {
+       "url": "/shoes/nightbus.svg",
+       "kind": "svg",
+       "encoding": "br",
+       "sent": 712
       },
       {
        "url": "/fonts/archivo-narrow.woff2",
@@ -85,8 +85,8 @@
     "/about": {
      "javascript": 0,
      "wasm": 0,
-     "css": 4554,
-     "html": 1250,
+     "css": 4702,
+     "html": 2102,
      "font": 58800,
      "svg": 0,
      "other": 0,
@@ -94,19 +94,19 @@
       "gzip": 0,
       "brotli": 0
      },
-     "total": 64604,
+     "total": 65604,
      "files": [
       {
        "url": "/about",
        "kind": "html",
        "encoding": "gzip",
-       "sent": 1250
+       "sent": 2102
       },
       {
-       "url": "/assets/app.css?v=a065c6a2fe87",
+       "url": "/assets/app.css?v=390b2481cffd",
        "kind": "css",
        "encoding": "br",
-       "sent": 4554
+       "sent": 4702
       },
       {
        "url": "/fonts/archivo-narrow.woff2",
@@ -124,35 +124,29 @@
     },
     "/drops/switchback": {
      "javascript": 14631,
-     "wasm": 70269,
-     "css": 4554,
-     "html": 2184,
+     "wasm": 70368,
+     "css": 4702,
+     "html": 2804,
      "font": 58800,
      "svg": 711,
      "other": 0,
      "same": {
-      "gzip": 84988,
-      "brotli": 72395
+      "gzip": 85096,
+      "brotli": 72525
      },
-     "total": 151149,
+     "total": 152016,
      "files": [
       {
        "url": "/drops/switchback",
        "kind": "html",
        "encoding": "gzip",
-       "sent": 2184
+       "sent": 2804
       },
       {
-       "url": "/assets/app.css?v=a065c6a2fe87",
+       "url": "/assets/app.css?v=390b2481cffd",
        "kind": "css",
        "encoding": "br",
-       "sent": 4554
-      },
-      {
-       "url": "/shoes/switchback.svg",
-       "kind": "svg",
-       "encoding": "br",
-       "sent": 711
+       "sent": 4702
       },
       {
        "url": "/fonts/archivo-narrow.woff2",
@@ -161,10 +155,16 @@
        "sent": 20152
       },
       {
-       "url": "/assets/wall.wasm?v=9aa942dd9135",
+       "url": "/shoes/switchback.svg",
+       "kind": "svg",
+       "encoding": "br",
+       "sent": 711
+      },
+      {
+       "url": "/assets/wall.wasm?v=b89bb7d1b79c",
        "kind": "wasm",
        "encoding": "br",
-       "sent": 70269
+       "sent": 70368
       },
       {
        "url": "/assets/blood-boot-prod.802fe8f1006e.js",
@@ -191,35 +191,35 @@
   {
    "app": "next",
    "run": 1,
-   "at": "2027-01-01T08:29:14.448Z",
-   "load": 49.6884765625,
-   "freeBefore": 0,
+   "at": "2027-01-01T09:52:28.229Z",
+   "load": 22.14892578125,
+   "freeBefore": 9.182209469153516,
    "pages": {
     "/": {
      "javascript": 140389,
      "wasm": 0,
-     "css": 4496,
-     "html": 4145,
+     "css": 4652,
+     "html": 4586,
      "font": 58800,
      "svg": 2916,
-     "other": 5434,
+     "other": 6471,
      "same": {
       "gzip": 140211,
       "brotli": 119690
      },
-     "total": 216180,
+     "total": 217814,
      "files": [
       {
        "url": "/",
        "kind": "html",
        "encoding": "gzip",
-       "sent": 4145
+       "sent": 4586
       },
       {
-       "url": "/_next/static/chunks/1iflskpy_k8zm.css",
+       "url": "/_next/static/chunks/2g97ymxyafms-.css",
        "kind": "css",
        "encoding": "gzip",
-       "sent": 4496
+       "sent": 4652
       },
       {
        "url": "/fonts/archivo-narrow.woff2",
@@ -234,16 +234,16 @@
        "sent": 729
       },
       {
-       "url": "/shoes/paperboy.svg",
-       "kind": "svg",
-       "encoding": "gzip",
-       "sent": 726
-      },
-      {
        "url": "/shoes/nightbus.svg",
        "kind": "svg",
        "encoding": "gzip",
        "sent": 730
+      },
+      {
+       "url": "/shoes/paperboy.svg",
+       "kind": "svg",
+       "encoding": "gzip",
+       "sent": 726
       },
       {
        "url": "/shoes/lowtide.svg",
@@ -252,28 +252,28 @@
        "sent": 731
       },
       {
-       "url": "/_next/static/chunks/0sgc9pjj5lste.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 1983
-      },
-      {
        "url": "/_next/static/chunks/2m_ypaup2_lv5.js",
        "kind": "javascript",
        "encoding": "gzip",
        "sent": 7701
       },
       {
-       "url": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+       "url": "/_next/static/chunks/0sgc9pjj5lste.js",
        "kind": "javascript",
        "encoding": "gzip",
-       "sent": 4176
+       "sent": 1983
       },
       {
        "url": "/fonts/archivo.woff2",
        "kind": "font",
        "encoding": "none",
        "sent": 38648
+      },
+      {
+       "url": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 4176
       },
       {
        "url": "/_next/static/chunks/0840za11_k350.js",
@@ -297,7 +297,7 @@
        "url": "/about?_rsc=5CB68i4pnAekjehf",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 252
+       "sent": 256
       },
       {
        "url": "/drops/switchback?_rsc=5CB68i4pnAekjehf",
@@ -315,31 +315,31 @@
        "url": "/drops/nightbus?_rsc=5CB68i4pnAekjehf",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 227
+       "sent": 226
       },
       {
        "url": "/drops/lowtide?_rsc=5CB68i4pnAekjehf",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 224
+       "sent": 225
       },
       {
        "url": "/about?_rsc=hzcUC6YqarYE9pKE",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 1784
+       "sent": 2816
       },
       {
        "url": "/drops/switchback?_rsc=tXyZJ52UQVBCVsD3",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 627
+       "sent": 628
       },
       {
        "url": "/drops/paperboy?_rsc=tXyZJ52UQVBCVsD3",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 622
+       "sent": 621
       },
       {
        "url": "/drops/nightbus?_rsc=tXyZJ52UQVBCVsD3",
@@ -351,35 +351,35 @@
        "url": "/drops/lowtide?_rsc=tXyZJ52UQVBCVsD3",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 622
+       "sent": 623
       }
      ]
     },
     "/about": {
      "javascript": 140389,
      "wasm": 0,
-     "css": 4496,
-     "html": 2874,
+     "css": 4652,
+     "html": 4400,
      "font": 58800,
      "svg": 0,
-     "other": 2788,
+     "other": 3824,
      "same": {
       "gzip": 140211,
       "brotli": 119690
      },
-     "total": 209347,
+     "total": 212065,
      "files": [
       {
        "url": "/about",
        "kind": "html",
        "encoding": "gzip",
-       "sent": 2874
+       "sent": 4400
       },
       {
-       "url": "/_next/static/chunks/1iflskpy_k8zm.css",
+       "url": "/_next/static/chunks/2g97ymxyafms-.css",
        "kind": "css",
        "encoding": "gzip",
-       "sent": 4496
+       "sent": 4652
       },
       {
        "url": "/fonts/archivo-narrow.woff2",
@@ -400,16 +400,16 @@
        "sent": 7701
       },
       {
-       "url": "/_next/static/chunks/0840za11_k350.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 6888
-      },
-      {
        "url": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
        "kind": "javascript",
        "encoding": "gzip",
        "sent": 4176
+      },
+      {
+       "url": "/_next/static/chunks/0840za11_k350.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 6888
       },
       {
        "url": "/fonts/archivo.woff2",
@@ -439,7 +439,7 @@
        "url": "/about?_rsc=Sdev7PUlRw12F58X",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 252
+       "sent": 256
       },
       {
        "url": "/?_rsc=yMFZbW3py_RmPDJX",
@@ -451,29 +451,29 @@
        "url": "/about?_rsc=-PmfjtzM0R4ONS4g",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 1784
+       "sent": 2816
       }
      ]
     },
     "/drops/switchback": {
-     "javascript": 142457,
+     "javascript": 142462,
      "wasm": 0,
-     "css": 4496,
-     "html": 4485,
+     "css": 4652,
+     "html": 5845,
      "font": 58800,
      "svg": 729,
-     "other": 2786,
+     "other": 3825,
      "same": {
-      "gzip": 142262,
-      "brotli": 121503
+      "gzip": 142267,
+      "brotli": 121505
      },
-     "total": 213753,
+     "total": 216313,
      "files": [
       {
        "url": "/drops/switchback",
        "kind": "html",
        "encoding": "gzip",
-       "sent": 4485
+       "sent": 5845
       },
       {
        "url": "/shoes/switchback.svg",
@@ -482,22 +482,16 @@
        "sent": 729
       },
       {
-       "url": "/_next/static/chunks/1iflskpy_k8zm.css",
+       "url": "/_next/static/chunks/2g97ymxyafms-.css",
        "kind": "css",
        "encoding": "gzip",
-       "sent": 4496
+       "sent": 4652
       },
       {
        "url": "/fonts/archivo-narrow.woff2",
        "kind": "font",
        "encoding": "none",
        "sent": 20152
-      },
-      {
-       "url": "/fonts/archivo.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 38648
       },
       {
        "url": "/_next/static/chunks/0sgc9pjj5lste.js",
@@ -512,16 +506,16 @@
        "sent": 7701
       },
       {
-       "url": "/_next/static/chunks/3oh5g5285e2cp.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 2068
-      },
-      {
        "url": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
        "kind": "javascript",
        "encoding": "gzip",
        "sent": 4176
+      },
+      {
+       "url": "/_next/static/chunks/24rj6k5deayd_.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 2073
       },
       {
        "url": "/_next/static/chunks/0840za11_k350.js",
@@ -540,6 +534,12 @@
        "kind": "javascript",
        "encoding": "gzip",
        "sent": 72218
+      },
+      {
+       "url": "/fonts/archivo.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 38648
       },
       {
        "url": "/?_rsc=iblg9cpdzzb9kG1V",
@@ -551,388 +551,7 @@
        "url": "/about?_rsc=iblg9cpdzzb9kG1V",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 252
-      },
-      {
-       "url": "/?_rsc=YwpocQ8iuxQvmx-Q",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 567
-      },
-      {
-       "url": "/about?_rsc=ssdyPeItgMpQ7Wp1",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 1784
-      }
-     ]
-    }
-   }
-  },
-  {
-   "app": "next",
-   "run": 2,
-   "at": "2027-01-01T08:29:25.313Z",
-   "load": 47.5419921875,
-   "freeBefore": 0.07127583749109052,
-   "pages": {
-    "/": {
-     "javascript": 140389,
-     "wasm": 0,
-     "css": 4496,
-     "html": 4145,
-     "font": 58800,
-     "svg": 2916,
-     "other": 5435,
-     "same": {
-      "gzip": 140211,
-      "brotli": 119690
-     },
-     "total": 216181,
-     "files": [
-      {
-       "url": "/",
-       "kind": "html",
-       "encoding": "gzip",
-       "sent": 4145
-      },
-      {
-       "url": "/fonts/archivo-narrow.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 20152
-      },
-      {
-       "url": "/_next/static/chunks/1iflskpy_k8zm.css",
-       "kind": "css",
-       "encoding": "gzip",
-       "sent": 4496
-      },
-      {
-       "url": "/shoes/switchback.svg",
-       "kind": "svg",
-       "encoding": "gzip",
-       "sent": 729
-      },
-      {
-       "url": "/shoes/paperboy.svg",
-       "kind": "svg",
-       "encoding": "gzip",
-       "sent": 726
-      },
-      {
-       "url": "/shoes/nightbus.svg",
-       "kind": "svg",
-       "encoding": "gzip",
-       "sent": 730
-      },
-      {
-       "url": "/shoes/lowtide.svg",
-       "kind": "svg",
-       "encoding": "gzip",
-       "sent": 731
-      },
-      {
-       "url": "/_next/static/chunks/0sgc9pjj5lste.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 1983
-      },
-      {
-       "url": "/_next/static/chunks/2m_ypaup2_lv5.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 7701
-      },
-      {
-       "url": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 4176
-      },
-      {
-       "url": "/fonts/archivo.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 38648
-      },
-      {
-       "url": "/_next/static/chunks/0840za11_k350.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 6888
-      },
-      {
-       "url": "/_next/static/chunks/2v5bhgcjp288g.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 47423
-      },
-      {
-       "url": "/_next/static/chunks/19c09gweyuw9f.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 72218
-      },
-      {
-       "url": "/about?_rsc=5CB68i4pnAekjehf",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 252
-      },
-      {
-       "url": "/drops/switchback?_rsc=5CB68i4pnAekjehf",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 227
-      },
-      {
-       "url": "/drops/paperboy?_rsc=5CB68i4pnAekjehf",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 226
-      },
-      {
-       "url": "/drops/nightbus?_rsc=5CB68i4pnAekjehf",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 227
-      },
-      {
-       "url": "/drops/lowtide?_rsc=5CB68i4pnAekjehf",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 224
-      },
-      {
-       "url": "/about?_rsc=hzcUC6YqarYE9pKE",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 1784
-      },
-      {
-       "url": "/drops/switchback?_rsc=tXyZJ52UQVBCVsD3",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 626
-      },
-      {
-       "url": "/drops/paperboy?_rsc=tXyZJ52UQVBCVsD3",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 624
-      },
-      {
-       "url": "/drops/nightbus?_rsc=tXyZJ52UQVBCVsD3",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 622
-      },
-      {
-       "url": "/drops/lowtide?_rsc=tXyZJ52UQVBCVsD3",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 623
-      }
-     ]
-    },
-    "/about": {
-     "javascript": 140389,
-     "wasm": 0,
-     "css": 4496,
-     "html": 2874,
-     "font": 58800,
-     "svg": 0,
-     "other": 2787,
-     "same": {
-      "gzip": 140211,
-      "brotli": 119690
-     },
-     "total": 209346,
-     "files": [
-      {
-       "url": "/about",
-       "kind": "html",
-       "encoding": "gzip",
-       "sent": 2874
-      },
-      {
-       "url": "/_next/static/chunks/1iflskpy_k8zm.css",
-       "kind": "css",
-       "encoding": "gzip",
-       "sent": 4496
-      },
-      {
-       "url": "/fonts/archivo-narrow.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 20152
-      },
-      {
-       "url": "/fonts/archivo.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 38648
-      },
-      {
-       "url": "/_next/static/chunks/0sgc9pjj5lste.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 1983
-      },
-      {
-       "url": "/_next/static/chunks/2m_ypaup2_lv5.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 7701
-      },
-      {
-       "url": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 4176
-      },
-      {
-       "url": "/_next/static/chunks/0840za11_k350.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 6888
-      },
-      {
-       "url": "/_next/static/chunks/2v5bhgcjp288g.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 47423
-      },
-      {
-       "url": "/_next/static/chunks/19c09gweyuw9f.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 72218
-      },
-      {
-       "url": "/?_rsc=Sdev7PUlRw12F58X",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 183
-      },
-      {
-       "url": "/about?_rsc=Sdev7PUlRw12F58X",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 252
-      },
-      {
-       "url": "/?_rsc=yMFZbW3py_RmPDJX",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 568
-      },
-      {
-       "url": "/about?_rsc=-PmfjtzM0R4ONS4g",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 1784
-      }
-     ]
-    },
-    "/drops/switchback": {
-     "javascript": 142457,
-     "wasm": 0,
-     "css": 4496,
-     "html": 4485,
-     "font": 58800,
-     "svg": 729,
-     "other": 2789,
-     "same": {
-      "gzip": 142262,
-      "brotli": 121503
-     },
-     "total": 213756,
-     "files": [
-      {
-       "url": "/drops/switchback",
-       "kind": "html",
-       "encoding": "gzip",
-       "sent": 4485
-      },
-      {
-       "url": "/shoes/switchback.svg",
-       "kind": "svg",
-       "encoding": "gzip",
-       "sent": 729
-      },
-      {
-       "url": "/_next/static/chunks/1iflskpy_k8zm.css",
-       "kind": "css",
-       "encoding": "gzip",
-       "sent": 4496
-      },
-      {
-       "url": "/fonts/archivo-narrow.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 20152
-      },
-      {
-       "url": "/fonts/archivo.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 38648
-      },
-      {
-       "url": "/_next/static/chunks/0sgc9pjj5lste.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 1983
-      },
-      {
-       "url": "/_next/static/chunks/3oh5g5285e2cp.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 2068
-      },
-      {
-       "url": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 4176
-      },
-      {
-       "url": "/_next/static/chunks/2m_ypaup2_lv5.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 7701
-      },
-      {
-       "url": "/_next/static/chunks/0840za11_k350.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 6888
-      },
-      {
-       "url": "/_next/static/chunks/2v5bhgcjp288g.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 47423
-      },
-      {
-       "url": "/_next/static/chunks/19c09gweyuw9f.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 72218
-      },
-      {
-       "url": "/?_rsc=iblg9cpdzzb9kG1V",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 183
-      },
-      {
-       "url": "/about?_rsc=iblg9cpdzzb9kG1V",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 252
+       "sent": 256
       },
       {
        "url": "/?_rsc=YwpocQ8iuxQvmx-Q",
@@ -944,361 +563,7 @@
        "url": "/about?_rsc=ssdyPeItgMpQ7Wp1",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 1784
-      }
-     ]
-    }
-   }
-  },
-  {
-   "app": "blood",
-   "run": 2,
-   "at": "2027-01-01T08:29:36.378Z",
-   "load": 44.31103515625,
-   "freeBefore": 0.14265335235378032,
-   "pages": {
-    "/": {
-     "javascript": 0,
-     "wasm": 0,
-     "css": 4554,
-     "html": 1512,
-     "font": 58800,
-     "svg": 2846,
-     "other": 0,
-     "same": {
-      "gzip": 0,
-      "brotli": 0
-     },
-     "total": 67712,
-     "files": [
-      {
-       "url": "/",
-       "kind": "html",
-       "encoding": "gzip",
-       "sent": 1512
-      },
-      {
-       "url": "/assets/app.css?v=a065c6a2fe87",
-       "kind": "css",
-       "encoding": "br",
-       "sent": 4554
-      },
-      {
-       "url": "/shoes/switchback.svg",
-       "kind": "svg",
-       "encoding": "br",
-       "sent": 711
-      },
-      {
-       "url": "/shoes/paperboy.svg",
-       "kind": "svg",
-       "encoding": "br",
-       "sent": 708
-      },
-      {
-       "url": "/shoes/nightbus.svg",
-       "kind": "svg",
-       "encoding": "br",
-       "sent": 712
-      },
-      {
-       "url": "/shoes/lowtide.svg",
-       "kind": "svg",
-       "encoding": "br",
-       "sent": 715
-      },
-      {
-       "url": "/fonts/archivo-narrow.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 20152
-      },
-      {
-       "url": "/fonts/archivo.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 38648
-      }
-     ]
-    },
-    "/about": {
-     "javascript": 0,
-     "wasm": 0,
-     "css": 4554,
-     "html": 1250,
-     "font": 58800,
-     "svg": 0,
-     "other": 0,
-     "same": {
-      "gzip": 0,
-      "brotli": 0
-     },
-     "total": 64604,
-     "files": [
-      {
-       "url": "/about",
-       "kind": "html",
-       "encoding": "gzip",
-       "sent": 1250
-      },
-      {
-       "url": "/assets/app.css?v=a065c6a2fe87",
-       "kind": "css",
-       "encoding": "br",
-       "sent": 4554
-      },
-      {
-       "url": "/fonts/archivo-narrow.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 20152
-      },
-      {
-       "url": "/fonts/archivo.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 38648
-      }
-     ]
-    },
-    "/drops/switchback": {
-     "javascript": 14631,
-     "wasm": 70269,
-     "css": 4554,
-     "html": 2184,
-     "font": 58800,
-     "svg": 711,
-     "other": 0,
-     "same": {
-      "gzip": 84988,
-      "brotli": 72395
-     },
-     "total": 151149,
-     "files": [
-      {
-       "url": "/drops/switchback",
-       "kind": "html",
-       "encoding": "gzip",
-       "sent": 2184
-      },
-      {
-       "url": "/assets/app.css?v=a065c6a2fe87",
-       "kind": "css",
-       "encoding": "br",
-       "sent": 4554
-      },
-      {
-       "url": "/shoes/switchback.svg",
-       "kind": "svg",
-       "encoding": "br",
-       "sent": 711
-      },
-      {
-       "url": "/fonts/archivo-narrow.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 20152
-      },
-      {
-       "url": "/assets/wall.wasm?v=9aa942dd9135",
-       "kind": "wasm",
-       "encoding": "br",
-       "sent": 70269
-      },
-      {
-       "url": "/fonts/archivo.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 38648
-      },
-      {
-       "url": "/assets/blood-boot-prod.802fe8f1006e.js",
-       "kind": "javascript",
-       "encoding": "br",
-       "sent": 11896
-      },
-      {
-       "url": "/assets/blood-net.fbf1ab349b11.js",
-       "kind": "javascript",
-       "encoding": "br",
-       "sent": 2735
-      }
-     ]
-    }
-   }
-  },
-  {
-   "app": "blood",
-   "run": 3,
-   "at": "2027-01-01T08:29:42.115Z",
-   "load": 43.32470703125,
-   "freeBefore": 0.10691375623663579,
-   "pages": {
-    "/": {
-     "javascript": 0,
-     "wasm": 0,
-     "css": 4554,
-     "html": 1512,
-     "font": 58800,
-     "svg": 2846,
-     "other": 0,
-     "same": {
-      "gzip": 0,
-      "brotli": 0
-     },
-     "total": 67712,
-     "files": [
-      {
-       "url": "/",
-       "kind": "html",
-       "encoding": "gzip",
-       "sent": 1512
-      },
-      {
-       "url": "/assets/app.css?v=a065c6a2fe87",
-       "kind": "css",
-       "encoding": "br",
-       "sent": 4554
-      },
-      {
-       "url": "/shoes/switchback.svg",
-       "kind": "svg",
-       "encoding": "br",
-       "sent": 711
-      },
-      {
-       "url": "/shoes/paperboy.svg",
-       "kind": "svg",
-       "encoding": "br",
-       "sent": 708
-      },
-      {
-       "url": "/shoes/nightbus.svg",
-       "kind": "svg",
-       "encoding": "br",
-       "sent": 712
-      },
-      {
-       "url": "/shoes/lowtide.svg",
-       "kind": "svg",
-       "encoding": "br",
-       "sent": 715
-      },
-      {
-       "url": "/fonts/archivo-narrow.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 20152
-      },
-      {
-       "url": "/fonts/archivo.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 38648
-      }
-     ]
-    },
-    "/about": {
-     "javascript": 0,
-     "wasm": 0,
-     "css": 4554,
-     "html": 1250,
-     "font": 58800,
-     "svg": 0,
-     "other": 0,
-     "same": {
-      "gzip": 0,
-      "brotli": 0
-     },
-     "total": 64604,
-     "files": [
-      {
-       "url": "/about",
-       "kind": "html",
-       "encoding": "gzip",
-       "sent": 1250
-      },
-      {
-       "url": "/assets/app.css?v=a065c6a2fe87",
-       "kind": "css",
-       "encoding": "br",
-       "sent": 4554
-      },
-      {
-       "url": "/fonts/archivo-narrow.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 20152
-      },
-      {
-       "url": "/fonts/archivo.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 38648
-      }
-     ]
-    },
-    "/drops/switchback": {
-     "javascript": 14631,
-     "wasm": 70269,
-     "css": 4554,
-     "html": 2184,
-     "font": 58800,
-     "svg": 711,
-     "other": 0,
-     "same": {
-      "gzip": 84988,
-      "brotli": 72395
-     },
-     "total": 151149,
-     "files": [
-      {
-       "url": "/drops/switchback",
-       "kind": "html",
-       "encoding": "gzip",
-       "sent": 2184
-      },
-      {
-       "url": "/assets/app.css?v=a065c6a2fe87",
-       "kind": "css",
-       "encoding": "br",
-       "sent": 4554
-      },
-      {
-       "url": "/shoes/switchback.svg",
-       "kind": "svg",
-       "encoding": "br",
-       "sent": 711
-      },
-      {
-       "url": "/fonts/archivo-narrow.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 20152
-      },
-      {
-       "url": "/assets/wall.wasm?v=9aa942dd9135",
-       "kind": "wasm",
-       "encoding": "br",
-       "sent": 70269
-      },
-      {
-       "url": "/assets/blood-boot-prod.802fe8f1006e.js",
-       "kind": "javascript",
-       "encoding": "br",
-       "sent": 11896
-      },
-      {
-       "url": "/fonts/archivo.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 38648
-      },
-      {
-       "url": "/assets/blood-net.fbf1ab349b11.js",
-       "kind": "javascript",
-       "encoding": "br",
-       "sent": 2735
+       "sent": 2816
       }
      ]
     }
@@ -1306,36 +571,42 @@
   },
   {
    "app": "next",
-   "run": 3,
-   "at": "2027-01-01T08:29:47.802Z",
-   "load": 41.85693359375,
-   "freeBefore": 0.3210845522654299,
+   "run": 2,
+   "at": "2027-01-01T09:52:40.243Z",
+   "load": 22.4072265625,
+   "freeBefore": 0.5,
    "pages": {
     "/": {
      "javascript": 140389,
      "wasm": 0,
-     "css": 4496,
-     "html": 4145,
+     "css": 4652,
+     "html": 4586,
      "font": 58800,
      "svg": 2916,
-     "other": 5434,
+     "other": 6477,
      "same": {
       "gzip": 140211,
       "brotli": 119690
      },
-     "total": 216180,
+     "total": 217820,
      "files": [
       {
        "url": "/",
        "kind": "html",
        "encoding": "gzip",
-       "sent": 4145
+       "sent": 4586
       },
       {
-       "url": "/_next/static/chunks/1iflskpy_k8zm.css",
+       "url": "/fonts/archivo-narrow.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 20152
+      },
+      {
+       "url": "/_next/static/chunks/2g97ymxyafms-.css",
        "kind": "css",
        "encoding": "gzip",
-       "sent": 4496
+       "sent": 4652
       },
       {
        "url": "/shoes/switchback.svg",
@@ -1356,12 +627,6 @@
        "sent": 730
       },
       {
-       "url": "/fonts/archivo-narrow.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 20152
-      },
-      {
        "url": "/shoes/lowtide.svg",
        "kind": "svg",
        "encoding": "gzip",
@@ -1374,28 +639,28 @@
        "sent": 1983
       },
       {
-       "url": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 4176
-      },
-      {
        "url": "/_next/static/chunks/2m_ypaup2_lv5.js",
        "kind": "javascript",
        "encoding": "gzip",
        "sent": 7701
       },
       {
-       "url": "/fonts/archivo.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 38648
+       "url": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 4176
       },
       {
        "url": "/_next/static/chunks/0840za11_k350.js",
        "kind": "javascript",
        "encoding": "gzip",
        "sent": 6888
+      },
+      {
+       "url": "/fonts/archivo.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 38648
       },
       {
        "url": "/_next/static/chunks/2v5bhgcjp288g.js",
@@ -1413,7 +678,7 @@
        "url": "/about?_rsc=5CB68i4pnAekjehf",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 252
+       "sent": 256
       },
       {
        "url": "/drops/switchback?_rsc=5CB68i4pnAekjehf",
@@ -1431,71 +696,71 @@
        "url": "/drops/nightbus?_rsc=5CB68i4pnAekjehf",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 227
+       "sent": 226
       },
       {
        "url": "/drops/lowtide?_rsc=5CB68i4pnAekjehf",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 224
+       "sent": 225
       },
       {
        "url": "/about?_rsc=hzcUC6YqarYE9pKE",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 1784
+       "sent": 2816
       },
       {
        "url": "/drops/switchback?_rsc=tXyZJ52UQVBCVsD3",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 625
+       "sent": 631
       },
       {
        "url": "/drops/paperboy?_rsc=tXyZJ52UQVBCVsD3",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 623
+      },
+      {
+       "url": "/drops/nightbus?_rsc=tXyZJ52UQVBCVsD3",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 623
+      },
+      {
+       "url": "/drops/lowtide?_rsc=tXyZJ52UQVBCVsD3",
        "kind": "other",
        "encoding": "gzip",
        "sent": 624
-      },
-      {
-       "url": "/drops/nightbus?_rsc=tXyZJ52UQVBCVsD3",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 625
-      },
-      {
-       "url": "/drops/lowtide?_rsc=tXyZJ52UQVBCVsD3",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 620
       }
      ]
     },
     "/about": {
      "javascript": 140389,
      "wasm": 0,
-     "css": 4496,
-     "html": 2874,
+     "css": 4652,
+     "html": 4400,
      "font": 58800,
      "svg": 0,
-     "other": 2788,
+     "other": 3821,
      "same": {
       "gzip": 140211,
       "brotli": 119690
      },
-     "total": 209347,
+     "total": 212062,
      "files": [
       {
        "url": "/about",
        "kind": "html",
        "encoding": "gzip",
-       "sent": 2874
+       "sent": 4400
       },
       {
-       "url": "/_next/static/chunks/1iflskpy_k8zm.css",
+       "url": "/_next/static/chunks/2g97ymxyafms-.css",
        "kind": "css",
        "encoding": "gzip",
-       "sent": 4496
+       "sent": 4652
       },
       {
        "url": "/fonts/archivo-narrow.woff2",
@@ -1504,397 +769,16 @@
        "sent": 20152
       },
       {
-       "url": "/_next/static/chunks/0sgc9pjj5lste.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 1983
-      },
-      {
-       "url": "/_next/static/chunks/2m_ypaup2_lv5.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 7701
-      },
-      {
-       "url": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 4176
-      },
-      {
-       "url": "/_next/static/chunks/0840za11_k350.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 6888
-      },
-      {
        "url": "/fonts/archivo.woff2",
        "kind": "font",
        "encoding": "none",
        "sent": 38648
       },
       {
-       "url": "/_next/static/chunks/2v5bhgcjp288g.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 47423
-      },
-      {
-       "url": "/_next/static/chunks/19c09gweyuw9f.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 72218
-      },
-      {
-       "url": "/?_rsc=Sdev7PUlRw12F58X",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 183
-      },
-      {
-       "url": "/about?_rsc=Sdev7PUlRw12F58X",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 252
-      },
-      {
-       "url": "/?_rsc=yMFZbW3py_RmPDJX",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 569
-      },
-      {
-       "url": "/about?_rsc=-PmfjtzM0R4ONS4g",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 1784
-      }
-     ]
-    },
-    "/drops/switchback": {
-     "javascript": 142457,
-     "wasm": 0,
-     "css": 4496,
-     "html": 4485,
-     "font": 58800,
-     "svg": 729,
-     "other": 2787,
-     "same": {
-      "gzip": 142262,
-      "brotli": 121503
-     },
-     "total": 213754,
-     "files": [
-      {
-       "url": "/drops/switchback",
-       "kind": "html",
-       "encoding": "gzip",
-       "sent": 4485
-      },
-      {
-       "url": "/shoes/switchback.svg",
-       "kind": "svg",
-       "encoding": "gzip",
-       "sent": 729
-      },
-      {
-       "url": "/_next/static/chunks/1iflskpy_k8zm.css",
-       "kind": "css",
-       "encoding": "gzip",
-       "sent": 4496
-      },
-      {
-       "url": "/fonts/archivo-narrow.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 20152
-      },
-      {
        "url": "/_next/static/chunks/0sgc9pjj5lste.js",
        "kind": "javascript",
        "encoding": "gzip",
        "sent": 1983
-      },
-      {
-       "url": "/_next/static/chunks/2m_ypaup2_lv5.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 7701
-      },
-      {
-       "url": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 4176
-      },
-      {
-       "url": "/_next/static/chunks/3oh5g5285e2cp.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 2068
-      },
-      {
-       "url": "/_next/static/chunks/0840za11_k350.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 6888
-      },
-      {
-       "url": "/fonts/archivo.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 38648
-      },
-      {
-       "url": "/_next/static/chunks/2v5bhgcjp288g.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 47423
-      },
-      {
-       "url": "/_next/static/chunks/19c09gweyuw9f.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 72218
-      },
-      {
-       "url": "/?_rsc=iblg9cpdzzb9kG1V",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 183
-      },
-      {
-       "url": "/about?_rsc=iblg9cpdzzb9kG1V",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 252
-      },
-      {
-       "url": "/?_rsc=YwpocQ8iuxQvmx-Q",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 568
-      },
-      {
-       "url": "/about?_rsc=ssdyPeItgMpQ7Wp1",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 1784
-      }
-     ]
-    }
-   }
-  },
-  {
-   "app": "next",
-   "run": 4,
-   "at": "2027-01-01T08:29:59.224Z",
-   "load": 40.587890625,
-   "freeBefore": 0,
-   "pages": {
-    "/": {
-     "javascript": 140389,
-     "wasm": 0,
-     "css": 4496,
-     "html": 4145,
-     "font": 58800,
-     "svg": 2916,
-     "other": 5434,
-     "same": {
-      "gzip": 140211,
-      "brotli": 119690
-     },
-     "total": 216180,
-     "files": [
-      {
-       "url": "/",
-       "kind": "html",
-       "encoding": "gzip",
-       "sent": 4145
-      },
-      {
-       "url": "/_next/static/chunks/1iflskpy_k8zm.css",
-       "kind": "css",
-       "encoding": "gzip",
-       "sent": 4496
-      },
-      {
-       "url": "/shoes/switchback.svg",
-       "kind": "svg",
-       "encoding": "gzip",
-       "sent": 729
-      },
-      {
-       "url": "/shoes/paperboy.svg",
-       "kind": "svg",
-       "encoding": "gzip",
-       "sent": 726
-      },
-      {
-       "url": "/shoes/nightbus.svg",
-       "kind": "svg",
-       "encoding": "gzip",
-       "sent": 730
-      },
-      {
-       "url": "/fonts/archivo-narrow.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 20152
-      },
-      {
-       "url": "/shoes/lowtide.svg",
-       "kind": "svg",
-       "encoding": "gzip",
-       "sent": 731
-      },
-      {
-       "url": "/_next/static/chunks/0sgc9pjj5lste.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 1983
-      },
-      {
-       "url": "/_next/static/chunks/2m_ypaup2_lv5.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 7701
-      },
-      {
-       "url": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 4176
-      },
-      {
-       "url": "/_next/static/chunks/0840za11_k350.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 6888
-      },
-      {
-       "url": "/_next/static/chunks/2v5bhgcjp288g.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 47423
-      },
-      {
-       "url": "/fonts/archivo.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 38648
-      },
-      {
-       "url": "/_next/static/chunks/19c09gweyuw9f.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 72218
-      },
-      {
-       "url": "/about?_rsc=5CB68i4pnAekjehf",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 252
-      },
-      {
-       "url": "/drops/switchback?_rsc=5CB68i4pnAekjehf",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 227
-      },
-      {
-       "url": "/drops/paperboy?_rsc=5CB68i4pnAekjehf",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 226
-      },
-      {
-       "url": "/drops/nightbus?_rsc=5CB68i4pnAekjehf",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 227
-      },
-      {
-       "url": "/drops/lowtide?_rsc=5CB68i4pnAekjehf",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 224
-      },
-      {
-       "url": "/about?_rsc=hzcUC6YqarYE9pKE",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 1784
-      },
-      {
-       "url": "/drops/switchback?_rsc=tXyZJ52UQVBCVsD3",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 626
-      },
-      {
-       "url": "/drops/paperboy?_rsc=tXyZJ52UQVBCVsD3",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 622
-      },
-      {
-       "url": "/drops/nightbus?_rsc=tXyZJ52UQVBCVsD3",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 625
-      },
-      {
-       "url": "/drops/lowtide?_rsc=tXyZJ52UQVBCVsD3",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 621
-      }
-     ]
-    },
-    "/about": {
-     "javascript": 140389,
-     "wasm": 0,
-     "css": 4496,
-     "html": 2874,
-     "font": 58800,
-     "svg": 0,
-     "other": 2788,
-     "same": {
-      "gzip": 140211,
-      "brotli": 119690
-     },
-     "total": 209347,
-     "files": [
-      {
-       "url": "/about",
-       "kind": "html",
-       "encoding": "gzip",
-       "sent": 2874
-      },
-      {
-       "url": "/_next/static/chunks/1iflskpy_k8zm.css",
-       "kind": "css",
-       "encoding": "gzip",
-       "sent": 4496
-      },
-      {
-       "url": "/fonts/archivo-narrow.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 20152
-      },
-      {
-       "url": "/_next/static/chunks/0sgc9pjj5lste.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 1983
-      },
-      {
-       "url": "/fonts/archivo.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 38648
       },
       {
        "url": "/_next/static/chunks/2m_ypaup2_lv5.js",
@@ -1936,131 +820,131 @@
        "url": "/about?_rsc=Sdev7PUlRw12F58X",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 252
+       "sent": 256
       },
       {
        "url": "/?_rsc=yMFZbW3py_RmPDJX",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 569
-      },
-      {
-       "url": "/about?_rsc=-PmfjtzM0R4ONS4g",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 1784
-      }
-     ]
-    },
-    "/drops/switchback": {
-     "javascript": 142457,
-     "wasm": 0,
-     "css": 4496,
-     "html": 4485,
-     "font": 58800,
-     "svg": 729,
-     "other": 2785,
-     "same": {
-      "gzip": 142262,
-      "brotli": 121503
-     },
-     "total": 213752,
-     "files": [
-      {
-       "url": "/drops/switchback",
-       "kind": "html",
-       "encoding": "gzip",
-       "sent": 4485
-      },
-      {
-       "url": "/shoes/switchback.svg",
-       "kind": "svg",
-       "encoding": "gzip",
-       "sent": 729
-      },
-      {
-       "url": "/_next/static/chunks/1iflskpy_k8zm.css",
-       "kind": "css",
-       "encoding": "gzip",
-       "sent": 4496
-      },
-      {
-       "url": "/fonts/archivo-narrow.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 20152
-      },
-      {
-       "url": "/_next/static/chunks/0sgc9pjj5lste.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 1983
-      },
-      {
-       "url": "/_next/static/chunks/2m_ypaup2_lv5.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 7701
-      },
-      {
-       "url": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 4176
-      },
-      {
-       "url": "/_next/static/chunks/3oh5g5285e2cp.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 2068
-      },
-      {
-       "url": "/_next/static/chunks/0840za11_k350.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 6888
-      },
-      {
-       "url": "/_next/static/chunks/2v5bhgcjp288g.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 47423
-      },
-      {
-       "url": "/_next/static/chunks/19c09gweyuw9f.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 72218
-      },
-      {
-       "url": "/fonts/archivo.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 38648
-      },
-      {
-       "url": "/?_rsc=iblg9cpdzzb9kG1V",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 183
-      },
-      {
-       "url": "/about?_rsc=iblg9cpdzzb9kG1V",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 252
-      },
-      {
-       "url": "/?_rsc=YwpocQ8iuxQvmx-Q",
        "kind": "other",
        "encoding": "gzip",
        "sent": 566
       },
       {
+       "url": "/about?_rsc=-PmfjtzM0R4ONS4g",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 2816
+      }
+     ]
+    },
+    "/drops/switchback": {
+     "javascript": 142462,
+     "wasm": 0,
+     "css": 4652,
+     "html": 5845,
+     "font": 58800,
+     "svg": 729,
+     "other": 3824,
+     "same": {
+      "gzip": 142267,
+      "brotli": 121505
+     },
+     "total": 216312,
+     "files": [
+      {
+       "url": "/drops/switchback",
+       "kind": "html",
+       "encoding": "gzip",
+       "sent": 5845
+      },
+      {
+       "url": "/shoes/switchback.svg",
+       "kind": "svg",
+       "encoding": "gzip",
+       "sent": 729
+      },
+      {
+       "url": "/_next/static/chunks/2g97ymxyafms-.css",
+       "kind": "css",
+       "encoding": "gzip",
+       "sent": 4652
+      },
+      {
+       "url": "/fonts/archivo-narrow.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 20152
+      },
+      {
+       "url": "/_next/static/chunks/0sgc9pjj5lste.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 1983
+      },
+      {
+       "url": "/_next/static/chunks/2m_ypaup2_lv5.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 7701
+      },
+      {
+       "url": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 4176
+      },
+      {
+       "url": "/_next/static/chunks/24rj6k5deayd_.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 2073
+      },
+      {
+       "url": "/_next/static/chunks/0840za11_k350.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 6888
+      },
+      {
+       "url": "/_next/static/chunks/2v5bhgcjp288g.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 47423
+      },
+      {
+       "url": "/_next/static/chunks/19c09gweyuw9f.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 72218
+      },
+      {
+       "url": "/fonts/archivo.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 38648
+      },
+      {
+       "url": "/?_rsc=iblg9cpdzzb9kG1V",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 183
+      },
+      {
+       "url": "/about?_rsc=iblg9cpdzzb9kG1V",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 256
+      },
+      {
        "url": "/about?_rsc=ssdyPeItgMpQ7Wp1",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 1784
+       "sent": 2816
+      },
+      {
+       "url": "/?_rsc=YwpocQ8iuxQvmx-Q",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 569
       }
      ]
     }
@@ -2068,16 +952,16 @@
   },
   {
    "app": "blood",
-   "run": 4,
-   "at": "2027-01-01T08:30:10.117Z",
-   "load": 39.4111328125,
-   "freeBefore": 0,
+   "run": 2,
+   "at": "2027-01-01T09:52:50.030Z",
+   "load": 22.03662109375,
+   "freeBefore": 1.2522361359570662,
    "pages": {
     "/": {
      "javascript": 0,
      "wasm": 0,
-     "css": 4554,
-     "html": 1512,
+     "css": 4702,
+     "html": 1714,
      "font": 58800,
      "svg": 2846,
      "other": 0,
@@ -2085,19 +969,19 @@
       "gzip": 0,
       "brotli": 0
      },
-     "total": 67712,
+     "total": 68062,
      "files": [
       {
        "url": "/",
        "kind": "html",
        "encoding": "gzip",
-       "sent": 1512
+       "sent": 1714
       },
       {
-       "url": "/assets/app.css?v=a065c6a2fe87",
+       "url": "/assets/app.css?v=390b2481cffd",
        "kind": "css",
        "encoding": "br",
-       "sent": 4554
+       "sent": 4702
       },
       {
        "url": "/shoes/switchback.svg",
@@ -2140,8 +1024,8 @@
     "/about": {
      "javascript": 0,
      "wasm": 0,
-     "css": 4554,
-     "html": 1250,
+     "css": 4702,
+     "html": 2102,
      "font": 58800,
      "svg": 0,
      "other": 0,
@@ -2149,19 +1033,19 @@
       "gzip": 0,
       "brotli": 0
      },
-     "total": 64604,
+     "total": 65604,
      "files": [
       {
        "url": "/about",
        "kind": "html",
        "encoding": "gzip",
-       "sent": 1250
+       "sent": 2102
       },
       {
-       "url": "/assets/app.css?v=a065c6a2fe87",
+       "url": "/assets/app.css?v=390b2481cffd",
        "kind": "css",
        "encoding": "br",
-       "sent": 4554
+       "sent": 4702
       },
       {
        "url": "/fonts/archivo-narrow.woff2",
@@ -2179,29 +1063,35 @@
     },
     "/drops/switchback": {
      "javascript": 14631,
-     "wasm": 70269,
-     "css": 4554,
-     "html": 2184,
+     "wasm": 70368,
+     "css": 4702,
+     "html": 2804,
      "font": 58800,
      "svg": 711,
      "other": 0,
      "same": {
-      "gzip": 84988,
-      "brotli": 72395
+      "gzip": 85096,
+      "brotli": 72525
      },
-     "total": 151149,
+     "total": 152016,
      "files": [
       {
        "url": "/drops/switchback",
        "kind": "html",
        "encoding": "gzip",
-       "sent": 2184
+       "sent": 2804
       },
       {
-       "url": "/assets/app.css?v=a065c6a2fe87",
+       "url": "/assets/app.css?v=390b2481cffd",
        "kind": "css",
        "encoding": "br",
-       "sent": 4554
+       "sent": 4702
+      },
+      {
+       "url": "/assets/wall.wasm?v=b89bb7d1b79c",
+       "kind": "wasm",
+       "encoding": "br",
+       "sent": 70368
       },
       {
        "url": "/shoes/switchback.svg",
@@ -2210,34 +1100,28 @@
        "sent": 711
       },
       {
-       "url": "/fonts/archivo-narrow.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 20152
-      },
-      {
-       "url": "/assets/wall.wasm?v=9aa942dd9135",
-       "kind": "wasm",
-       "encoding": "br",
-       "sent": 70269
-      },
-      {
        "url": "/assets/blood-boot-prod.802fe8f1006e.js",
        "kind": "javascript",
        "encoding": "br",
        "sent": 11896
       },
       {
-       "url": "/fonts/archivo.woff2",
+       "url": "/fonts/archivo-narrow.woff2",
        "kind": "font",
        "encoding": "none",
-       "sent": 38648
+       "sent": 20152
       },
       {
        "url": "/assets/blood-net.fbf1ab349b11.js",
        "kind": "javascript",
        "encoding": "br",
        "sent": 2735
+      },
+      {
+       "url": "/fonts/archivo.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 38648
       }
      ]
     }
@@ -2245,16 +1129,16 @@
   },
   {
    "app": "blood",
-   "run": 5,
-   "at": "2027-01-01T08:30:15.954Z",
-   "load": 38.1767578125,
-   "freeBefore": 0,
+   "run": 3,
+   "at": "2027-01-01T09:52:55.411Z",
+   "load": 21.712890625,
+   "freeBefore": 2.54297994269341,
    "pages": {
     "/": {
      "javascript": 0,
      "wasm": 0,
-     "css": 4554,
-     "html": 1512,
+     "css": 4702,
+     "html": 1714,
      "font": 58800,
      "svg": 2846,
      "other": 0,
@@ -2262,19 +1146,19 @@
       "gzip": 0,
       "brotli": 0
      },
-     "total": 67712,
+     "total": 68062,
      "files": [
       {
        "url": "/",
        "kind": "html",
        "encoding": "gzip",
-       "sent": 1512
+       "sent": 1714
       },
       {
-       "url": "/assets/app.css?v=a065c6a2fe87",
+       "url": "/assets/app.css?v=390b2481cffd",
        "kind": "css",
        "encoding": "br",
-       "sent": 4554
+       "sent": 4702
       },
       {
        "url": "/shoes/switchback.svg",
@@ -2317,8 +1201,8 @@
     "/about": {
      "javascript": 0,
      "wasm": 0,
-     "css": 4554,
-     "html": 1250,
+     "css": 4702,
+     "html": 2102,
      "font": 58800,
      "svg": 0,
      "other": 0,
@@ -2326,19 +1210,19 @@
       "gzip": 0,
       "brotli": 0
      },
-     "total": 64604,
+     "total": 65604,
      "files": [
       {
        "url": "/about",
        "kind": "html",
        "encoding": "gzip",
-       "sent": 1250
+       "sent": 2102
       },
       {
-       "url": "/assets/app.css?v=a065c6a2fe87",
+       "url": "/assets/app.css?v=390b2481cffd",
        "kind": "css",
        "encoding": "br",
-       "sent": 4554
+       "sent": 4702
       },
       {
        "url": "/fonts/archivo-narrow.woff2",
@@ -2356,35 +1240,29 @@
     },
     "/drops/switchback": {
      "javascript": 14631,
-     "wasm": 70269,
-     "css": 4554,
-     "html": 2184,
+     "wasm": 70368,
+     "css": 4702,
+     "html": 2804,
      "font": 58800,
      "svg": 711,
      "other": 0,
      "same": {
-      "gzip": 84988,
-      "brotli": 72395
+      "gzip": 85096,
+      "brotli": 72525
      },
-     "total": 151149,
+     "total": 152016,
      "files": [
       {
        "url": "/drops/switchback",
        "kind": "html",
        "encoding": "gzip",
-       "sent": 2184
+       "sent": 2804
       },
       {
-       "url": "/assets/app.css?v=a065c6a2fe87",
+       "url": "/assets/app.css?v=390b2481cffd",
        "kind": "css",
        "encoding": "br",
-       "sent": 4554
-      },
-      {
-       "url": "/assets/wall.wasm?v=9aa942dd9135",
-       "kind": "wasm",
-       "encoding": "br",
-       "sent": 70269
+       "sent": 4702
       },
       {
        "url": "/shoes/switchback.svg",
@@ -2393,28 +1271,34 @@
        "sent": 711
       },
       {
-       "url": "/assets/blood-boot-prod.802fe8f1006e.js",
-       "kind": "javascript",
-       "encoding": "br",
-       "sent": 11896
-      },
-      {
        "url": "/fonts/archivo-narrow.woff2",
        "kind": "font",
        "encoding": "none",
        "sent": 20152
       },
       {
-       "url": "/assets/blood-net.fbf1ab349b11.js",
+       "url": "/assets/wall.wasm?v=b89bb7d1b79c",
+       "kind": "wasm",
+       "encoding": "br",
+       "sent": 70368
+      },
+      {
+       "url": "/assets/blood-boot-prod.802fe8f1006e.js",
        "kind": "javascript",
        "encoding": "br",
-       "sent": 2735
+       "sent": 11896
       },
       {
        "url": "/fonts/archivo.woff2",
        "kind": "font",
        "encoding": "none",
        "sent": 38648
+      },
+      {
+       "url": "/assets/blood-net.fbf1ab349b11.js",
+       "kind": "javascript",
+       "encoding": "br",
+       "sent": 2735
       }
      ]
     }
@@ -2422,36 +1306,36 @@
   },
   {
    "app": "next",
-   "run": 5,
-   "at": "2027-01-01T08:30:21.784Z",
-   "load": 36.3427734375,
-   "freeBefore": 0.03566333808844508,
+   "run": 3,
+   "at": "2027-01-01T09:53:00.770Z",
+   "load": 21.65576171875,
+   "freeBefore": 6.659505907626208,
    "pages": {
     "/": {
      "javascript": 140389,
      "wasm": 0,
-     "css": 4496,
-     "html": 4145,
+     "css": 4652,
+     "html": 4586,
      "font": 58800,
      "svg": 2916,
-     "other": 5433,
+     "other": 6483,
      "same": {
       "gzip": 140211,
       "brotli": 119690
      },
-     "total": 216179,
+     "total": 217826,
      "files": [
       {
        "url": "/",
        "kind": "html",
        "encoding": "gzip",
-       "sent": 4145
+       "sent": 4586
       },
       {
-       "url": "/_next/static/chunks/1iflskpy_k8zm.css",
+       "url": "/_next/static/chunks/2g97ymxyafms-.css",
        "kind": "css",
        "encoding": "gzip",
-       "sent": 4496
+       "sent": 4652
       },
       {
        "url": "/shoes/switchback.svg",
@@ -2484,6 +1368,12 @@
        "sent": 731
       },
       {
+       "url": "/fonts/archivo.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 38648
+      },
+      {
        "url": "/_next/static/chunks/0sgc9pjj5lste.js",
        "kind": "javascript",
        "encoding": "gzip",
@@ -2514,12 +1404,6 @@
        "sent": 47423
       },
       {
-       "url": "/fonts/archivo.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 38648
-      },
-      {
        "url": "/_next/static/chunks/19c09gweyuw9f.js",
        "kind": "javascript",
        "encoding": "gzip",
@@ -2529,7 +1413,7 @@
        "url": "/about?_rsc=5CB68i4pnAekjehf",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 252
+       "sent": 256
       },
       {
        "url": "/drops/switchback?_rsc=5CB68i4pnAekjehf",
@@ -2547,1187 +1431,71 @@
        "url": "/drops/nightbus?_rsc=5CB68i4pnAekjehf",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 227
+       "sent": 226
       },
       {
        "url": "/drops/lowtide?_rsc=5CB68i4pnAekjehf",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 224
+       "sent": 225
       },
       {
        "url": "/about?_rsc=hzcUC6YqarYE9pKE",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 1784
+       "sent": 2816
       },
       {
        "url": "/drops/switchback?_rsc=tXyZJ52UQVBCVsD3",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 629
+      },
+      {
+       "url": "/drops/paperboy?_rsc=tXyZJ52UQVBCVsD3",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 627
+      },
+      {
+       "url": "/drops/nightbus?_rsc=tXyZJ52UQVBCVsD3",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 625
+      },
+      {
+       "url": "/drops/lowtide?_rsc=tXyZJ52UQVBCVsD3",
        "kind": "other",
        "encoding": "gzip",
        "sent": 626
-      },
-      {
-       "url": "/drops/paperboy?_rsc=tXyZJ52UQVBCVsD3",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 623
-      },
-      {
-       "url": "/drops/nightbus?_rsc=tXyZJ52UQVBCVsD3",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 622
-      },
-      {
-       "url": "/drops/lowtide?_rsc=tXyZJ52UQVBCVsD3",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 622
       }
      ]
     },
     "/about": {
      "javascript": 140389,
      "wasm": 0,
-     "css": 4496,
-     "html": 2874,
+     "css": 4652,
+     "html": 4400,
      "font": 58800,
      "svg": 0,
-     "other": 2786,
+     "other": 3824,
      "same": {
       "gzip": 140211,
       "brotli": 119690
      },
-     "total": 209345,
+     "total": 212065,
      "files": [
       {
        "url": "/about",
        "kind": "html",
        "encoding": "gzip",
-       "sent": 2874
+       "sent": 4400
       },
       {
-       "url": "/_next/static/chunks/1iflskpy_k8zm.css",
+       "url": "/_next/static/chunks/2g97ymxyafms-.css",
        "kind": "css",
        "encoding": "gzip",
-       "sent": 4496
-      },
-      {
-       "url": "/fonts/archivo-narrow.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 20152
-      },
-      {
-       "url": "/_next/static/chunks/0sgc9pjj5lste.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 1983
-      },
-      {
-       "url": "/_next/static/chunks/2m_ypaup2_lv5.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 7701
-      },
-      {
-       "url": "/_next/static/chunks/0840za11_k350.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 6888
-      },
-      {
-       "url": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 4176
-      },
-      {
-       "url": "/_next/static/chunks/2v5bhgcjp288g.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 47423
-      },
-      {
-       "url": "/fonts/archivo.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 38648
-      },
-      {
-       "url": "/_next/static/chunks/19c09gweyuw9f.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 72218
-      },
-      {
-       "url": "/?_rsc=Sdev7PUlRw12F58X",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 183
-      },
-      {
-       "url": "/about?_rsc=Sdev7PUlRw12F58X",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 252
-      },
-      {
-       "url": "/?_rsc=yMFZbW3py_RmPDJX",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 567
-      },
-      {
-       "url": "/about?_rsc=-PmfjtzM0R4ONS4g",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 1784
-      }
-     ]
-    },
-    "/drops/switchback": {
-     "javascript": 142457,
-     "wasm": 0,
-     "css": 4496,
-     "html": 4485,
-     "font": 58800,
-     "svg": 729,
-     "other": 2787,
-     "same": {
-      "gzip": 142262,
-      "brotli": 121503
-     },
-     "total": 213754,
-     "files": [
-      {
-       "url": "/drops/switchback",
-       "kind": "html",
-       "encoding": "gzip",
-       "sent": 4485
-      },
-      {
-       "url": "/shoes/switchback.svg",
-       "kind": "svg",
-       "encoding": "gzip",
-       "sent": 729
-      },
-      {
-       "url": "/_next/static/chunks/1iflskpy_k8zm.css",
-       "kind": "css",
-       "encoding": "gzip",
-       "sent": 4496
-      },
-      {
-       "url": "/fonts/archivo-narrow.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 20152
-      },
-      {
-       "url": "/fonts/archivo.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 38648
-      },
-      {
-       "url": "/_next/static/chunks/0sgc9pjj5lste.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 1983
-      },
-      {
-       "url": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 4176
-      },
-      {
-       "url": "/_next/static/chunks/3oh5g5285e2cp.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 2068
-      },
-      {
-       "url": "/_next/static/chunks/2m_ypaup2_lv5.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 7701
-      },
-      {
-       "url": "/_next/static/chunks/0840za11_k350.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 6888
-      },
-      {
-       "url": "/_next/static/chunks/2v5bhgcjp288g.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 47423
-      },
-      {
-       "url": "/_next/static/chunks/19c09gweyuw9f.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 72218
-      },
-      {
-       "url": "/?_rsc=iblg9cpdzzb9kG1V",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 183
-      },
-      {
-       "url": "/about?_rsc=iblg9cpdzzb9kG1V",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 252
-      },
-      {
-       "url": "/?_rsc=YwpocQ8iuxQvmx-Q",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 568
-      },
-      {
-       "url": "/about?_rsc=ssdyPeItgMpQ7Wp1",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 1784
-      }
-     ]
-    }
-   }
-  },
-  {
-   "app": "next",
-   "run": 6,
-   "at": "2027-01-01T08:30:32.848Z",
-   "load": 33.92236328125,
-   "freeBefore": 0.03566333808844508,
-   "pages": {
-    "/": {
-     "javascript": 140389,
-     "wasm": 0,
-     "css": 4496,
-     "html": 4145,
-     "font": 58800,
-     "svg": 2916,
-     "other": 5433,
-     "same": {
-      "gzip": 140211,
-      "brotli": 119690
-     },
-     "total": 216179,
-     "files": [
-      {
-       "url": "/",
-       "kind": "html",
-       "encoding": "gzip",
-       "sent": 4145
-      },
-      {
-       "url": "/_next/static/chunks/1iflskpy_k8zm.css",
-       "kind": "css",
-       "encoding": "gzip",
-       "sent": 4496
-      },
-      {
-       "url": "/shoes/switchback.svg",
-       "kind": "svg",
-       "encoding": "gzip",
-       "sent": 729
-      },
-      {
-       "url": "/shoes/paperboy.svg",
-       "kind": "svg",
-       "encoding": "gzip",
-       "sent": 726
-      },
-      {
-       "url": "/shoes/nightbus.svg",
-       "kind": "svg",
-       "encoding": "gzip",
-       "sent": 730
-      },
-      {
-       "url": "/fonts/archivo-narrow.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 20152
-      },
-      {
-       "url": "/shoes/lowtide.svg",
-       "kind": "svg",
-       "encoding": "gzip",
-       "sent": 731
-      },
-      {
-       "url": "/fonts/archivo.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 38648
-      },
-      {
-       "url": "/_next/static/chunks/0sgc9pjj5lste.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 1983
-      },
-      {
-       "url": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 4176
-      },
-      {
-       "url": "/_next/static/chunks/2m_ypaup2_lv5.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 7701
-      },
-      {
-       "url": "/_next/static/chunks/0840za11_k350.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 6888
-      },
-      {
-       "url": "/_next/static/chunks/2v5bhgcjp288g.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 47423
-      },
-      {
-       "url": "/_next/static/chunks/19c09gweyuw9f.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 72218
-      },
-      {
-       "url": "/about?_rsc=5CB68i4pnAekjehf",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 252
-      },
-      {
-       "url": "/drops/switchback?_rsc=5CB68i4pnAekjehf",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 227
-      },
-      {
-       "url": "/drops/paperboy?_rsc=5CB68i4pnAekjehf",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 226
-      },
-      {
-       "url": "/drops/nightbus?_rsc=5CB68i4pnAekjehf",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 227
-      },
-      {
-       "url": "/drops/lowtide?_rsc=5CB68i4pnAekjehf",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 224
-      },
-      {
-       "url": "/about?_rsc=hzcUC6YqarYE9pKE",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 1784
-      },
-      {
-       "url": "/drops/switchback?_rsc=tXyZJ52UQVBCVsD3",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 625
-      },
-      {
-       "url": "/drops/paperboy?_rsc=tXyZJ52UQVBCVsD3",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 621
-      },
-      {
-       "url": "/drops/nightbus?_rsc=tXyZJ52UQVBCVsD3",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 624
-      },
-      {
-       "url": "/drops/lowtide?_rsc=tXyZJ52UQVBCVsD3",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 623
-      }
-     ]
-    },
-    "/about": {
-     "javascript": 140389,
-     "wasm": 0,
-     "css": 4496,
-     "html": 2874,
-     "font": 58800,
-     "svg": 0,
-     "other": 2789,
-     "same": {
-      "gzip": 140211,
-      "brotli": 119690
-     },
-     "total": 209348,
-     "files": [
-      {
-       "url": "/about",
-       "kind": "html",
-       "encoding": "gzip",
-       "sent": 2874
-      },
-      {
-       "url": "/_next/static/chunks/1iflskpy_k8zm.css",
-       "kind": "css",
-       "encoding": "gzip",
-       "sent": 4496
-      },
-      {
-       "url": "/fonts/archivo-narrow.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 20152
-      },
-      {
-       "url": "/_next/static/chunks/0sgc9pjj5lste.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 1983
-      },
-      {
-       "url": "/_next/static/chunks/0840za11_k350.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 6888
-      },
-      {
-       "url": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 4176
-      },
-      {
-       "url": "/_next/static/chunks/2m_ypaup2_lv5.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 7701
-      },
-      {
-       "url": "/fonts/archivo.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 38648
-      },
-      {
-       "url": "/_next/static/chunks/2v5bhgcjp288g.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 47423
-      },
-      {
-       "url": "/_next/static/chunks/19c09gweyuw9f.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 72218
-      },
-      {
-       "url": "/?_rsc=Sdev7PUlRw12F58X",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 183
-      },
-      {
-       "url": "/about?_rsc=Sdev7PUlRw12F58X",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 252
-      },
-      {
-       "url": "/?_rsc=yMFZbW3py_RmPDJX",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 570
-      },
-      {
-       "url": "/about?_rsc=-PmfjtzM0R4ONS4g",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 1784
-      }
-     ]
-    },
-    "/drops/switchback": {
-     "javascript": 142457,
-     "wasm": 0,
-     "css": 4496,
-     "html": 4485,
-     "font": 58800,
-     "svg": 729,
-     "other": 2786,
-     "same": {
-      "gzip": 142262,
-      "brotli": 121503
-     },
-     "total": 213753,
-     "files": [
-      {
-       "url": "/drops/switchback",
-       "kind": "html",
-       "encoding": "gzip",
-       "sent": 4485
-      },
-      {
-       "url": "/shoes/switchback.svg",
-       "kind": "svg",
-       "encoding": "gzip",
-       "sent": 729
-      },
-      {
-       "url": "/_next/static/chunks/1iflskpy_k8zm.css",
-       "kind": "css",
-       "encoding": "gzip",
-       "sent": 4496
-      },
-      {
-       "url": "/fonts/archivo-narrow.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 20152
-      },
-      {
-       "url": "/fonts/archivo.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 38648
-      },
-      {
-       "url": "/_next/static/chunks/0sgc9pjj5lste.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 1983
-      },
-      {
-       "url": "/_next/static/chunks/3oh5g5285e2cp.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 2068
-      },
-      {
-       "url": "/_next/static/chunks/2m_ypaup2_lv5.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 7701
-      },
-      {
-       "url": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 4176
-      },
-      {
-       "url": "/_next/static/chunks/0840za11_k350.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 6888
-      },
-      {
-       "url": "/_next/static/chunks/2v5bhgcjp288g.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 47423
-      },
-      {
-       "url": "/_next/static/chunks/19c09gweyuw9f.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 72218
-      },
-      {
-       "url": "/?_rsc=iblg9cpdzzb9kG1V",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 183
-      },
-      {
-       "url": "/about?_rsc=iblg9cpdzzb9kG1V",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 252
-      },
-      {
-       "url": "/?_rsc=YwpocQ8iuxQvmx-Q",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 567
-      },
-      {
-       "url": "/about?_rsc=ssdyPeItgMpQ7Wp1",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 1784
-      }
-     ]
-    }
-   }
-  },
-  {
-   "app": "blood",
-   "run": 6,
-   "at": "2027-01-01T08:30:43.584Z",
-   "load": 32.89599609375,
-   "freeBefore": 0,
-   "pages": {
-    "/": {
-     "javascript": 0,
-     "wasm": 0,
-     "css": 4554,
-     "html": 1512,
-     "font": 58800,
-     "svg": 2846,
-     "other": 0,
-     "same": {
-      "gzip": 0,
-      "brotli": 0
-     },
-     "total": 67712,
-     "files": [
-      {
-       "url": "/",
-       "kind": "html",
-       "encoding": "gzip",
-       "sent": 1512
-      },
-      {
-       "url": "/assets/app.css?v=a065c6a2fe87",
-       "kind": "css",
-       "encoding": "br",
-       "sent": 4554
-      },
-      {
-       "url": "/shoes/switchback.svg",
-       "kind": "svg",
-       "encoding": "br",
-       "sent": 711
-      },
-      {
-       "url": "/shoes/paperboy.svg",
-       "kind": "svg",
-       "encoding": "br",
-       "sent": 708
-      },
-      {
-       "url": "/shoes/nightbus.svg",
-       "kind": "svg",
-       "encoding": "br",
-       "sent": 712
-      },
-      {
-       "url": "/shoes/lowtide.svg",
-       "kind": "svg",
-       "encoding": "br",
-       "sent": 715
-      },
-      {
-       "url": "/fonts/archivo-narrow.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 20152
-      },
-      {
-       "url": "/fonts/archivo.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 38648
-      }
-     ]
-    },
-    "/about": {
-     "javascript": 0,
-     "wasm": 0,
-     "css": 4554,
-     "html": 1250,
-     "font": 58800,
-     "svg": 0,
-     "other": 0,
-     "same": {
-      "gzip": 0,
-      "brotli": 0
-     },
-     "total": 64604,
-     "files": [
-      {
-       "url": "/about",
-       "kind": "html",
-       "encoding": "gzip",
-       "sent": 1250
-      },
-      {
-       "url": "/assets/app.css?v=a065c6a2fe87",
-       "kind": "css",
-       "encoding": "br",
-       "sent": 4554
-      },
-      {
-       "url": "/fonts/archivo-narrow.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 20152
-      },
-      {
-       "url": "/fonts/archivo.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 38648
-      }
-     ]
-    },
-    "/drops/switchback": {
-     "javascript": 14631,
-     "wasm": 70269,
-     "css": 4554,
-     "html": 2184,
-     "font": 58800,
-     "svg": 711,
-     "other": 0,
-     "same": {
-      "gzip": 84988,
-      "brotli": 72395
-     },
-     "total": 151149,
-     "files": [
-      {
-       "url": "/drops/switchback",
-       "kind": "html",
-       "encoding": "gzip",
-       "sent": 2184
-      },
-      {
-       "url": "/assets/app.css?v=a065c6a2fe87",
-       "kind": "css",
-       "encoding": "br",
-       "sent": 4554
-      },
-      {
-       "url": "/assets/wall.wasm?v=9aa942dd9135",
-       "kind": "wasm",
-       "encoding": "br",
-       "sent": 70269
-      },
-      {
-       "url": "/shoes/switchback.svg",
-       "kind": "svg",
-       "encoding": "br",
-       "sent": 711
-      },
-      {
-       "url": "/fonts/archivo-narrow.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 20152
-      },
-      {
-       "url": "/assets/blood-boot-prod.802fe8f1006e.js",
-       "kind": "javascript",
-       "encoding": "br",
-       "sent": 11896
-      },
-      {
-       "url": "/fonts/archivo.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 38648
-      },
-      {
-       "url": "/assets/blood-net.fbf1ab349b11.js",
-       "kind": "javascript",
-       "encoding": "br",
-       "sent": 2735
-      }
-     ]
-    }
-   }
-  },
-  {
-   "app": "blood",
-   "run": 7,
-   "at": "2027-01-01T08:30:49.347Z",
-   "load": 32.18359375,
-   "freeBefore": 0,
-   "pages": {
-    "/": {
-     "javascript": 0,
-     "wasm": 0,
-     "css": 4554,
-     "html": 1512,
-     "font": 58800,
-     "svg": 2846,
-     "other": 0,
-     "same": {
-      "gzip": 0,
-      "brotli": 0
-     },
-     "total": 67712,
-     "files": [
-      {
-       "url": "/",
-       "kind": "html",
-       "encoding": "gzip",
-       "sent": 1512
-      },
-      {
-       "url": "/assets/app.css?v=a065c6a2fe87",
-       "kind": "css",
-       "encoding": "br",
-       "sent": 4554
-      },
-      {
-       "url": "/shoes/switchback.svg",
-       "kind": "svg",
-       "encoding": "br",
-       "sent": 711
-      },
-      {
-       "url": "/shoes/paperboy.svg",
-       "kind": "svg",
-       "encoding": "br",
-       "sent": 708
-      },
-      {
-       "url": "/shoes/nightbus.svg",
-       "kind": "svg",
-       "encoding": "br",
-       "sent": 712
-      },
-      {
-       "url": "/shoes/lowtide.svg",
-       "kind": "svg",
-       "encoding": "br",
-       "sent": 715
-      },
-      {
-       "url": "/fonts/archivo-narrow.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 20152
-      },
-      {
-       "url": "/fonts/archivo.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 38648
-      }
-     ]
-    },
-    "/about": {
-     "javascript": 0,
-     "wasm": 0,
-     "css": 4554,
-     "html": 1250,
-     "font": 58800,
-     "svg": 0,
-     "other": 0,
-     "same": {
-      "gzip": 0,
-      "brotli": 0
-     },
-     "total": 64604,
-     "files": [
-      {
-       "url": "/about",
-       "kind": "html",
-       "encoding": "gzip",
-       "sent": 1250
-      },
-      {
-       "url": "/assets/app.css?v=a065c6a2fe87",
-       "kind": "css",
-       "encoding": "br",
-       "sent": 4554
-      },
-      {
-       "url": "/fonts/archivo-narrow.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 20152
-      },
-      {
-       "url": "/fonts/archivo.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 38648
-      }
-     ]
-    },
-    "/drops/switchback": {
-     "javascript": 14631,
-     "wasm": 70269,
-     "css": 4554,
-     "html": 2184,
-     "font": 58800,
-     "svg": 711,
-     "other": 0,
-     "same": {
-      "gzip": 84988,
-      "brotli": 72395
-     },
-     "total": 151149,
-     "files": [
-      {
-       "url": "/drops/switchback",
-       "kind": "html",
-       "encoding": "gzip",
-       "sent": 2184
-      },
-      {
-       "url": "/assets/app.css?v=a065c6a2fe87",
-       "kind": "css",
-       "encoding": "br",
-       "sent": 4554
-      },
-      {
-       "url": "/shoes/switchback.svg",
-       "kind": "svg",
-       "encoding": "br",
-       "sent": 711
-      },
-      {
-       "url": "/fonts/archivo-narrow.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 20152
-      },
-      {
-       "url": "/assets/wall.wasm?v=9aa942dd9135",
-       "kind": "wasm",
-       "encoding": "br",
-       "sent": 70269
-      },
-      {
-       "url": "/assets/blood-boot-prod.802fe8f1006e.js",
-       "kind": "javascript",
-       "encoding": "br",
-       "sent": 11896
-      },
-      {
-       "url": "/fonts/archivo.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 38648
-      },
-      {
-       "url": "/assets/blood-net.fbf1ab349b11.js",
-       "kind": "javascript",
-       "encoding": "br",
-       "sent": 2735
-      }
-     ]
-    }
-   }
-  },
-  {
-   "app": "next",
-   "run": 7,
-   "at": "2027-01-01T08:30:55.461Z",
-   "load": 31.76806640625,
-   "freeBefore": 0,
-   "pages": {
-    "/": {
-     "javascript": 140389,
-     "wasm": 0,
-     "css": 4496,
-     "html": 4145,
-     "font": 58800,
-     "svg": 2916,
-     "other": 5434,
-     "same": {
-      "gzip": 140211,
-      "brotli": 119690
-     },
-     "total": 216180,
-     "files": [
-      {
-       "url": "/",
-       "kind": "html",
-       "encoding": "gzip",
-       "sent": 4145
-      },
-      {
-       "url": "/_next/static/chunks/1iflskpy_k8zm.css",
-       "kind": "css",
-       "encoding": "gzip",
-       "sent": 4496
-      },
-      {
-       "url": "/shoes/switchback.svg",
-       "kind": "svg",
-       "encoding": "gzip",
-       "sent": 729
-      },
-      {
-       "url": "/fonts/archivo-narrow.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 20152
-      },
-      {
-       "url": "/shoes/paperboy.svg",
-       "kind": "svg",
-       "encoding": "gzip",
-       "sent": 726
-      },
-      {
-       "url": "/shoes/nightbus.svg",
-       "kind": "svg",
-       "encoding": "gzip",
-       "sent": 730
-      },
-      {
-       "url": "/shoes/lowtide.svg",
-       "kind": "svg",
-       "encoding": "gzip",
-       "sent": 731
-      },
-      {
-       "url": "/_next/static/chunks/0sgc9pjj5lste.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 1983
-      },
-      {
-       "url": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 4176
-      },
-      {
-       "url": "/_next/static/chunks/2m_ypaup2_lv5.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 7701
-      },
-      {
-       "url": "/_next/static/chunks/0840za11_k350.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 6888
-      },
-      {
-       "url": "/_next/static/chunks/2v5bhgcjp288g.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 47423
-      },
-      {
-       "url": "/_next/static/chunks/19c09gweyuw9f.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 72218
-      },
-      {
-       "url": "/fonts/archivo.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 38648
-      },
-      {
-       "url": "/about?_rsc=5CB68i4pnAekjehf",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 252
-      },
-      {
-       "url": "/drops/switchback?_rsc=5CB68i4pnAekjehf",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 227
-      },
-      {
-       "url": "/drops/paperboy?_rsc=5CB68i4pnAekjehf",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 226
-      },
-      {
-       "url": "/drops/nightbus?_rsc=5CB68i4pnAekjehf",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 227
-      },
-      {
-       "url": "/drops/lowtide?_rsc=5CB68i4pnAekjehf",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 224
-      },
-      {
-       "url": "/about?_rsc=hzcUC6YqarYE9pKE",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 1784
-      },
-      {
-       "url": "/drops/switchback?_rsc=tXyZJ52UQVBCVsD3",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 625
-      },
-      {
-       "url": "/drops/paperboy?_rsc=tXyZJ52UQVBCVsD3",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 622
-      },
-      {
-       "url": "/drops/nightbus?_rsc=tXyZJ52UQVBCVsD3",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 626
-      },
-      {
-       "url": "/drops/lowtide?_rsc=tXyZJ52UQVBCVsD3",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 621
-      }
-     ]
-    },
-    "/about": {
-     "javascript": 140389,
-     "wasm": 0,
-     "css": 4496,
-     "html": 2874,
-     "font": 58800,
-     "svg": 0,
-     "other": 2787,
-     "same": {
-      "gzip": 140211,
-      "brotli": 119690
-     },
-     "total": 209346,
-     "files": [
-      {
-       "url": "/about",
-       "kind": "html",
-       "encoding": "gzip",
-       "sent": 2874
-      },
-      {
-       "url": "/_next/static/chunks/1iflskpy_k8zm.css",
-       "kind": "css",
-       "encoding": "gzip",
-       "sent": 4496
+       "sent": 4652
       },
       {
        "url": "/fonts/archivo-narrow.woff2",
@@ -3787,388 +1555,7 @@
        "url": "/about?_rsc=Sdev7PUlRw12F58X",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 252
-      },
-      {
-       "url": "/?_rsc=yMFZbW3py_RmPDJX",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 568
-      },
-      {
-       "url": "/about?_rsc=-PmfjtzM0R4ONS4g",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 1784
-      }
-     ]
-    },
-    "/drops/switchback": {
-     "javascript": 142457,
-     "wasm": 0,
-     "css": 4496,
-     "html": 4485,
-     "font": 58800,
-     "svg": 729,
-     "other": 2787,
-     "same": {
-      "gzip": 142262,
-      "brotli": 121503
-     },
-     "total": 213754,
-     "files": [
-      {
-       "url": "/drops/switchback",
-       "kind": "html",
-       "encoding": "gzip",
-       "sent": 4485
-      },
-      {
-       "url": "/shoes/switchback.svg",
-       "kind": "svg",
-       "encoding": "gzip",
-       "sent": 729
-      },
-      {
-       "url": "/_next/static/chunks/1iflskpy_k8zm.css",
-       "kind": "css",
-       "encoding": "gzip",
-       "sent": 4496
-      },
-      {
-       "url": "/fonts/archivo-narrow.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 20152
-      },
-      {
-       "url": "/_next/static/chunks/0sgc9pjj5lste.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 1983
-      },
-      {
-       "url": "/_next/static/chunks/2m_ypaup2_lv5.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 7701
-      },
-      {
-       "url": "/_next/static/chunks/3oh5g5285e2cp.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 2068
-      },
-      {
-       "url": "/_next/static/chunks/0840za11_k350.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 6888
-      },
-      {
-       "url": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 4176
-      },
-      {
-       "url": "/_next/static/chunks/2v5bhgcjp288g.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 47423
-      },
-      {
-       "url": "/_next/static/chunks/19c09gweyuw9f.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 72218
-      },
-      {
-       "url": "/fonts/archivo.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 38648
-      },
-      {
-       "url": "/?_rsc=iblg9cpdzzb9kG1V",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 183
-      },
-      {
-       "url": "/about?_rsc=iblg9cpdzzb9kG1V",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 252
-      },
-      {
-       "url": "/?_rsc=YwpocQ8iuxQvmx-Q",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 568
-      },
-      {
-       "url": "/about?_rsc=ssdyPeItgMpQ7Wp1",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 1784
-      }
-     ]
-    }
-   }
-  },
-  {
-   "app": "next",
-   "run": 8,
-   "at": "2027-01-01T08:31:06.546Z",
-   "load": 30.4951171875,
-   "freeBefore": 0,
-   "pages": {
-    "/": {
-     "javascript": 140389,
-     "wasm": 0,
-     "css": 4496,
-     "html": 4145,
-     "font": 58800,
-     "svg": 2916,
-     "other": 5435,
-     "same": {
-      "gzip": 140211,
-      "brotli": 119690
-     },
-     "total": 216181,
-     "files": [
-      {
-       "url": "/",
-       "kind": "html",
-       "encoding": "gzip",
-       "sent": 4145
-      },
-      {
-       "url": "/_next/static/chunks/1iflskpy_k8zm.css",
-       "kind": "css",
-       "encoding": "gzip",
-       "sent": 4496
-      },
-      {
-       "url": "/shoes/switchback.svg",
-       "kind": "svg",
-       "encoding": "gzip",
-       "sent": 729
-      },
-      {
-       "url": "/shoes/paperboy.svg",
-       "kind": "svg",
-       "encoding": "gzip",
-       "sent": 726
-      },
-      {
-       "url": "/shoes/nightbus.svg",
-       "kind": "svg",
-       "encoding": "gzip",
-       "sent": 730
-      },
-      {
-       "url": "/fonts/archivo-narrow.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 20152
-      },
-      {
-       "url": "/shoes/lowtide.svg",
-       "kind": "svg",
-       "encoding": "gzip",
-       "sent": 731
-      },
-      {
-       "url": "/_next/static/chunks/0sgc9pjj5lste.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 1983
-      },
-      {
-       "url": "/_next/static/chunks/2m_ypaup2_lv5.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 7701
-      },
-      {
-       "url": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 4176
-      },
-      {
-       "url": "/_next/static/chunks/0840za11_k350.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 6888
-      },
-      {
-       "url": "/_next/static/chunks/2v5bhgcjp288g.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 47423
-      },
-      {
-       "url": "/fonts/archivo.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 38648
-      },
-      {
-       "url": "/_next/static/chunks/19c09gweyuw9f.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 72218
-      },
-      {
-       "url": "/about?_rsc=5CB68i4pnAekjehf",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 252
-      },
-      {
-       "url": "/drops/switchback?_rsc=5CB68i4pnAekjehf",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 227
-      },
-      {
-       "url": "/drops/paperboy?_rsc=5CB68i4pnAekjehf",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 226
-      },
-      {
-       "url": "/drops/nightbus?_rsc=5CB68i4pnAekjehf",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 227
-      },
-      {
-       "url": "/drops/lowtide?_rsc=5CB68i4pnAekjehf",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 224
-      },
-      {
-       "url": "/about?_rsc=hzcUC6YqarYE9pKE",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 1784
-      },
-      {
-       "url": "/drops/switchback?_rsc=tXyZJ52UQVBCVsD3",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 624
-      },
-      {
-       "url": "/drops/paperboy?_rsc=tXyZJ52UQVBCVsD3",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 624
-      },
-      {
-       "url": "/drops/nightbus?_rsc=tXyZJ52UQVBCVsD3",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 625
-      },
-      {
-       "url": "/drops/lowtide?_rsc=tXyZJ52UQVBCVsD3",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 622
-      }
-     ]
-    },
-    "/about": {
-     "javascript": 140389,
-     "wasm": 0,
-     "css": 4496,
-     "html": 2874,
-     "font": 58800,
-     "svg": 0,
-     "other": 2788,
-     "same": {
-      "gzip": 140211,
-      "brotli": 119690
-     },
-     "total": 209347,
-     "files": [
-      {
-       "url": "/about",
-       "kind": "html",
-       "encoding": "gzip",
-       "sent": 2874
-      },
-      {
-       "url": "/_next/static/chunks/1iflskpy_k8zm.css",
-       "kind": "css",
-       "encoding": "gzip",
-       "sent": 4496
-      },
-      {
-       "url": "/fonts/archivo-narrow.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 20152
-      },
-      {
-       "url": "/_next/static/chunks/0sgc9pjj5lste.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 1983
-      },
-      {
-       "url": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 4176
-      },
-      {
-       "url": "/_next/static/chunks/2m_ypaup2_lv5.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 7701
-      },
-      {
-       "url": "/_next/static/chunks/0840za11_k350.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 6888
-      },
-      {
-       "url": "/fonts/archivo.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 38648
-      },
-      {
-       "url": "/_next/static/chunks/2v5bhgcjp288g.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 47423
-      },
-      {
-       "url": "/_next/static/chunks/19c09gweyuw9f.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 72218
-      },
-      {
-       "url": "/?_rsc=Sdev7PUlRw12F58X",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 183
-      },
-      {
-       "url": "/about?_rsc=Sdev7PUlRw12F58X",
-       "kind": "other",
-       "encoding": "gzip",
-       "sent": 252
+       "sent": 256
       },
       {
        "url": "/?_rsc=yMFZbW3py_RmPDJX",
@@ -4180,29 +1567,35 @@
        "url": "/about?_rsc=-PmfjtzM0R4ONS4g",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 1784
+       "sent": 2816
       }
      ]
     },
     "/drops/switchback": {
-     "javascript": 142457,
+     "javascript": 142462,
      "wasm": 0,
-     "css": 4496,
-     "html": 4485,
+     "css": 4652,
+     "html": 5845,
      "font": 58800,
      "svg": 729,
-     "other": 2787,
+     "other": 3825,
      "same": {
-      "gzip": 142262,
-      "brotli": 121503
+      "gzip": 142267,
+      "brotli": 121505
      },
-     "total": 213754,
+     "total": 216313,
      "files": [
       {
        "url": "/drops/switchback",
        "kind": "html",
        "encoding": "gzip",
-       "sent": 4485
+       "sent": 5845
+      },
+      {
+       "url": "/_next/static/chunks/2g97ymxyafms-.css",
+       "kind": "css",
+       "encoding": "gzip",
+       "sent": 4652
       },
       {
        "url": "/shoes/switchback.svg",
@@ -4211,16 +1604,16 @@
        "sent": 729
       },
       {
-       "url": "/_next/static/chunks/1iflskpy_k8zm.css",
-       "kind": "css",
-       "encoding": "gzip",
-       "sent": 4496
-      },
-      {
        "url": "/fonts/archivo-narrow.woff2",
        "kind": "font",
        "encoding": "none",
        "sent": 20152
+      },
+      {
+       "url": "/fonts/archivo.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 38648
       },
       {
        "url": "/_next/static/chunks/0sgc9pjj5lste.js",
@@ -4241,16 +1634,16 @@
        "sent": 4176
       },
       {
-       "url": "/_next/static/chunks/3oh5g5285e2cp.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 2068
-      },
-      {
        "url": "/_next/static/chunks/0840za11_k350.js",
        "kind": "javascript",
        "encoding": "gzip",
        "sent": 6888
+      },
+      {
+       "url": "/_next/static/chunks/24rj6k5deayd_.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 2073
       },
       {
        "url": "/_next/static/chunks/2v5bhgcjp288g.js",
@@ -4265,12 +1658,6 @@
        "sent": 72218
       },
       {
-       "url": "/fonts/archivo.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 38648
-      },
-      {
        "url": "/?_rsc=iblg9cpdzzb9kG1V",
        "kind": "other",
        "encoding": "gzip",
@@ -4280,373 +1667,19 @@
        "url": "/about?_rsc=iblg9cpdzzb9kG1V",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 252
+       "sent": 256
       },
       {
        "url": "/?_rsc=YwpocQ8iuxQvmx-Q",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 568
+       "sent": 570
       },
       {
        "url": "/about?_rsc=ssdyPeItgMpQ7Wp1",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 1784
-      }
-     ]
-    }
-   }
-  },
-  {
-   "app": "blood",
-   "run": 8,
-   "at": "2027-01-01T08:31:17.852Z",
-   "load": 30.6748046875,
-   "freeBefore": 0,
-   "pages": {
-    "/": {
-     "javascript": 0,
-     "wasm": 0,
-     "css": 4554,
-     "html": 1512,
-     "font": 58800,
-     "svg": 2846,
-     "other": 0,
-     "same": {
-      "gzip": 0,
-      "brotli": 0
-     },
-     "total": 67712,
-     "files": [
-      {
-       "url": "/",
-       "kind": "html",
-       "encoding": "gzip",
-       "sent": 1512
-      },
-      {
-       "url": "/assets/app.css?v=a065c6a2fe87",
-       "kind": "css",
-       "encoding": "br",
-       "sent": 4554
-      },
-      {
-       "url": "/shoes/switchback.svg",
-       "kind": "svg",
-       "encoding": "br",
-       "sent": 711
-      },
-      {
-       "url": "/shoes/paperboy.svg",
-       "kind": "svg",
-       "encoding": "br",
-       "sent": 708
-      },
-      {
-       "url": "/shoes/nightbus.svg",
-       "kind": "svg",
-       "encoding": "br",
-       "sent": 712
-      },
-      {
-       "url": "/fonts/archivo-narrow.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 20152
-      },
-      {
-       "url": "/shoes/lowtide.svg",
-       "kind": "svg",
-       "encoding": "br",
-       "sent": 715
-      },
-      {
-       "url": "/fonts/archivo.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 38648
-      }
-     ]
-    },
-    "/about": {
-     "javascript": 0,
-     "wasm": 0,
-     "css": 4554,
-     "html": 1250,
-     "font": 58800,
-     "svg": 0,
-     "other": 0,
-     "same": {
-      "gzip": 0,
-      "brotli": 0
-     },
-     "total": 64604,
-     "files": [
-      {
-       "url": "/about",
-       "kind": "html",
-       "encoding": "gzip",
-       "sent": 1250
-      },
-      {
-       "url": "/assets/app.css?v=a065c6a2fe87",
-       "kind": "css",
-       "encoding": "br",
-       "sent": 4554
-      },
-      {
-       "url": "/fonts/archivo-narrow.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 20152
-      },
-      {
-       "url": "/fonts/archivo.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 38648
-      }
-     ]
-    },
-    "/drops/switchback": {
-     "javascript": 14631,
-     "wasm": 70269,
-     "css": 4554,
-     "html": 2184,
-     "font": 58800,
-     "svg": 711,
-     "other": 0,
-     "same": {
-      "gzip": 84988,
-      "brotli": 72395
-     },
-     "total": 151149,
-     "files": [
-      {
-       "url": "/drops/switchback",
-       "kind": "html",
-       "encoding": "gzip",
-       "sent": 2184
-      },
-      {
-       "url": "/assets/app.css?v=a065c6a2fe87",
-       "kind": "css",
-       "encoding": "br",
-       "sent": 4554
-      },
-      {
-       "url": "/shoes/switchback.svg",
-       "kind": "svg",
-       "encoding": "br",
-       "sent": 711
-      },
-      {
-       "url": "/fonts/archivo-narrow.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 20152
-      },
-      {
-       "url": "/assets/wall.wasm?v=9aa942dd9135",
-       "kind": "wasm",
-       "encoding": "br",
-       "sent": 70269
-      },
-      {
-       "url": "/assets/blood-boot-prod.802fe8f1006e.js",
-       "kind": "javascript",
-       "encoding": "br",
-       "sent": 11896
-      },
-      {
-       "url": "/fonts/archivo.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 38648
-      },
-      {
-       "url": "/assets/blood-net.fbf1ab349b11.js",
-       "kind": "javascript",
-       "encoding": "br",
-       "sent": 2735
-      }
-     ]
-    }
-   }
-  },
-  {
-   "app": "blood",
-   "run": 9,
-   "at": "2027-01-01T08:31:24.467Z",
-   "load": 32.62255859375,
-   "freeBefore": 0,
-   "pages": {
-    "/": {
-     "javascript": 0,
-     "wasm": 0,
-     "css": 4554,
-     "html": 1512,
-     "font": 58800,
-     "svg": 2846,
-     "other": 0,
-     "same": {
-      "gzip": 0,
-      "brotli": 0
-     },
-     "total": 67712,
-     "files": [
-      {
-       "url": "/",
-       "kind": "html",
-       "encoding": "gzip",
-       "sent": 1512
-      },
-      {
-       "url": "/assets/app.css?v=a065c6a2fe87",
-       "kind": "css",
-       "encoding": "br",
-       "sent": 4554
-      },
-      {
-       "url": "/shoes/switchback.svg",
-       "kind": "svg",
-       "encoding": "br",
-       "sent": 711
-      },
-      {
-       "url": "/shoes/paperboy.svg",
-       "kind": "svg",
-       "encoding": "br",
-       "sent": 708
-      },
-      {
-       "url": "/shoes/nightbus.svg",
-       "kind": "svg",
-       "encoding": "br",
-       "sent": 712
-      },
-      {
-       "url": "/shoes/lowtide.svg",
-       "kind": "svg",
-       "encoding": "br",
-       "sent": 715
-      },
-      {
-       "url": "/fonts/archivo-narrow.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 20152
-      },
-      {
-       "url": "/fonts/archivo.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 38648
-      }
-     ]
-    },
-    "/about": {
-     "javascript": 0,
-     "wasm": 0,
-     "css": 4554,
-     "html": 1250,
-     "font": 58800,
-     "svg": 0,
-     "other": 0,
-     "same": {
-      "gzip": 0,
-      "brotli": 0
-     },
-     "total": 64604,
-     "files": [
-      {
-       "url": "/about",
-       "kind": "html",
-       "encoding": "gzip",
-       "sent": 1250
-      },
-      {
-       "url": "/assets/app.css?v=a065c6a2fe87",
-       "kind": "css",
-       "encoding": "br",
-       "sent": 4554
-      },
-      {
-       "url": "/fonts/archivo-narrow.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 20152
-      },
-      {
-       "url": "/fonts/archivo.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 38648
-      }
-     ]
-    },
-    "/drops/switchback": {
-     "javascript": 14631,
-     "wasm": 70269,
-     "css": 4554,
-     "html": 2184,
-     "font": 58800,
-     "svg": 711,
-     "other": 0,
-     "same": {
-      "gzip": 84988,
-      "brotli": 72395
-     },
-     "total": 151149,
-     "files": [
-      {
-       "url": "/drops/switchback",
-       "kind": "html",
-       "encoding": "gzip",
-       "sent": 2184
-      },
-      {
-       "url": "/assets/app.css?v=a065c6a2fe87",
-       "kind": "css",
-       "encoding": "br",
-       "sent": 4554
-      },
-      {
-       "url": "/assets/wall.wasm?v=9aa942dd9135",
-       "kind": "wasm",
-       "encoding": "br",
-       "sent": 70269
-      },
-      {
-       "url": "/shoes/switchback.svg",
-       "kind": "svg",
-       "encoding": "br",
-       "sent": 711
-      },
-      {
-       "url": "/fonts/archivo-narrow.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 20152
-      },
-      {
-       "url": "/assets/blood-boot-prod.802fe8f1006e.js",
-       "kind": "javascript",
-       "encoding": "br",
-       "sent": 11896
-      },
-      {
-       "url": "/fonts/archivo.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 38648
-      },
-      {
-       "url": "/assets/blood-net.fbf1ab349b11.js",
-       "kind": "javascript",
-       "encoding": "br",
-       "sent": 2735
+       "sent": 2816
       }
      ]
     }
@@ -4654,30 +1687,36 @@
   },
   {
    "app": "next",
-   "run": 9,
-   "at": "2027-01-01T08:31:30.217Z",
-   "load": 32.892578125,
-   "freeBefore": 0,
+   "run": 4,
+   "at": "2027-01-01T09:53:09.119Z",
+   "load": 21.33984375,
+   "freeBefore": 19.36063218390805,
    "pages": {
     "/": {
      "javascript": 140389,
      "wasm": 0,
-     "css": 4496,
-     "html": 4145,
+     "css": 4652,
+     "html": 4586,
      "font": 58800,
      "svg": 2916,
-     "other": 5439,
+     "other": 6470,
      "same": {
       "gzip": 140211,
       "brotli": 119690
      },
-     "total": 216185,
+     "total": 217813,
      "files": [
       {
        "url": "/",
        "kind": "html",
        "encoding": "gzip",
-       "sent": 4145
+       "sent": 4586
+      },
+      {
+       "url": "/_next/static/chunks/2g97ymxyafms-.css",
+       "kind": "css",
+       "encoding": "gzip",
+       "sent": 4652
       },
       {
        "url": "/shoes/switchback.svg",
@@ -4686,28 +1725,22 @@
        "sent": 729
       },
       {
-       "url": "/_next/static/chunks/1iflskpy_k8zm.css",
-       "kind": "css",
-       "encoding": "gzip",
-       "sent": 4496
-      },
-      {
        "url": "/shoes/paperboy.svg",
        "kind": "svg",
        "encoding": "gzip",
        "sent": 726
       },
       {
-       "url": "/fonts/archivo-narrow.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 20152
-      },
-      {
        "url": "/shoes/nightbus.svg",
        "kind": "svg",
        "encoding": "gzip",
        "sent": 730
+      },
+      {
+       "url": "/fonts/archivo-narrow.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 20152
       },
       {
        "url": "/shoes/lowtide.svg",
@@ -4761,7 +1794,7 @@
        "url": "/about?_rsc=5CB68i4pnAekjehf",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 252
+       "sent": 256
       },
       {
        "url": "/drops/switchback?_rsc=5CB68i4pnAekjehf",
@@ -4779,31 +1812,31 @@
        "url": "/drops/nightbus?_rsc=5CB68i4pnAekjehf",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 227
+       "sent": 226
       },
       {
        "url": "/drops/lowtide?_rsc=5CB68i4pnAekjehf",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 224
+       "sent": 225
       },
       {
        "url": "/about?_rsc=hzcUC6YqarYE9pKE",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 1784
+       "sent": 2816
       },
       {
        "url": "/drops/switchback?_rsc=tXyZJ52UQVBCVsD3",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 627
+       "sent": 626
       },
       {
        "url": "/drops/paperboy?_rsc=tXyZJ52UQVBCVsD3",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 626
+       "sent": 622
       },
       {
        "url": "/drops/nightbus?_rsc=tXyZJ52UQVBCVsD3",
@@ -4822,28 +1855,28 @@
     "/about": {
      "javascript": 140389,
      "wasm": 0,
-     "css": 4496,
-     "html": 2874,
+     "css": 4652,
+     "html": 4400,
      "font": 58800,
      "svg": 0,
-     "other": 2787,
+     "other": 3824,
      "same": {
       "gzip": 140211,
       "brotli": 119690
      },
-     "total": 209346,
+     "total": 212065,
      "files": [
       {
        "url": "/about",
        "kind": "html",
        "encoding": "gzip",
-       "sent": 2874
+       "sent": 4400
       },
       {
-       "url": "/_next/static/chunks/1iflskpy_k8zm.css",
+       "url": "/_next/static/chunks/2g97ymxyafms-.css",
        "kind": "css",
        "encoding": "gzip",
-       "sent": 4496
+       "sent": 4652
       },
       {
        "url": "/fonts/archivo-narrow.woff2",
@@ -4852,22 +1885,16 @@
        "sent": 20152
       },
       {
-       "url": "/fonts/archivo.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 38648
-      },
-      {
        "url": "/_next/static/chunks/0sgc9pjj5lste.js",
        "kind": "javascript",
        "encoding": "gzip",
        "sent": 1983
       },
       {
-       "url": "/_next/static/chunks/0840za11_k350.js",
+       "url": "/_next/static/chunks/2m_ypaup2_lv5.js",
        "kind": "javascript",
        "encoding": "gzip",
-       "sent": 6888
+       "sent": 7701
       },
       {
        "url": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
@@ -4876,10 +1903,16 @@
        "sent": 4176
       },
       {
-       "url": "/_next/static/chunks/2m_ypaup2_lv5.js",
+       "url": "/_next/static/chunks/0840za11_k350.js",
        "kind": "javascript",
        "encoding": "gzip",
-       "sent": 7701
+       "sent": 6888
+      },
+      {
+       "url": "/fonts/archivo.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 38648
       },
       {
        "url": "/_next/static/chunks/2v5bhgcjp288g.js",
@@ -4903,41 +1936,41 @@
        "url": "/about?_rsc=Sdev7PUlRw12F58X",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 252
+       "sent": 256
       },
       {
        "url": "/?_rsc=yMFZbW3py_RmPDJX",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 568
+       "sent": 569
       },
       {
        "url": "/about?_rsc=-PmfjtzM0R4ONS4g",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 1784
+       "sent": 2816
       }
      ]
     },
     "/drops/switchback": {
-     "javascript": 142457,
+     "javascript": 142462,
      "wasm": 0,
-     "css": 4496,
-     "html": 4485,
+     "css": 4652,
+     "html": 5845,
      "font": 58800,
      "svg": 729,
-     "other": 2787,
+     "other": 3824,
      "same": {
-      "gzip": 142262,
-      "brotli": 121503
+      "gzip": 142267,
+      "brotli": 121505
      },
-     "total": 213754,
+     "total": 216312,
      "files": [
       {
        "url": "/drops/switchback",
        "kind": "html",
        "encoding": "gzip",
-       "sent": 4485
+       "sent": 5845
       },
       {
        "url": "/shoes/switchback.svg",
@@ -4946,10 +1979,10 @@
        "sent": 729
       },
       {
-       "url": "/_next/static/chunks/1iflskpy_k8zm.css",
+       "url": "/_next/static/chunks/2g97ymxyafms-.css",
        "kind": "css",
        "encoding": "gzip",
-       "sent": 4496
+       "sent": 4652
       },
       {
        "url": "/fonts/archivo-narrow.woff2",
@@ -4964,16 +1997,1613 @@
        "sent": 1983
       },
       {
+       "url": "/_next/static/chunks/2m_ypaup2_lv5.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 7701
+      },
+      {
+       "url": "/_next/static/chunks/24rj6k5deayd_.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 2073
+      },
+      {
+       "url": "/_next/static/chunks/0840za11_k350.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 6888
+      },
+      {
+       "url": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 4176
+      },
+      {
+       "url": "/_next/static/chunks/2v5bhgcjp288g.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 47423
+      },
+      {
+       "url": "/_next/static/chunks/19c09gweyuw9f.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 72218
+      },
+      {
        "url": "/fonts/archivo.woff2",
        "kind": "font",
        "encoding": "none",
        "sent": 38648
       },
       {
-       "url": "/_next/static/chunks/3oh5g5285e2cp.js",
+       "url": "/?_rsc=iblg9cpdzzb9kG1V",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 183
+      },
+      {
+       "url": "/about?_rsc=iblg9cpdzzb9kG1V",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 256
+      },
+      {
+       "url": "/?_rsc=YwpocQ8iuxQvmx-Q",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 569
+      },
+      {
+       "url": "/about?_rsc=ssdyPeItgMpQ7Wp1",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 2816
+      }
+     ]
+    }
+   }
+  },
+  {
+   "app": "blood",
+   "run": 4,
+   "at": "2027-01-01T09:53:17.329Z",
+   "load": 20.8740234375,
+   "freeBefore": 10.53763440860215,
+   "pages": {
+    "/": {
+     "javascript": 0,
+     "wasm": 0,
+     "css": 4702,
+     "html": 1714,
+     "font": 58800,
+     "svg": 2846,
+     "other": 0,
+     "same": {
+      "gzip": 0,
+      "brotli": 0
+     },
+     "total": 68062,
+     "files": [
+      {
+       "url": "/",
+       "kind": "html",
+       "encoding": "gzip",
+       "sent": 1714
+      },
+      {
+       "url": "/assets/app.css?v=390b2481cffd",
+       "kind": "css",
+       "encoding": "br",
+       "sent": 4702
+      },
+      {
+       "url": "/shoes/switchback.svg",
+       "kind": "svg",
+       "encoding": "br",
+       "sent": 711
+      },
+      {
+       "url": "/shoes/paperboy.svg",
+       "kind": "svg",
+       "encoding": "br",
+       "sent": 708
+      },
+      {
+       "url": "/shoes/nightbus.svg",
+       "kind": "svg",
+       "encoding": "br",
+       "sent": 712
+      },
+      {
+       "url": "/shoes/lowtide.svg",
+       "kind": "svg",
+       "encoding": "br",
+       "sent": 715
+      },
+      {
+       "url": "/fonts/archivo-narrow.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 20152
+      },
+      {
+       "url": "/fonts/archivo.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 38648
+      }
+     ]
+    },
+    "/about": {
+     "javascript": 0,
+     "wasm": 0,
+     "css": 4702,
+     "html": 2102,
+     "font": 58800,
+     "svg": 0,
+     "other": 0,
+     "same": {
+      "gzip": 0,
+      "brotli": 0
+     },
+     "total": 65604,
+     "files": [
+      {
+       "url": "/about",
+       "kind": "html",
+       "encoding": "gzip",
+       "sent": 2102
+      },
+      {
+       "url": "/assets/app.css?v=390b2481cffd",
+       "kind": "css",
+       "encoding": "br",
+       "sent": 4702
+      },
+      {
+       "url": "/fonts/archivo-narrow.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 20152
+      },
+      {
+       "url": "/fonts/archivo.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 38648
+      }
+     ]
+    },
+    "/drops/switchback": {
+     "javascript": 14631,
+     "wasm": 70368,
+     "css": 4702,
+     "html": 2804,
+     "font": 58800,
+     "svg": 711,
+     "other": 0,
+     "same": {
+      "gzip": 85096,
+      "brotli": 72525
+     },
+     "total": 152016,
+     "files": [
+      {
+       "url": "/drops/switchback",
+       "kind": "html",
+       "encoding": "gzip",
+       "sent": 2804
+      },
+      {
+       "url": "/assets/app.css?v=390b2481cffd",
+       "kind": "css",
+       "encoding": "br",
+       "sent": 4702
+      },
+      {
+       "url": "/shoes/switchback.svg",
+       "kind": "svg",
+       "encoding": "br",
+       "sent": 711
+      },
+      {
+       "url": "/fonts/archivo-narrow.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 20152
+      },
+      {
+       "url": "/assets/wall.wasm?v=b89bb7d1b79c",
+       "kind": "wasm",
+       "encoding": "br",
+       "sent": 70368
+      },
+      {
+       "url": "/assets/blood-boot-prod.802fe8f1006e.js",
+       "kind": "javascript",
+       "encoding": "br",
+       "sent": 11896
+      },
+      {
+       "url": "/fonts/archivo.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 38648
+      },
+      {
+       "url": "/assets/blood-net.fbf1ab349b11.js",
+       "kind": "javascript",
+       "encoding": "br",
+       "sent": 2735
+      }
+     ]
+    }
+   }
+  },
+  {
+   "app": "blood",
+   "run": 5,
+   "at": "2027-01-01T09:53:22.993Z",
+   "load": 20.6435546875,
+   "freeBefore": 11.965504850880345,
+   "pages": {
+    "/": {
+     "javascript": 0,
+     "wasm": 0,
+     "css": 4702,
+     "html": 1714,
+     "font": 58800,
+     "svg": 2846,
+     "other": 0,
+     "same": {
+      "gzip": 0,
+      "brotli": 0
+     },
+     "total": 68062,
+     "files": [
+      {
+       "url": "/",
+       "kind": "html",
+       "encoding": "gzip",
+       "sent": 1714
+      },
+      {
+       "url": "/assets/app.css?v=390b2481cffd",
+       "kind": "css",
+       "encoding": "br",
+       "sent": 4702
+      },
+      {
+       "url": "/shoes/switchback.svg",
+       "kind": "svg",
+       "encoding": "br",
+       "sent": 711
+      },
+      {
+       "url": "/shoes/paperboy.svg",
+       "kind": "svg",
+       "encoding": "br",
+       "sent": 708
+      },
+      {
+       "url": "/shoes/nightbus.svg",
+       "kind": "svg",
+       "encoding": "br",
+       "sent": 712
+      },
+      {
+       "url": "/shoes/lowtide.svg",
+       "kind": "svg",
+       "encoding": "br",
+       "sent": 715
+      },
+      {
+       "url": "/fonts/archivo-narrow.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 20152
+      },
+      {
+       "url": "/fonts/archivo.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 38648
+      }
+     ]
+    },
+    "/about": {
+     "javascript": 0,
+     "wasm": 0,
+     "css": 4702,
+     "html": 2102,
+     "font": 58800,
+     "svg": 0,
+     "other": 0,
+     "same": {
+      "gzip": 0,
+      "brotli": 0
+     },
+     "total": 65604,
+     "files": [
+      {
+       "url": "/about",
+       "kind": "html",
+       "encoding": "gzip",
+       "sent": 2102
+      },
+      {
+       "url": "/assets/app.css?v=390b2481cffd",
+       "kind": "css",
+       "encoding": "br",
+       "sent": 4702
+      },
+      {
+       "url": "/fonts/archivo-narrow.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 20152
+      },
+      {
+       "url": "/fonts/archivo.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 38648
+      }
+     ]
+    },
+    "/drops/switchback": {
+     "javascript": 14631,
+     "wasm": 70368,
+     "css": 4702,
+     "html": 2804,
+     "font": 58800,
+     "svg": 711,
+     "other": 0,
+     "same": {
+      "gzip": 85096,
+      "brotli": 72525
+     },
+     "total": 152016,
+     "files": [
+      {
+       "url": "/drops/switchback",
+       "kind": "html",
+       "encoding": "gzip",
+       "sent": 2804
+      },
+      {
+       "url": "/assets/app.css?v=390b2481cffd",
+       "kind": "css",
+       "encoding": "br",
+       "sent": 4702
+      },
+      {
+       "url": "/shoes/switchback.svg",
+       "kind": "svg",
+       "encoding": "br",
+       "sent": 711
+      },
+      {
+       "url": "/fonts/archivo-narrow.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 20152
+      },
+      {
+       "url": "/assets/wall.wasm?v=b89bb7d1b79c",
+       "kind": "wasm",
+       "encoding": "br",
+       "sent": 70368
+      },
+      {
+       "url": "/assets/blood-boot-prod.802fe8f1006e.js",
+       "kind": "javascript",
+       "encoding": "br",
+       "sent": 11896
+      },
+      {
+       "url": "/fonts/archivo.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 38648
+      },
+      {
+       "url": "/assets/blood-net.fbf1ab349b11.js",
+       "kind": "javascript",
+       "encoding": "br",
+       "sent": 2735
+      }
+     ]
+    }
+   }
+  },
+  {
+   "app": "next",
+   "run": 5,
+   "at": "2027-01-01T09:53:28.584Z",
+   "load": 20.3515625,
+   "freeBefore": 7.852276801721048,
+   "pages": {
+    "/": {
+     "javascript": 140389,
+     "wasm": 0,
+     "css": 4652,
+     "html": 4586,
+     "font": 58800,
+     "svg": 2916,
+     "other": 6477,
+     "same": {
+      "gzip": 140211,
+      "brotli": 119690
+     },
+     "total": 217820,
+     "files": [
+      {
+       "url": "/",
+       "kind": "html",
+       "encoding": "gzip",
+       "sent": 4586
+      },
+      {
+       "url": "/_next/static/chunks/2g97ymxyafms-.css",
+       "kind": "css",
+       "encoding": "gzip",
+       "sent": 4652
+      },
+      {
+       "url": "/shoes/switchback.svg",
+       "kind": "svg",
+       "encoding": "gzip",
+       "sent": 729
+      },
+      {
+       "url": "/fonts/archivo-narrow.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 20152
+      },
+      {
+       "url": "/shoes/paperboy.svg",
+       "kind": "svg",
+       "encoding": "gzip",
+       "sent": 726
+      },
+      {
+       "url": "/shoes/nightbus.svg",
+       "kind": "svg",
+       "encoding": "gzip",
+       "sent": 730
+      },
+      {
+       "url": "/shoes/lowtide.svg",
+       "kind": "svg",
+       "encoding": "gzip",
+       "sent": 731
+      },
+      {
+       "url": "/_next/static/chunks/0sgc9pjj5lste.js",
        "kind": "javascript",
        "encoding": "gzip",
-       "sent": 2068
+       "sent": 1983
+      },
+      {
+       "url": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 4176
+      },
+      {
+       "url": "/_next/static/chunks/2m_ypaup2_lv5.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 7701
+      },
+      {
+       "url": "/fonts/archivo.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 38648
+      },
+      {
+       "url": "/_next/static/chunks/0840za11_k350.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 6888
+      },
+      {
+       "url": "/_next/static/chunks/2v5bhgcjp288g.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 47423
+      },
+      {
+       "url": "/_next/static/chunks/19c09gweyuw9f.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 72218
+      },
+      {
+       "url": "/about?_rsc=5CB68i4pnAekjehf",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 256
+      },
+      {
+       "url": "/drops/switchback?_rsc=5CB68i4pnAekjehf",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 227
+      },
+      {
+       "url": "/drops/paperboy?_rsc=5CB68i4pnAekjehf",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 226
+      },
+      {
+       "url": "/drops/nightbus?_rsc=5CB68i4pnAekjehf",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 226
+      },
+      {
+       "url": "/drops/lowtide?_rsc=5CB68i4pnAekjehf",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 225
+      },
+      {
+       "url": "/about?_rsc=hzcUC6YqarYE9pKE",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 2816
+      },
+      {
+       "url": "/drops/switchback?_rsc=tXyZJ52UQVBCVsD3",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 627
+      },
+      {
+       "url": "/drops/paperboy?_rsc=tXyZJ52UQVBCVsD3",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 625
+      },
+      {
+       "url": "/drops/nightbus?_rsc=tXyZJ52UQVBCVsD3",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 626
+      },
+      {
+       "url": "/drops/lowtide?_rsc=tXyZJ52UQVBCVsD3",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 623
+      }
+     ]
+    },
+    "/about": {
+     "javascript": 140389,
+     "wasm": 0,
+     "css": 4652,
+     "html": 4400,
+     "font": 58800,
+     "svg": 0,
+     "other": 3824,
+     "same": {
+      "gzip": 140211,
+      "brotli": 119690
+     },
+     "total": 212065,
+     "files": [
+      {
+       "url": "/about",
+       "kind": "html",
+       "encoding": "gzip",
+       "sent": 4400
+      },
+      {
+       "url": "/_next/static/chunks/2g97ymxyafms-.css",
+       "kind": "css",
+       "encoding": "gzip",
+       "sent": 4652
+      },
+      {
+       "url": "/fonts/archivo-narrow.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 20152
+      },
+      {
+       "url": "/_next/static/chunks/0sgc9pjj5lste.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 1983
+      },
+      {
+       "url": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 4176
+      },
+      {
+       "url": "/_next/static/chunks/2m_ypaup2_lv5.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 7701
+      },
+      {
+       "url": "/_next/static/chunks/0840za11_k350.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 6888
+      },
+      {
+       "url": "/_next/static/chunks/2v5bhgcjp288g.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 47423
+      },
+      {
+       "url": "/fonts/archivo.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 38648
+      },
+      {
+       "url": "/_next/static/chunks/19c09gweyuw9f.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 72218
+      },
+      {
+       "url": "/?_rsc=Sdev7PUlRw12F58X",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 183
+      },
+      {
+       "url": "/about?_rsc=Sdev7PUlRw12F58X",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 256
+      },
+      {
+       "url": "/?_rsc=yMFZbW3py_RmPDJX",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 569
+      },
+      {
+       "url": "/about?_rsc=-PmfjtzM0R4ONS4g",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 2816
+      }
+     ]
+    },
+    "/drops/switchback": {
+     "javascript": 142462,
+     "wasm": 0,
+     "css": 4652,
+     "html": 5845,
+     "font": 58800,
+     "svg": 729,
+     "other": 3823,
+     "same": {
+      "gzip": 142267,
+      "brotli": 121505
+     },
+     "total": 216311,
+     "files": [
+      {
+       "url": "/drops/switchback",
+       "kind": "html",
+       "encoding": "gzip",
+       "sent": 5845
+      },
+      {
+       "url": "/shoes/switchback.svg",
+       "kind": "svg",
+       "encoding": "gzip",
+       "sent": 729
+      },
+      {
+       "url": "/_next/static/chunks/2g97ymxyafms-.css",
+       "kind": "css",
+       "encoding": "gzip",
+       "sent": 4652
+      },
+      {
+       "url": "/fonts/archivo-narrow.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 20152
+      },
+      {
+       "url": "/_next/static/chunks/0sgc9pjj5lste.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 1983
+      },
+      {
+       "url": "/_next/static/chunks/2m_ypaup2_lv5.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 7701
+      },
+      {
+       "url": "/_next/static/chunks/24rj6k5deayd_.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 2073
+      },
+      {
+       "url": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 4176
+      },
+      {
+       "url": "/_next/static/chunks/0840za11_k350.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 6888
+      },
+      {
+       "url": "/_next/static/chunks/2v5bhgcjp288g.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 47423
+      },
+      {
+       "url": "/_next/static/chunks/19c09gweyuw9f.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 72218
+      },
+      {
+       "url": "/fonts/archivo.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 38648
+      },
+      {
+       "url": "/?_rsc=iblg9cpdzzb9kG1V",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 183
+      },
+      {
+       "url": "/about?_rsc=iblg9cpdzzb9kG1V",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 256
+      },
+      {
+       "url": "/?_rsc=YwpocQ8iuxQvmx-Q",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 568
+      },
+      {
+       "url": "/about?_rsc=ssdyPeItgMpQ7Wp1",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 2816
+      }
+     ]
+    }
+   }
+  },
+  {
+   "app": "next",
+   "run": 6,
+   "at": "2027-01-01T09:53:37.551Z",
+   "load": 19.37451171875,
+   "freeBefore": 5.5039313795568265,
+   "pages": {
+    "/": {
+     "javascript": 140389,
+     "wasm": 0,
+     "css": 4652,
+     "html": 4586,
+     "font": 58800,
+     "svg": 2916,
+     "other": 6470,
+     "same": {
+      "gzip": 140211,
+      "brotli": 119690
+     },
+     "total": 217813,
+     "files": [
+      {
+       "url": "/",
+       "kind": "html",
+       "encoding": "gzip",
+       "sent": 4586
+      },
+      {
+       "url": "/_next/static/chunks/2g97ymxyafms-.css",
+       "kind": "css",
+       "encoding": "gzip",
+       "sent": 4652
+      },
+      {
+       "url": "/shoes/switchback.svg",
+       "kind": "svg",
+       "encoding": "gzip",
+       "sent": 729
+      },
+      {
+       "url": "/fonts/archivo-narrow.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 20152
+      },
+      {
+       "url": "/shoes/paperboy.svg",
+       "kind": "svg",
+       "encoding": "gzip",
+       "sent": 726
+      },
+      {
+       "url": "/shoes/nightbus.svg",
+       "kind": "svg",
+       "encoding": "gzip",
+       "sent": 730
+      },
+      {
+       "url": "/shoes/lowtide.svg",
+       "kind": "svg",
+       "encoding": "gzip",
+       "sent": 731
+      },
+      {
+       "url": "/_next/static/chunks/0sgc9pjj5lste.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 1983
+      },
+      {
+       "url": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 4176
+      },
+      {
+       "url": "/_next/static/chunks/2m_ypaup2_lv5.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 7701
+      },
+      {
+       "url": "/_next/static/chunks/0840za11_k350.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 6888
+      },
+      {
+       "url": "/fonts/archivo.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 38648
+      },
+      {
+       "url": "/_next/static/chunks/2v5bhgcjp288g.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 47423
+      },
+      {
+       "url": "/_next/static/chunks/19c09gweyuw9f.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 72218
+      },
+      {
+       "url": "/about?_rsc=5CB68i4pnAekjehf",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 256
+      },
+      {
+       "url": "/drops/switchback?_rsc=5CB68i4pnAekjehf",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 227
+      },
+      {
+       "url": "/drops/paperboy?_rsc=5CB68i4pnAekjehf",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 226
+      },
+      {
+       "url": "/drops/nightbus?_rsc=5CB68i4pnAekjehf",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 226
+      },
+      {
+       "url": "/drops/lowtide?_rsc=5CB68i4pnAekjehf",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 225
+      },
+      {
+       "url": "/about?_rsc=hzcUC6YqarYE9pKE",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 2816
+      },
+      {
+       "url": "/drops/switchback?_rsc=tXyZJ52UQVBCVsD3",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 626
+      },
+      {
+       "url": "/drops/paperboy?_rsc=tXyZJ52UQVBCVsD3",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 624
+      },
+      {
+       "url": "/drops/nightbus?_rsc=tXyZJ52UQVBCVsD3",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 622
+      },
+      {
+       "url": "/drops/lowtide?_rsc=tXyZJ52UQVBCVsD3",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 622
+      }
+     ]
+    },
+    "/about": {
+     "javascript": 140389,
+     "wasm": 0,
+     "css": 4652,
+     "html": 4400,
+     "font": 58800,
+     "svg": 0,
+     "other": 3824,
+     "same": {
+      "gzip": 140211,
+      "brotli": 119690
+     },
+     "total": 212065,
+     "files": [
+      {
+       "url": "/about",
+       "kind": "html",
+       "encoding": "gzip",
+       "sent": 4400
+      },
+      {
+       "url": "/_next/static/chunks/2g97ymxyafms-.css",
+       "kind": "css",
+       "encoding": "gzip",
+       "sent": 4652
+      },
+      {
+       "url": "/fonts/archivo-narrow.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 20152
+      },
+      {
+       "url": "/_next/static/chunks/0sgc9pjj5lste.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 1983
+      },
+      {
+       "url": "/_next/static/chunks/2m_ypaup2_lv5.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 7701
+      },
+      {
+       "url": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 4176
+      },
+      {
+       "url": "/_next/static/chunks/0840za11_k350.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 6888
+      },
+      {
+       "url": "/fonts/archivo.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 38648
+      },
+      {
+       "url": "/_next/static/chunks/2v5bhgcjp288g.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 47423
+      },
+      {
+       "url": "/_next/static/chunks/19c09gweyuw9f.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 72218
+      },
+      {
+       "url": "/?_rsc=Sdev7PUlRw12F58X",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 183
+      },
+      {
+       "url": "/about?_rsc=Sdev7PUlRw12F58X",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 256
+      },
+      {
+       "url": "/?_rsc=yMFZbW3py_RmPDJX",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 569
+      },
+      {
+       "url": "/about?_rsc=-PmfjtzM0R4ONS4g",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 2816
+      }
+     ]
+    },
+    "/drops/switchback": {
+     "javascript": 142462,
+     "wasm": 0,
+     "css": 4652,
+     "html": 5845,
+     "font": 58800,
+     "svg": 729,
+     "other": 3824,
+     "same": {
+      "gzip": 142267,
+      "brotli": 121505
+     },
+     "total": 216312,
+     "files": [
+      {
+       "url": "/drops/switchback",
+       "kind": "html",
+       "encoding": "gzip",
+       "sent": 5845
+      },
+      {
+       "url": "/shoes/switchback.svg",
+       "kind": "svg",
+       "encoding": "gzip",
+       "sent": 729
+      },
+      {
+       "url": "/_next/static/chunks/2g97ymxyafms-.css",
+       "kind": "css",
+       "encoding": "gzip",
+       "sent": 4652
+      },
+      {
+       "url": "/fonts/archivo-narrow.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 20152
+      },
+      {
+       "url": "/_next/static/chunks/0sgc9pjj5lste.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 1983
+      },
+      {
+       "url": "/_next/static/chunks/2m_ypaup2_lv5.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 7701
+      },
+      {
+       "url": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 4176
+      },
+      {
+       "url": "/_next/static/chunks/0840za11_k350.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 6888
+      },
+      {
+       "url": "/fonts/archivo.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 38648
+      },
+      {
+       "url": "/_next/static/chunks/24rj6k5deayd_.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 2073
+      },
+      {
+       "url": "/_next/static/chunks/2v5bhgcjp288g.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 47423
+      },
+      {
+       "url": "/_next/static/chunks/19c09gweyuw9f.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 72218
+      },
+      {
+       "url": "/?_rsc=iblg9cpdzzb9kG1V",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 183
+      },
+      {
+       "url": "/about?_rsc=iblg9cpdzzb9kG1V",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 256
+      },
+      {
+       "url": "/?_rsc=YwpocQ8iuxQvmx-Q",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 569
+      },
+      {
+       "url": "/about?_rsc=ssdyPeItgMpQ7Wp1",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 2816
+      }
+     ]
+    }
+   }
+  },
+  {
+   "app": "blood",
+   "run": 6,
+   "at": "2027-01-01T09:53:46.353Z",
+   "load": 19.26416015625,
+   "freeBefore": 11.426518145885735,
+   "pages": {
+    "/": {
+     "javascript": 0,
+     "wasm": 0,
+     "css": 4702,
+     "html": 1714,
+     "font": 58800,
+     "svg": 2846,
+     "other": 0,
+     "same": {
+      "gzip": 0,
+      "brotli": 0
+     },
+     "total": 68062,
+     "files": [
+      {
+       "url": "/",
+       "kind": "html",
+       "encoding": "gzip",
+       "sent": 1714
+      },
+      {
+       "url": "/assets/app.css?v=390b2481cffd",
+       "kind": "css",
+       "encoding": "br",
+       "sent": 4702
+      },
+      {
+       "url": "/shoes/switchback.svg",
+       "kind": "svg",
+       "encoding": "br",
+       "sent": 711
+      },
+      {
+       "url": "/shoes/paperboy.svg",
+       "kind": "svg",
+       "encoding": "br",
+       "sent": 708
+      },
+      {
+       "url": "/shoes/nightbus.svg",
+       "kind": "svg",
+       "encoding": "br",
+       "sent": 712
+      },
+      {
+       "url": "/shoes/lowtide.svg",
+       "kind": "svg",
+       "encoding": "br",
+       "sent": 715
+      },
+      {
+       "url": "/fonts/archivo-narrow.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 20152
+      },
+      {
+       "url": "/fonts/archivo.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 38648
+      }
+     ]
+    },
+    "/about": {
+     "javascript": 0,
+     "wasm": 0,
+     "css": 4702,
+     "html": 2102,
+     "font": 58800,
+     "svg": 0,
+     "other": 0,
+     "same": {
+      "gzip": 0,
+      "brotli": 0
+     },
+     "total": 65604,
+     "files": [
+      {
+       "url": "/about",
+       "kind": "html",
+       "encoding": "gzip",
+       "sent": 2102
+      },
+      {
+       "url": "/assets/app.css?v=390b2481cffd",
+       "kind": "css",
+       "encoding": "br",
+       "sent": 4702
+      },
+      {
+       "url": "/fonts/archivo-narrow.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 20152
+      },
+      {
+       "url": "/fonts/archivo.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 38648
+      }
+     ]
+    },
+    "/drops/switchback": {
+     "javascript": 14631,
+     "wasm": 70368,
+     "css": 4702,
+     "html": 2804,
+     "font": 58800,
+     "svg": 711,
+     "other": 0,
+     "same": {
+      "gzip": 85096,
+      "brotli": 72525
+     },
+     "total": 152016,
+     "files": [
+      {
+       "url": "/drops/switchback",
+       "kind": "html",
+       "encoding": "gzip",
+       "sent": 2804
+      },
+      {
+       "url": "/assets/app.css?v=390b2481cffd",
+       "kind": "css",
+       "encoding": "br",
+       "sent": 4702
+      },
+      {
+       "url": "/shoes/switchback.svg",
+       "kind": "svg",
+       "encoding": "br",
+       "sent": 711
+      },
+      {
+       "url": "/fonts/archivo-narrow.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 20152
+      },
+      {
+       "url": "/assets/wall.wasm?v=b89bb7d1b79c",
+       "kind": "wasm",
+       "encoding": "br",
+       "sent": 70368
+      },
+      {
+       "url": "/assets/blood-boot-prod.802fe8f1006e.js",
+       "kind": "javascript",
+       "encoding": "br",
+       "sent": 11896
+      },
+      {
+       "url": "/fonts/archivo.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 38648
+      },
+      {
+       "url": "/assets/blood-net.fbf1ab349b11.js",
+       "kind": "javascript",
+       "encoding": "br",
+       "sent": 2735
+      }
+     ]
+    }
+   }
+  },
+  {
+   "app": "blood",
+   "run": 7,
+   "at": "2027-01-01T09:53:52.065Z",
+   "load": 19.72900390625,
+   "freeBefore": 3.044412607449857,
+   "pages": {
+    "/": {
+     "javascript": 0,
+     "wasm": 0,
+     "css": 4702,
+     "html": 1714,
+     "font": 58800,
+     "svg": 2846,
+     "other": 0,
+     "same": {
+      "gzip": 0,
+      "brotli": 0
+     },
+     "total": 68062,
+     "files": [
+      {
+       "url": "/",
+       "kind": "html",
+       "encoding": "gzip",
+       "sent": 1714
+      },
+      {
+       "url": "/assets/app.css?v=390b2481cffd",
+       "kind": "css",
+       "encoding": "br",
+       "sent": 4702
+      },
+      {
+       "url": "/shoes/switchback.svg",
+       "kind": "svg",
+       "encoding": "br",
+       "sent": 711
+      },
+      {
+       "url": "/shoes/paperboy.svg",
+       "kind": "svg",
+       "encoding": "br",
+       "sent": 708
+      },
+      {
+       "url": "/shoes/nightbus.svg",
+       "kind": "svg",
+       "encoding": "br",
+       "sent": 712
+      },
+      {
+       "url": "/shoes/lowtide.svg",
+       "kind": "svg",
+       "encoding": "br",
+       "sent": 715
+      },
+      {
+       "url": "/fonts/archivo-narrow.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 20152
+      },
+      {
+       "url": "/fonts/archivo.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 38648
+      }
+     ]
+    },
+    "/about": {
+     "javascript": 0,
+     "wasm": 0,
+     "css": 4702,
+     "html": 2102,
+     "font": 58800,
+     "svg": 0,
+     "other": 0,
+     "same": {
+      "gzip": 0,
+      "brotli": 0
+     },
+     "total": 65604,
+     "files": [
+      {
+       "url": "/about",
+       "kind": "html",
+       "encoding": "gzip",
+       "sent": 2102
+      },
+      {
+       "url": "/assets/app.css?v=390b2481cffd",
+       "kind": "css",
+       "encoding": "br",
+       "sent": 4702
+      },
+      {
+       "url": "/fonts/archivo-narrow.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 20152
+      },
+      {
+       "url": "/fonts/archivo.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 38648
+      }
+     ]
+    },
+    "/drops/switchback": {
+     "javascript": 14631,
+     "wasm": 70368,
+     "css": 4702,
+     "html": 2804,
+     "font": 58800,
+     "svg": 711,
+     "other": 0,
+     "same": {
+      "gzip": 85096,
+      "brotli": 72525
+     },
+     "total": 152016,
+     "files": [
+      {
+       "url": "/drops/switchback",
+       "kind": "html",
+       "encoding": "gzip",
+       "sent": 2804
+      },
+      {
+       "url": "/assets/app.css?v=390b2481cffd",
+       "kind": "css",
+       "encoding": "br",
+       "sent": 4702
+      },
+      {
+       "url": "/shoes/switchback.svg",
+       "kind": "svg",
+       "encoding": "br",
+       "sent": 711
+      },
+      {
+       "url": "/fonts/archivo-narrow.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 20152
+      },
+      {
+       "url": "/assets/wall.wasm?v=b89bb7d1b79c",
+       "kind": "wasm",
+       "encoding": "br",
+       "sent": 70368
+      },
+      {
+       "url": "/assets/blood-boot-prod.802fe8f1006e.js",
+       "kind": "javascript",
+       "encoding": "br",
+       "sent": 11896
+      },
+      {
+       "url": "/fonts/archivo.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 38648
+      },
+      {
+       "url": "/assets/blood-net.fbf1ab349b11.js",
+       "kind": "javascript",
+       "encoding": "br",
+       "sent": 2735
+      }
+     ]
+    }
+   }
+  },
+  {
+   "app": "next",
+   "run": 7,
+   "at": "2027-01-01T09:53:58.821Z",
+   "load": 21.11181640625,
+   "freeBefore": 0.10695187165775401,
+   "pages": {
+    "/": {
+     "javascript": 140389,
+     "wasm": 0,
+     "css": 4652,
+     "html": 4586,
+     "font": 58800,
+     "svg": 2916,
+     "other": 6475,
+     "same": {
+      "gzip": 140211,
+      "brotli": 119690
+     },
+     "total": 217818,
+     "files": [
+      {
+       "url": "/",
+       "kind": "html",
+       "encoding": "gzip",
+       "sent": 4586
+      },
+      {
+       "url": "/_next/static/chunks/2g97ymxyafms-.css",
+       "kind": "css",
+       "encoding": "gzip",
+       "sent": 4652
+      },
+      {
+       "url": "/shoes/switchback.svg",
+       "kind": "svg",
+       "encoding": "gzip",
+       "sent": 729
+      },
+      {
+       "url": "/fonts/archivo-narrow.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 20152
+      },
+      {
+       "url": "/shoes/paperboy.svg",
+       "kind": "svg",
+       "encoding": "gzip",
+       "sent": 726
+      },
+      {
+       "url": "/shoes/nightbus.svg",
+       "kind": "svg",
+       "encoding": "gzip",
+       "sent": 730
+      },
+      {
+       "url": "/shoes/lowtide.svg",
+       "kind": "svg",
+       "encoding": "gzip",
+       "sent": 731
+      },
+      {
+       "url": "/_next/static/chunks/0sgc9pjj5lste.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 1983
       },
       {
        "url": "/_next/static/chunks/2m_ypaup2_lv5.js",
@@ -5006,6 +3636,260 @@
        "sent": 72218
       },
       {
+       "url": "/fonts/archivo.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 38648
+      },
+      {
+       "url": "/about?_rsc=5CB68i4pnAekjehf",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 256
+      },
+      {
+       "url": "/drops/switchback?_rsc=5CB68i4pnAekjehf",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 227
+      },
+      {
+       "url": "/drops/paperboy?_rsc=5CB68i4pnAekjehf",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 226
+      },
+      {
+       "url": "/drops/nightbus?_rsc=5CB68i4pnAekjehf",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 226
+      },
+      {
+       "url": "/drops/lowtide?_rsc=5CB68i4pnAekjehf",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 225
+      },
+      {
+       "url": "/about?_rsc=hzcUC6YqarYE9pKE",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 2816
+      },
+      {
+       "url": "/drops/switchback?_rsc=tXyZJ52UQVBCVsD3",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 630
+      },
+      {
+       "url": "/drops/paperboy?_rsc=tXyZJ52UQVBCVsD3",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 623
+      },
+      {
+       "url": "/drops/nightbus?_rsc=tXyZJ52UQVBCVsD3",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 624
+      },
+      {
+       "url": "/drops/lowtide?_rsc=tXyZJ52UQVBCVsD3",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 622
+      }
+     ]
+    },
+    "/about": {
+     "javascript": 140389,
+     "wasm": 0,
+     "css": 4652,
+     "html": 4400,
+     "font": 58800,
+     "svg": 0,
+     "other": 3823,
+     "same": {
+      "gzip": 140211,
+      "brotli": 119690
+     },
+     "total": 212064,
+     "files": [
+      {
+       "url": "/about",
+       "kind": "html",
+       "encoding": "gzip",
+       "sent": 4400
+      },
+      {
+       "url": "/_next/static/chunks/2g97ymxyafms-.css",
+       "kind": "css",
+       "encoding": "gzip",
+       "sent": 4652
+      },
+      {
+       "url": "/fonts/archivo-narrow.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 20152
+      },
+      {
+       "url": "/_next/static/chunks/0sgc9pjj5lste.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 1983
+      },
+      {
+       "url": "/_next/static/chunks/2m_ypaup2_lv5.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 7701
+      },
+      {
+       "url": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 4176
+      },
+      {
+       "url": "/_next/static/chunks/0840za11_k350.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 6888
+      },
+      {
+       "url": "/fonts/archivo.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 38648
+      },
+      {
+       "url": "/_next/static/chunks/2v5bhgcjp288g.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 47423
+      },
+      {
+       "url": "/_next/static/chunks/19c09gweyuw9f.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 72218
+      },
+      {
+       "url": "/?_rsc=Sdev7PUlRw12F58X",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 183
+      },
+      {
+       "url": "/about?_rsc=Sdev7PUlRw12F58X",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 256
+      },
+      {
+       "url": "/?_rsc=yMFZbW3py_RmPDJX",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 568
+      },
+      {
+       "url": "/about?_rsc=-PmfjtzM0R4ONS4g",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 2816
+      }
+     ]
+    },
+    "/drops/switchback": {
+     "javascript": 142462,
+     "wasm": 0,
+     "css": 4652,
+     "html": 5845,
+     "font": 58800,
+     "svg": 729,
+     "other": 3824,
+     "same": {
+      "gzip": 142267,
+      "brotli": 121505
+     },
+     "total": 216312,
+     "files": [
+      {
+       "url": "/drops/switchback",
+       "kind": "html",
+       "encoding": "gzip",
+       "sent": 5845
+      },
+      {
+       "url": "/_next/static/chunks/2g97ymxyafms-.css",
+       "kind": "css",
+       "encoding": "gzip",
+       "sent": 4652
+      },
+      {
+       "url": "/shoes/switchback.svg",
+       "kind": "svg",
+       "encoding": "gzip",
+       "sent": 729
+      },
+      {
+       "url": "/fonts/archivo-narrow.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 20152
+      },
+      {
+       "url": "/_next/static/chunks/0sgc9pjj5lste.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 1983
+      },
+      {
+       "url": "/_next/static/chunks/2m_ypaup2_lv5.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 7701
+      },
+      {
+       "url": "/_next/static/chunks/24rj6k5deayd_.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 2073
+      },
+      {
+       "url": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 4176
+      },
+      {
+       "url": "/_next/static/chunks/0840za11_k350.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 6888
+      },
+      {
+       "url": "/_next/static/chunks/2v5bhgcjp288g.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 47423
+      },
+      {
+       "url": "/_next/static/chunks/19c09gweyuw9f.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 72218
+      },
+      {
+       "url": "/fonts/archivo.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 38648
+      },
+      {
        "url": "/?_rsc=iblg9cpdzzb9kG1V",
        "kind": "other",
        "encoding": "gzip",
@@ -5015,19 +3899,19 @@
        "url": "/about?_rsc=iblg9cpdzzb9kG1V",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 252
+       "sent": 256
       },
       {
        "url": "/?_rsc=YwpocQ8iuxQvmx-Q",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 568
+       "sent": 569
       },
       {
        "url": "/about?_rsc=ssdyPeItgMpQ7Wp1",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 1784
+       "sent": 2816
       }
      ]
     }
@@ -5035,36 +3919,36 @@
   },
   {
    "app": "next",
-   "run": 10,
-   "at": "2027-01-01T08:31:41.783Z",
-   "load": 31.32177734375,
-   "freeBefore": 0.07135212272565108,
+   "run": 8,
+   "at": "2027-01-01T09:54:07.930Z",
+   "load": 21.19970703125,
+   "freeBefore": 3.184257602862254,
    "pages": {
     "/": {
      "javascript": 140389,
      "wasm": 0,
-     "css": 4496,
-     "html": 4145,
+     "css": 4652,
+     "html": 4586,
      "font": 58800,
      "svg": 2916,
-     "other": 5432,
+     "other": 6476,
      "same": {
       "gzip": 140211,
       "brotli": 119690
      },
-     "total": 216178,
+     "total": 217819,
      "files": [
       {
        "url": "/",
        "kind": "html",
        "encoding": "gzip",
-       "sent": 4145
+       "sent": 4586
       },
       {
-       "url": "/_next/static/chunks/1iflskpy_k8zm.css",
+       "url": "/_next/static/chunks/2g97ymxyafms-.css",
        "kind": "css",
        "encoding": "gzip",
-       "sent": 4496
+       "sent": 4652
       },
       {
        "url": "/shoes/switchback.svg",
@@ -5115,16 +3999,16 @@
        "sent": 4176
       },
       {
-       "url": "/fonts/archivo.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 38648
-      },
-      {
        "url": "/_next/static/chunks/0840za11_k350.js",
        "kind": "javascript",
        "encoding": "gzip",
        "sent": 6888
+      },
+      {
+       "url": "/fonts/archivo.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 38648
       },
       {
        "url": "/_next/static/chunks/2v5bhgcjp288g.js",
@@ -5142,7 +4026,7 @@
        "url": "/about?_rsc=5CB68i4pnAekjehf",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 252
+       "sent": 256
       },
       {
        "url": "/drops/switchback?_rsc=5CB68i4pnAekjehf",
@@ -5160,71 +4044,71 @@
        "url": "/drops/nightbus?_rsc=5CB68i4pnAekjehf",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 227
+       "sent": 226
       },
       {
        "url": "/drops/lowtide?_rsc=5CB68i4pnAekjehf",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 224
+       "sent": 225
       },
       {
        "url": "/about?_rsc=hzcUC6YqarYE9pKE",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 1784
+       "sent": 2816
       },
       {
        "url": "/drops/switchback?_rsc=tXyZJ52UQVBCVsD3",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 626
+       "sent": 627
       },
       {
        "url": "/drops/paperboy?_rsc=tXyZJ52UQVBCVsD3",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 621
+       "sent": 624
       },
       {
        "url": "/drops/nightbus?_rsc=tXyZJ52UQVBCVsD3",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 623
+       "sent": 625
       },
       {
        "url": "/drops/lowtide?_rsc=tXyZJ52UQVBCVsD3",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 622
+       "sent": 624
       }
      ]
     },
     "/about": {
      "javascript": 140389,
      "wasm": 0,
-     "css": 4496,
-     "html": 2874,
+     "css": 4652,
+     "html": 4400,
      "font": 58800,
      "svg": 0,
-     "other": 2787,
+     "other": 3823,
      "same": {
       "gzip": 140211,
       "brotli": 119690
      },
-     "total": 209346,
+     "total": 212064,
      "files": [
       {
        "url": "/about",
        "kind": "html",
        "encoding": "gzip",
-       "sent": 2874
+       "sent": 4400
       },
       {
-       "url": "/_next/static/chunks/1iflskpy_k8zm.css",
+       "url": "/_next/static/chunks/2g97ymxyafms-.css",
        "kind": "css",
        "encoding": "gzip",
-       "sent": 4496
+       "sent": 4652
       },
       {
        "url": "/fonts/archivo-narrow.woff2",
@@ -5251,10 +4135,10 @@
        "sent": 7701
       },
       {
-       "url": "/_next/static/chunks/2v5bhgcjp288g.js",
+       "url": "/_next/static/chunks/0840za11_k350.js",
        "kind": "javascript",
        "encoding": "gzip",
-       "sent": 47423
+       "sent": 6888
       },
       {
        "url": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
@@ -5263,10 +4147,10 @@
        "sent": 4176
       },
       {
-       "url": "/_next/static/chunks/0840za11_k350.js",
+       "url": "/_next/static/chunks/2v5bhgcjp288g.js",
        "kind": "javascript",
        "encoding": "gzip",
-       "sent": 6888
+       "sent": 47423
       },
       {
        "url": "/_next/static/chunks/19c09gweyuw9f.js",
@@ -5284,7 +4168,7 @@
        "url": "/about?_rsc=Sdev7PUlRw12F58X",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 252
+       "sent": 256
       },
       {
        "url": "/?_rsc=yMFZbW3py_RmPDJX",
@@ -5296,29 +4180,29 @@
        "url": "/about?_rsc=-PmfjtzM0R4ONS4g",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 1784
+       "sent": 2816
       }
      ]
     },
     "/drops/switchback": {
-     "javascript": 142457,
+     "javascript": 142462,
      "wasm": 0,
-     "css": 4496,
-     "html": 4485,
+     "css": 4652,
+     "html": 5845,
      "font": 58800,
      "svg": 729,
-     "other": 2787,
+     "other": 3824,
      "same": {
-      "gzip": 142262,
-      "brotli": 121503
+      "gzip": 142267,
+      "brotli": 121505
      },
-     "total": 213754,
+     "total": 216312,
      "files": [
       {
        "url": "/drops/switchback",
        "kind": "html",
        "encoding": "gzip",
-       "sent": 4485
+       "sent": 5845
       },
       {
        "url": "/shoes/switchback.svg",
@@ -5327,10 +4211,10 @@
        "sent": 729
       },
       {
-       "url": "/_next/static/chunks/1iflskpy_k8zm.css",
+       "url": "/_next/static/chunks/2g97ymxyafms-.css",
        "kind": "css",
        "encoding": "gzip",
-       "sent": 4496
+       "sent": 4652
       },
       {
        "url": "/fonts/archivo-narrow.woff2",
@@ -5339,22 +4223,10 @@
        "sent": 20152
       },
       {
-       "url": "/fonts/archivo.woff2",
-       "kind": "font",
-       "encoding": "none",
-       "sent": 38648
-      },
-      {
        "url": "/_next/static/chunks/0sgc9pjj5lste.js",
        "kind": "javascript",
        "encoding": "gzip",
        "sent": 1983
-      },
-      {
-       "url": "/_next/static/chunks/3oh5g5285e2cp.js",
-       "kind": "javascript",
-       "encoding": "gzip",
-       "sent": 2068
       },
       {
        "url": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
@@ -5375,10 +4247,22 @@
        "sent": 6888
       },
       {
+       "url": "/_next/static/chunks/24rj6k5deayd_.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 2073
+      },
+      {
        "url": "/_next/static/chunks/2v5bhgcjp288g.js",
        "kind": "javascript",
        "encoding": "gzip",
        "sent": 47423
+      },
+      {
+       "url": "/fonts/archivo.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 38648
       },
       {
        "url": "/_next/static/chunks/19c09gweyuw9f.js",
@@ -5396,19 +4280,19 @@
        "url": "/about?_rsc=iblg9cpdzzb9kG1V",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 252
+       "sent": 256
       },
       {
        "url": "/?_rsc=YwpocQ8iuxQvmx-Q",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 568
+       "sent": 569
       },
       {
        "url": "/about?_rsc=ssdyPeItgMpQ7Wp1",
        "kind": "other",
        "encoding": "gzip",
-       "sent": 1784
+       "sent": 2816
       }
      ]
     }
@@ -5416,16 +4300,16 @@
   },
   {
    "app": "blood",
-   "run": 10,
-   "at": "2027-01-01T08:31:52.791Z",
-   "load": 32.6298828125,
-   "freeBefore": 0,
+   "run": 8,
+   "at": "2027-01-01T09:54:17.651Z",
+   "load": 22.6005859375,
+   "freeBefore": 0.5708169818052087,
    "pages": {
     "/": {
      "javascript": 0,
      "wasm": 0,
-     "css": 4554,
-     "html": 1512,
+     "css": 4702,
+     "html": 1714,
      "font": 58800,
      "svg": 2846,
      "other": 0,
@@ -5433,19 +4317,19 @@
       "gzip": 0,
       "brotli": 0
      },
-     "total": 67712,
+     "total": 68062,
      "files": [
       {
        "url": "/",
        "kind": "html",
        "encoding": "gzip",
-       "sent": 1512
+       "sent": 1714
       },
       {
-       "url": "/assets/app.css?v=a065c6a2fe87",
+       "url": "/assets/app.css?v=390b2481cffd",
        "kind": "css",
        "encoding": "br",
-       "sent": 4554
+       "sent": 4702
       },
       {
        "url": "/shoes/switchback.svg",
@@ -5488,8 +4372,8 @@
     "/about": {
      "javascript": 0,
      "wasm": 0,
-     "css": 4554,
-     "html": 1250,
+     "css": 4702,
+     "html": 2102,
      "font": 58800,
      "svg": 0,
      "other": 0,
@@ -5497,19 +4381,19 @@
       "gzip": 0,
       "brotli": 0
      },
-     "total": 64604,
+     "total": 65604,
      "files": [
       {
        "url": "/about",
        "kind": "html",
        "encoding": "gzip",
-       "sent": 1250
+       "sent": 2102
       },
       {
-       "url": "/assets/app.css?v=a065c6a2fe87",
+       "url": "/assets/app.css?v=390b2481cffd",
        "kind": "css",
        "encoding": "br",
-       "sent": 4554
+       "sent": 4702
       },
       {
        "url": "/fonts/archivo-narrow.woff2",
@@ -5527,29 +4411,29 @@
     },
     "/drops/switchback": {
      "javascript": 14631,
-     "wasm": 70269,
-     "css": 4554,
-     "html": 2184,
+     "wasm": 70368,
+     "css": 4702,
+     "html": 2804,
      "font": 58800,
      "svg": 711,
      "other": 0,
      "same": {
-      "gzip": 84988,
-      "brotli": 72395
+      "gzip": 85096,
+      "brotli": 72525
      },
-     "total": 151149,
+     "total": 152016,
      "files": [
       {
        "url": "/drops/switchback",
        "kind": "html",
        "encoding": "gzip",
-       "sent": 2184
+       "sent": 2804
       },
       {
-       "url": "/assets/app.css?v=a065c6a2fe87",
+       "url": "/assets/app.css?v=390b2481cffd",
        "kind": "css",
        "encoding": "br",
-       "sent": 4554
+       "sent": 4702
       },
       {
        "url": "/shoes/switchback.svg",
@@ -5564,10 +4448,1126 @@
        "sent": 20152
       },
       {
-       "url": "/assets/wall.wasm?v=9aa942dd9135",
+       "url": "/assets/wall.wasm?v=b89bb7d1b79c",
        "kind": "wasm",
        "encoding": "br",
-       "sent": 70269
+       "sent": 70368
+      },
+      {
+       "url": "/assets/blood-boot-prod.802fe8f1006e.js",
+       "kind": "javascript",
+       "encoding": "br",
+       "sent": 11896
+      },
+      {
+       "url": "/fonts/archivo.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 38648
+      },
+      {
+       "url": "/assets/blood-net.fbf1ab349b11.js",
+       "kind": "javascript",
+       "encoding": "br",
+       "sent": 2735
+      }
+     ]
+    }
+   }
+  },
+  {
+   "app": "blood",
+   "run": 9,
+   "at": "2027-01-01T09:54:23.612Z",
+   "load": 23.19287109375,
+   "freeBefore": 0.32119914346895073,
+   "pages": {
+    "/": {
+     "javascript": 0,
+     "wasm": 0,
+     "css": 4702,
+     "html": 1714,
+     "font": 58800,
+     "svg": 2846,
+     "other": 0,
+     "same": {
+      "gzip": 0,
+      "brotli": 0
+     },
+     "total": 68062,
+     "files": [
+      {
+       "url": "/",
+       "kind": "html",
+       "encoding": "gzip",
+       "sent": 1714
+      },
+      {
+       "url": "/assets/app.css?v=390b2481cffd",
+       "kind": "css",
+       "encoding": "br",
+       "sent": 4702
+      },
+      {
+       "url": "/shoes/switchback.svg",
+       "kind": "svg",
+       "encoding": "br",
+       "sent": 711
+      },
+      {
+       "url": "/shoes/paperboy.svg",
+       "kind": "svg",
+       "encoding": "br",
+       "sent": 708
+      },
+      {
+       "url": "/shoes/nightbus.svg",
+       "kind": "svg",
+       "encoding": "br",
+       "sent": 712
+      },
+      {
+       "url": "/fonts/archivo-narrow.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 20152
+      },
+      {
+       "url": "/shoes/lowtide.svg",
+       "kind": "svg",
+       "encoding": "br",
+       "sent": 715
+      },
+      {
+       "url": "/fonts/archivo.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 38648
+      }
+     ]
+    },
+    "/about": {
+     "javascript": 0,
+     "wasm": 0,
+     "css": 4702,
+     "html": 2102,
+     "font": 58800,
+     "svg": 0,
+     "other": 0,
+     "same": {
+      "gzip": 0,
+      "brotli": 0
+     },
+     "total": 65604,
+     "files": [
+      {
+       "url": "/about",
+       "kind": "html",
+       "encoding": "gzip",
+       "sent": 2102
+      },
+      {
+       "url": "/assets/app.css?v=390b2481cffd",
+       "kind": "css",
+       "encoding": "br",
+       "sent": 4702
+      },
+      {
+       "url": "/fonts/archivo-narrow.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 20152
+      },
+      {
+       "url": "/fonts/archivo.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 38648
+      }
+     ]
+    },
+    "/drops/switchback": {
+     "javascript": 14631,
+     "wasm": 70368,
+     "css": 4702,
+     "html": 2804,
+     "font": 58800,
+     "svg": 711,
+     "other": 0,
+     "same": {
+      "gzip": 85096,
+      "brotli": 72525
+     },
+     "total": 152016,
+     "files": [
+      {
+       "url": "/drops/switchback",
+       "kind": "html",
+       "encoding": "gzip",
+       "sent": 2804
+      },
+      {
+       "url": "/assets/app.css?v=390b2481cffd",
+       "kind": "css",
+       "encoding": "br",
+       "sent": 4702
+      },
+      {
+       "url": "/assets/wall.wasm?v=b89bb7d1b79c",
+       "kind": "wasm",
+       "encoding": "br",
+       "sent": 70368
+      },
+      {
+       "url": "/shoes/switchback.svg",
+       "kind": "svg",
+       "encoding": "br",
+       "sent": 711
+      },
+      {
+       "url": "/fonts/archivo-narrow.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 20152
+      },
+      {
+       "url": "/assets/blood-boot-prod.802fe8f1006e.js",
+       "kind": "javascript",
+       "encoding": "br",
+       "sent": 11896
+      },
+      {
+       "url": "/fonts/archivo.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 38648
+      },
+      {
+       "url": "/assets/blood-net.fbf1ab349b11.js",
+       "kind": "javascript",
+       "encoding": "br",
+       "sent": 2735
+      }
+     ]
+    }
+   }
+  },
+  {
+   "app": "next",
+   "run": 9,
+   "at": "2027-01-01T09:54:29.274Z",
+   "load": 23.01708984375,
+   "freeBefore": 1.4684813753581663,
+   "pages": {
+    "/": {
+     "javascript": 140389,
+     "wasm": 0,
+     "css": 4652,
+     "html": 4586,
+     "font": 58800,
+     "svg": 2916,
+     "other": 6471,
+     "same": {
+      "gzip": 140211,
+      "brotli": 119690
+     },
+     "total": 217814,
+     "files": [
+      {
+       "url": "/",
+       "kind": "html",
+       "encoding": "gzip",
+       "sent": 4586
+      },
+      {
+       "url": "/fonts/archivo-narrow.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 20152
+      },
+      {
+       "url": "/_next/static/chunks/2g97ymxyafms-.css",
+       "kind": "css",
+       "encoding": "gzip",
+       "sent": 4652
+      },
+      {
+       "url": "/shoes/switchback.svg",
+       "kind": "svg",
+       "encoding": "gzip",
+       "sent": 729
+      },
+      {
+       "url": "/shoes/paperboy.svg",
+       "kind": "svg",
+       "encoding": "gzip",
+       "sent": 726
+      },
+      {
+       "url": "/shoes/nightbus.svg",
+       "kind": "svg",
+       "encoding": "gzip",
+       "sent": 730
+      },
+      {
+       "url": "/shoes/lowtide.svg",
+       "kind": "svg",
+       "encoding": "gzip",
+       "sent": 731
+      },
+      {
+       "url": "/_next/static/chunks/0sgc9pjj5lste.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 1983
+      },
+      {
+       "url": "/_next/static/chunks/2m_ypaup2_lv5.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 7701
+      },
+      {
+       "url": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 4176
+      },
+      {
+       "url": "/_next/static/chunks/0840za11_k350.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 6888
+      },
+      {
+       "url": "/fonts/archivo.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 38648
+      },
+      {
+       "url": "/_next/static/chunks/2v5bhgcjp288g.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 47423
+      },
+      {
+       "url": "/_next/static/chunks/19c09gweyuw9f.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 72218
+      },
+      {
+       "url": "/about?_rsc=5CB68i4pnAekjehf",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 256
+      },
+      {
+       "url": "/drops/switchback?_rsc=5CB68i4pnAekjehf",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 227
+      },
+      {
+       "url": "/drops/paperboy?_rsc=5CB68i4pnAekjehf",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 226
+      },
+      {
+       "url": "/drops/nightbus?_rsc=5CB68i4pnAekjehf",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 226
+      },
+      {
+       "url": "/drops/lowtide?_rsc=5CB68i4pnAekjehf",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 225
+      },
+      {
+       "url": "/about?_rsc=hzcUC6YqarYE9pKE",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 2816
+      },
+      {
+       "url": "/drops/switchback?_rsc=tXyZJ52UQVBCVsD3",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 625
+      },
+      {
+       "url": "/drops/paperboy?_rsc=tXyZJ52UQVBCVsD3",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 625
+      },
+      {
+       "url": "/drops/nightbus?_rsc=tXyZJ52UQVBCVsD3",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 622
+      },
+      {
+       "url": "/drops/lowtide?_rsc=tXyZJ52UQVBCVsD3",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 623
+      }
+     ]
+    },
+    "/about": {
+     "javascript": 140389,
+     "wasm": 0,
+     "css": 4652,
+     "html": 4400,
+     "font": 58800,
+     "svg": 0,
+     "other": 3825,
+     "same": {
+      "gzip": 140211,
+      "brotli": 119690
+     },
+     "total": 212066,
+     "files": [
+      {
+       "url": "/about",
+       "kind": "html",
+       "encoding": "gzip",
+       "sent": 4400
+      },
+      {
+       "url": "/_next/static/chunks/2g97ymxyafms-.css",
+       "kind": "css",
+       "encoding": "gzip",
+       "sent": 4652
+      },
+      {
+       "url": "/fonts/archivo-narrow.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 20152
+      },
+      {
+       "url": "/_next/static/chunks/0sgc9pjj5lste.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 1983
+      },
+      {
+       "url": "/_next/static/chunks/2m_ypaup2_lv5.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 7701
+      },
+      {
+       "url": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 4176
+      },
+      {
+       "url": "/_next/static/chunks/0840za11_k350.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 6888
+      },
+      {
+       "url": "/_next/static/chunks/2v5bhgcjp288g.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 47423
+      },
+      {
+       "url": "/fonts/archivo.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 38648
+      },
+      {
+       "url": "/_next/static/chunks/19c09gweyuw9f.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 72218
+      },
+      {
+       "url": "/?_rsc=Sdev7PUlRw12F58X",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 183
+      },
+      {
+       "url": "/about?_rsc=Sdev7PUlRw12F58X",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 256
+      },
+      {
+       "url": "/?_rsc=yMFZbW3py_RmPDJX",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 570
+      },
+      {
+       "url": "/about?_rsc=-PmfjtzM0R4ONS4g",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 2816
+      }
+     ]
+    },
+    "/drops/switchback": {
+     "javascript": 142462,
+     "wasm": 0,
+     "css": 4652,
+     "html": 5845,
+     "font": 58800,
+     "svg": 729,
+     "other": 3825,
+     "same": {
+      "gzip": 142267,
+      "brotli": 121505
+     },
+     "total": 216313,
+     "files": [
+      {
+       "url": "/drops/switchback",
+       "kind": "html",
+       "encoding": "gzip",
+       "sent": 5845
+      },
+      {
+       "url": "/_next/static/chunks/2g97ymxyafms-.css",
+       "kind": "css",
+       "encoding": "gzip",
+       "sent": 4652
+      },
+      {
+       "url": "/fonts/archivo-narrow.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 20152
+      },
+      {
+       "url": "/shoes/switchback.svg",
+       "kind": "svg",
+       "encoding": "gzip",
+       "sent": 729
+      },
+      {
+       "url": "/_next/static/chunks/0sgc9pjj5lste.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 1983
+      },
+      {
+       "url": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 4176
+      },
+      {
+       "url": "/_next/static/chunks/2m_ypaup2_lv5.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 7701
+      },
+      {
+       "url": "/_next/static/chunks/24rj6k5deayd_.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 2073
+      },
+      {
+       "url": "/_next/static/chunks/0840za11_k350.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 6888
+      },
+      {
+       "url": "/_next/static/chunks/2v5bhgcjp288g.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 47423
+      },
+      {
+       "url": "/fonts/archivo.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 38648
+      },
+      {
+       "url": "/_next/static/chunks/19c09gweyuw9f.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 72218
+      },
+      {
+       "url": "/?_rsc=iblg9cpdzzb9kG1V",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 183
+      },
+      {
+       "url": "/about?_rsc=iblg9cpdzzb9kG1V",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 256
+      },
+      {
+       "url": "/?_rsc=YwpocQ8iuxQvmx-Q",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 570
+      },
+      {
+       "url": "/about?_rsc=ssdyPeItgMpQ7Wp1",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 2816
+      }
+     ]
+    }
+   }
+  },
+  {
+   "app": "next",
+   "run": 10,
+   "at": "2027-01-01T09:54:38.000Z",
+   "load": 22.19091796875,
+   "freeBefore": 12.670495333811918,
+   "pages": {
+    "/": {
+     "javascript": 140389,
+     "wasm": 0,
+     "css": 4652,
+     "html": 4586,
+     "font": 58800,
+     "svg": 2916,
+     "other": 6472,
+     "same": {
+      "gzip": 140211,
+      "brotli": 119690
+     },
+     "total": 217815,
+     "files": [
+      {
+       "url": "/",
+       "kind": "html",
+       "encoding": "gzip",
+       "sent": 4586
+      },
+      {
+       "url": "/shoes/switchback.svg",
+       "kind": "svg",
+       "encoding": "gzip",
+       "sent": 729
+      },
+      {
+       "url": "/shoes/paperboy.svg",
+       "kind": "svg",
+       "encoding": "gzip",
+       "sent": 726
+      },
+      {
+       "url": "/_next/static/chunks/2g97ymxyafms-.css",
+       "kind": "css",
+       "encoding": "gzip",
+       "sent": 4652
+      },
+      {
+       "url": "/shoes/nightbus.svg",
+       "kind": "svg",
+       "encoding": "gzip",
+       "sent": 730
+      },
+      {
+       "url": "/fonts/archivo-narrow.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 20152
+      },
+      {
+       "url": "/shoes/lowtide.svg",
+       "kind": "svg",
+       "encoding": "gzip",
+       "sent": 731
+      },
+      {
+       "url": "/_next/static/chunks/0sgc9pjj5lste.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 1983
+      },
+      {
+       "url": "/_next/static/chunks/2m_ypaup2_lv5.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 7701
+      },
+      {
+       "url": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 4176
+      },
+      {
+       "url": "/_next/static/chunks/0840za11_k350.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 6888
+      },
+      {
+       "url": "/_next/static/chunks/2v5bhgcjp288g.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 47423
+      },
+      {
+       "url": "/_next/static/chunks/19c09gweyuw9f.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 72218
+      },
+      {
+       "url": "/fonts/archivo.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 38648
+      },
+      {
+       "url": "/about?_rsc=5CB68i4pnAekjehf",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 256
+      },
+      {
+       "url": "/drops/switchback?_rsc=5CB68i4pnAekjehf",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 227
+      },
+      {
+       "url": "/drops/paperboy?_rsc=5CB68i4pnAekjehf",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 226
+      },
+      {
+       "url": "/drops/nightbus?_rsc=5CB68i4pnAekjehf",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 226
+      },
+      {
+       "url": "/drops/lowtide?_rsc=5CB68i4pnAekjehf",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 225
+      },
+      {
+       "url": "/about?_rsc=hzcUC6YqarYE9pKE",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 2816
+      },
+      {
+       "url": "/drops/switchback?_rsc=tXyZJ52UQVBCVsD3",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 625
+      },
+      {
+       "url": "/drops/paperboy?_rsc=tXyZJ52UQVBCVsD3",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 623
+      },
+      {
+       "url": "/drops/nightbus?_rsc=tXyZJ52UQVBCVsD3",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 626
+      },
+      {
+       "url": "/drops/lowtide?_rsc=tXyZJ52UQVBCVsD3",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 622
+      }
+     ]
+    },
+    "/about": {
+     "javascript": 140389,
+     "wasm": 0,
+     "css": 4652,
+     "html": 4400,
+     "font": 58800,
+     "svg": 0,
+     "other": 3824,
+     "same": {
+      "gzip": 140211,
+      "brotli": 119690
+     },
+     "total": 212065,
+     "files": [
+      {
+       "url": "/about",
+       "kind": "html",
+       "encoding": "gzip",
+       "sent": 4400
+      },
+      {
+       "url": "/_next/static/chunks/2g97ymxyafms-.css",
+       "kind": "css",
+       "encoding": "gzip",
+       "sent": 4652
+      },
+      {
+       "url": "/fonts/archivo-narrow.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 20152
+      },
+      {
+       "url": "/fonts/archivo.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 38648
+      },
+      {
+       "url": "/_next/static/chunks/0sgc9pjj5lste.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 1983
+      },
+      {
+       "url": "/_next/static/chunks/2m_ypaup2_lv5.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 7701
+      },
+      {
+       "url": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 4176
+      },
+      {
+       "url": "/_next/static/chunks/0840za11_k350.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 6888
+      },
+      {
+       "url": "/_next/static/chunks/2v5bhgcjp288g.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 47423
+      },
+      {
+       "url": "/_next/static/chunks/19c09gweyuw9f.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 72218
+      },
+      {
+       "url": "/?_rsc=Sdev7PUlRw12F58X",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 183
+      },
+      {
+       "url": "/about?_rsc=Sdev7PUlRw12F58X",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 256
+      },
+      {
+       "url": "/?_rsc=yMFZbW3py_RmPDJX",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 569
+      },
+      {
+       "url": "/about?_rsc=-PmfjtzM0R4ONS4g",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 2816
+      }
+     ]
+    },
+    "/drops/switchback": {
+     "javascript": 142462,
+     "wasm": 0,
+     "css": 4652,
+     "html": 5845,
+     "font": 58800,
+     "svg": 729,
+     "other": 3824,
+     "same": {
+      "gzip": 142267,
+      "brotli": 121505
+     },
+     "total": 216312,
+     "files": [
+      {
+       "url": "/drops/switchback",
+       "kind": "html",
+       "encoding": "gzip",
+       "sent": 5845
+      },
+      {
+       "url": "/shoes/switchback.svg",
+       "kind": "svg",
+       "encoding": "gzip",
+       "sent": 729
+      },
+      {
+       "url": "/_next/static/chunks/2g97ymxyafms-.css",
+       "kind": "css",
+       "encoding": "gzip",
+       "sent": 4652
+      },
+      {
+       "url": "/fonts/archivo-narrow.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 20152
+      },
+      {
+       "url": "/_next/static/chunks/0sgc9pjj5lste.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 1983
+      },
+      {
+       "url": "/_next/static/chunks/2m_ypaup2_lv5.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 7701
+      },
+      {
+       "url": "/_next/static/chunks/24rj6k5deayd_.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 2073
+      },
+      {
+       "url": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 4176
+      },
+      {
+       "url": "/_next/static/chunks/0840za11_k350.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 6888
+      },
+      {
+       "url": "/_next/static/chunks/2v5bhgcjp288g.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 47423
+      },
+      {
+       "url": "/_next/static/chunks/19c09gweyuw9f.js",
+       "kind": "javascript",
+       "encoding": "gzip",
+       "sent": 72218
+      },
+      {
+       "url": "/fonts/archivo.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 38648
+      },
+      {
+       "url": "/?_rsc=iblg9cpdzzb9kG1V",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 183
+      },
+      {
+       "url": "/about?_rsc=iblg9cpdzzb9kG1V",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 256
+      },
+      {
+       "url": "/?_rsc=YwpocQ8iuxQvmx-Q",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 569
+      },
+      {
+       "url": "/about?_rsc=ssdyPeItgMpQ7Wp1",
+       "kind": "other",
+       "encoding": "gzip",
+       "sent": 2816
+      }
+     ]
+    }
+   }
+  },
+  {
+   "app": "blood",
+   "run": 10,
+   "at": "2027-01-01T09:54:46.567Z",
+   "load": 21.77490234375,
+   "freeBefore": 7.628939828080229,
+   "pages": {
+    "/": {
+     "javascript": 0,
+     "wasm": 0,
+     "css": 4702,
+     "html": 1714,
+     "font": 58800,
+     "svg": 2846,
+     "other": 0,
+     "same": {
+      "gzip": 0,
+      "brotli": 0
+     },
+     "total": 68062,
+     "files": [
+      {
+       "url": "/",
+       "kind": "html",
+       "encoding": "gzip",
+       "sent": 1714
+      },
+      {
+       "url": "/assets/app.css?v=390b2481cffd",
+       "kind": "css",
+       "encoding": "br",
+       "sent": 4702
+      },
+      {
+       "url": "/shoes/switchback.svg",
+       "kind": "svg",
+       "encoding": "br",
+       "sent": 711
+      },
+      {
+       "url": "/shoes/paperboy.svg",
+       "kind": "svg",
+       "encoding": "br",
+       "sent": 708
+      },
+      {
+       "url": "/fonts/archivo-narrow.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 20152
+      },
+      {
+       "url": "/shoes/nightbus.svg",
+       "kind": "svg",
+       "encoding": "br",
+       "sent": 712
+      },
+      {
+       "url": "/shoes/lowtide.svg",
+       "kind": "svg",
+       "encoding": "br",
+       "sent": 715
+      },
+      {
+       "url": "/fonts/archivo.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 38648
+      }
+     ]
+    },
+    "/about": {
+     "javascript": 0,
+     "wasm": 0,
+     "css": 4702,
+     "html": 2102,
+     "font": 58800,
+     "svg": 0,
+     "other": 0,
+     "same": {
+      "gzip": 0,
+      "brotli": 0
+     },
+     "total": 65604,
+     "files": [
+      {
+       "url": "/about",
+       "kind": "html",
+       "encoding": "gzip",
+       "sent": 2102
+      },
+      {
+       "url": "/assets/app.css?v=390b2481cffd",
+       "kind": "css",
+       "encoding": "br",
+       "sent": 4702
+      },
+      {
+       "url": "/fonts/archivo-narrow.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 20152
+      },
+      {
+       "url": "/fonts/archivo.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 38648
+      }
+     ]
+    },
+    "/drops/switchback": {
+     "javascript": 14631,
+     "wasm": 70368,
+     "css": 4702,
+     "html": 2804,
+     "font": 58800,
+     "svg": 711,
+     "other": 0,
+     "same": {
+      "gzip": 85096,
+      "brotli": 72525
+     },
+     "total": 152016,
+     "files": [
+      {
+       "url": "/drops/switchback",
+       "kind": "html",
+       "encoding": "gzip",
+       "sent": 2804
+      },
+      {
+       "url": "/assets/app.css?v=390b2481cffd",
+       "kind": "css",
+       "encoding": "br",
+       "sent": 4702
+      },
+      {
+       "url": "/fonts/archivo-narrow.woff2",
+       "kind": "font",
+       "encoding": "none",
+       "sent": 20152
+      },
+      {
+       "url": "/shoes/switchback.svg",
+       "kind": "svg",
+       "encoding": "br",
+       "sent": 711
+      },
+      {
+       "url": "/assets/wall.wasm?v=b89bb7d1b79c",
+       "kind": "wasm",
+       "encoding": "br",
+       "sent": 70368
       },
       {
        "url": "/assets/blood-boot-prod.802fe8f1006e.js",

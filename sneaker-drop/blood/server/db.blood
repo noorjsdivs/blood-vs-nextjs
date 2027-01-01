@@ -9,6 +9,10 @@ pub struct DropRow {
     pub alt: str
     pub price: i64
     pub opens: str
+    pub story: str
+    pub upper: str
+    pub sole: str
+    pub fit: str
     pub version: i64
     pub unsold: i64
 }
@@ -18,6 +22,12 @@ pub struct SizeRow {
     pub size: i64
     pub made: i64
     pub unsold: i64
+}
+
+@derive(sql.Row)
+pub struct OrderRow {
+    pub size: i64
+    pub placed_at: i64
 }
 
 /// A drop as one browser sees it.
@@ -38,7 +48,7 @@ pub enum Bought {
     NoDrop
 }
 
-priv const DROPS: str = "SELECT d.id AS id, d.slug AS slug, d.name AS name, d.alt AS alt, d.price AS price, d.opens AS opens, d.version AS version, sum(s.unsold) AS unsold FROM drops d JOIN stock s ON s.drop_id = d.id"
+priv const DROPS: str = "SELECT d.id AS id, d.slug AS slug, d.name AS name, d.alt AS alt, d.price AS price, d.opens AS opens, d.story AS story, d.upper AS upper, d.sole AS sole, d.fit AS fit, d.version AS version, sum(s.unsold) AS unsold FROM drops d JOIN stock s ON s.drop_id = d.id"
 
 /// Builds a query for use inside a transaction from text with `?` placeholders.
 priv fn query(text: str, params: [sql.Val]) -> sql.Query {
@@ -80,6 +90,11 @@ pub fn load_drop(slug: str, shopper: str) -> Option<Seen> needs { sql.Db } fails
         let size = tx.scalar_opt<i64>(query("SELECT size FROM orders WHERE drop_id = ? AND shopper = ?", [sql.int(drop.id), sql.text(shopper)]))? ?? 0i64
         .Some(Seen { drop, sizes, pair, size })
     }?
+}
+
+/// Orders by pair number. Pairs are numbered without gaps, so the first row is pair 1.
+pub fn load_orders(id: i64) -> Vec<OrderRow> needs { sql.Db } fails { sql.Error } {
+    sql.query_as<OrderRow>("SELECT size, placed_at FROM orders WHERE drop_id = ? ORDER BY pair", [sql.int(id)])?
 }
 
 pub fn load_stock(id: i64, here: i64) -> hundred.Stock needs { sql.Db } fails { sql.Error } {

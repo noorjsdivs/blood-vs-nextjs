@@ -3,7 +3,7 @@ import { defineConfig } from "./playwright.ts";
 // One worker: there is only one stage, because the stores allow only port 4400 to show them.
 export default defineConfig({
   testDir: ".",
-  testMatch: "stage.spec.ts",
+  testMatch: ["stage.spec.ts", "video.spec.ts"],
   workers: 1,
   retries: 0,
   timeout: 60_000,

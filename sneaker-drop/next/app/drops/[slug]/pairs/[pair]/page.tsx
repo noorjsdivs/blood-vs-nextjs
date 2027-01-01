@@ -3,8 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BACKDROP, Shoe } from "@/components/shoe";
 import { parseNumber } from "@/lib/http";
-import { dropPath } from "@/lib/stock";
+import { dropPath, recordPath } from "@/lib/stock";
 import { getDrop } from "@/lib/visit";
+
+const LINE = "inline-flex min-h-tap items-center font-semibold underline underline-offset-4";
 
 /** Only the browser that bought this pair can see it. */
 async function getOrder(params: PageProps<"/drops/[slug]/pairs/[pair]">["params"]) {
@@ -21,7 +23,7 @@ export async function generateMetadata({ params }: PageProps<"/drops/[slug]/pair
 export default async function PairPage({ params }: PageProps<"/drops/[slug]/pairs/[pair]">) {
   const { drop, order } = await getOrder(params);
   return (
-    <main id="content" tabIndex={-1} className="grid flex-1 grid-cols-1 outline-none sm:grid-cols-2">
+    <main id="content" tabIndex={-1} className="first-screen grid grid-cols-1 outline-none sm:grid-cols-2">
       <div className={`flex items-center justify-center px-gutter py-6 ${BACKDROP[drop.slug]}`}>
         <Shoe drop={drop} className="w-full max-w-shoe sm:max-w-none" first />
       </div>
@@ -34,12 +36,17 @@ export default async function PairPage({ params }: PageProps<"/drops/[slug]/pair
           <LabelCell name="EU size" value={String(order.size)} />
           <LabelCell name="Price" value={`$${drop.price}`} />
         </dl>
-        <p className="max-w-prose text-muted">
-          This is a demo store: no payment was taken and nothing ships.{" "}
-          <Link href={dropPath(drop.slug)} className="inline-flex min-h-tap items-center font-semibold text-text underline underline-offset-4">
-            Watch the rest sell
-          </Link>
-        </p>
+        <div>
+          <p className="max-w-prose text-muted">This is a demo store: no payment was taken and nothing ships.</p>
+          <p className="flex flex-wrap gap-x-8">
+            <Link href={dropPath(drop.slug)} className={LINE}>
+              Watch the rest sell
+            </Link>
+            <Link href={recordPath(drop.slug)} className={LINE}>
+              See every pair
+            </Link>
+          </p>
+        </div>
       </div>
     </main>
   );

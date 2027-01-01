@@ -136,7 +136,7 @@ priv fn draw_action(s: State, all: i64, gone: bool, mut v: web.View<Msg>) {
     if all == 0i64 {
         v.p(class: DONE) { v =>
             v.span { v => v.text("All 100 are gone.") }
-            v.link("/", class: GO) { v => v.text("See other drops") }
+            v.link(hundred.record_path(s.drop.slug), class: GO) { v => v.text("See every pair") }
         }
         return
     }

@@ -67,7 +67,7 @@ if (process.send) {
       await push(app, "orders", WARM);
       if ((await app.restock()) !== 204) throw new Error("no restock");
       const orders = await push(app, "orders", SECONDS * 1000);
-      const sold = app.sql<{ n: number; pairs: number }>("SELECT count(*) AS n, count(DISTINCT pair) AS pairs FROM orders")[0]!;
+      const sold = app.sql<{ n: number; pairs: number }>("SELECT count(*) AS n, count(DISTINCT pair) AS pairs FROM orders WHERE drop_id = 1")[0]!;
       return { pages, orders, sold: sold.n, oversold: Math.max(0, sold.n - 100) + sold.n - sold.pairs };
     }),
   );

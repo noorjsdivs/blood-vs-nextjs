@@ -35,7 +35,9 @@ Build both stores first. The stage starts its own two stores, so the ones above 
 node sneaker-drop/stage/stage.ts    # http://127.0.0.1:4400, for windows from 1280 px wide
 ```
 
-Press "Send in 1,000 shoppers". Ctrl+C stops the stage and its stores. **The numbers on it are for showing, not results:** both stores share one Mac there.
+Press "Send in 1,000 shoppers", and afterwards "Every pair" to see all 100 in the order they sold. Ctrl+C stops the stage and its stores. **The numbers on it are for showing, not results:** both stores share one Mac there.
+
+The video's scenes are at `http://127.0.0.1:4400/video`, and the speaker notes for a second window at `http://127.0.0.1:4400/notes`. The arrow keys move both. [The plan](../docs/video-plan.md) explains the rest.
 
 ## Restock
 
@@ -53,7 +55,7 @@ The tests use the Playwright from the LiveVote `tests/` folder and your installe
 
 ```sh
 tests/run.sh                          # the shared tests on both stores. One store: --project blood or next
-tests/stage.sh                        # the stage's own tests. Close the stage first
+tests/stage.sh                        # the stage and the video. Close the stage first
 node tests/compare.ts next            # every page and state against the design, 8 widths, 2 themes
 node tests/crowd.ts next 1000 --watch # watch 1,000 shoppers empty the shelf
 ./design/build.sh                     # the design preview

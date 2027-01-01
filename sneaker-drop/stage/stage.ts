@@ -9,6 +9,7 @@ import { promisify } from "node:util";
 import { App, type Stack } from "../tests/store.ts";
 import type { Orders, Report } from "./shoppers.ts";
 import { SlowLink } from "./slow.ts";
+import { notesPage, PICTURE, videoPage } from "./video.ts";
 
 const PORT = 4400; // The stores allow only this address to show them.
 const HERE = `http://127.0.0.1:${PORT}`;
@@ -51,7 +52,7 @@ const both = STACKS.map((s) => side[s]);
 
 // ---- What the page shows ----
 type Phase = "ready" | "restocking" | "joining" | "ordering" | "loading";
-let phase: Phase = "ready", shoppers = 0, note = "Only for showing: both stores share this Mac.";
+let phase: Phase = "ready", shoppers = 0, step: "full" | "joining" | "ordering" | "over" = "full", note = "Only for showing: both stores share this Mac.";
 const count = (n: number) => n.toLocaleString("en-US");
 function state() {
   const reports = both.map((s) => s.report);
@@ -63,11 +64,14 @@ function state() {
     : phase === "restocking" ? "Putting all pairs back."
     : phase === "loading" ? "Loading both on slow 4G."
     : broken.length ? `Connections failed: ${broken.join(", ")}.` : note;
+  const least = (key: "connected" | "served") => Math.min(...reports.map((r) => r?.[key] ?? 0)) / (shoppers || 1);
   return {
-    busy: phase !== "ready", status,
+    busy: phase !== "ready", status, step, shoppers,
+    /** How far the current step is, from 0 to 1. The slower store counts. */
+    done: step === "joining" ? least("connected") : step === "ordering" ? least("served") : 0,
     stores: Object.fromEntries(STACKS.map((k) => {
       const { report, memory, live } = side[k];
-      return [k, { live, delay: report?.delay ?? null, memory, oversold: report?.oversold ?? 0 }];
+      return [k, { live, delay: report?.delay ?? null, memory, twice: report?.oversold ?? 0 }];
     })),
   };
 }
@@ -115,20 +119,21 @@ const until = async (mine: number, ready: () => boolean, seconds: number) => {
 
 async function send(people: number) {
   const mine = ++run;
-  phase = "joining";
+  phase = step = "joining";
   shoppers = people;
   await restock();
   if (mine !== run) return;
   tell({ type: "join", shoppers: people });
   // Everyone is there, or has failed. Only then may they order, in both stores at the same moment.
   if (!(await until(mine, () => both.every((s) => s.report && s.report.connected + s.report.broken >= people), 15))) return;
-  phase = "ordering";
+  phase = step = "ordering";
   tell({ type: "go", at: Date.now() + 250 });
   if (!(await until(mine, () => both.every((s) => s.report?.done), 60))) return;
   await sleep(3000);
   if (mine !== run) return;
   note = `${STACKS.map((s) => `${NAMES[s]} sold ${side[s].report!.sold}`).join(". ")}.`;
   phase = "ready";
+  step = "over";
   tell({ type: "leave" });
 }
 
@@ -139,6 +144,7 @@ async function refill() {
   if (mine !== run) return;
   note = "All 100 pairs are back in both stores.";
   phase = "ready";
+  step = "full";
 }
 
 /** New slow links in front of both stores. The page loads both through them at the same moment. */
@@ -162,10 +168,19 @@ async function slow() {
 }
 
 // ---- The page ----
-const html = readFileSync(join(folder, "page.html"), "utf8").replace("BLOOD_URL", side.blood.app.url + DROP).replace("NEXT_URL", side.next.app.url + DROP);
+/** One reading: Blood, the shared label, Next.js. */
+const reading = (name: string, label: string, unit: string, bar = true) => {
+  const number = `<span class="w-24 shrink-0 font-display text-title font-bold whitespace-nowrap tabular-nums"><span data-value="${name}" data-unit="${unit}" class="after:ml-1 after:text-base after:content-[attr(data-unit)] empty:font-sans empty:text-sm empty:font-normal empty:text-muted empty:before:content-['not_yet'] empty:after:hidden"></span></span>`;
+  const line = (from: string) => `<span class="min-w-0 flex-1" aria-hidden="true">${bar ? `<span class="reading-bar block ${from}"></span>` : ""}</span>`;
+  return `<tr data-reading="${name}"><td data-store="blood"><span class="flex h-9 items-center gap-3 text-right">${number}${line("origin-right")}</span></td><th scope="row" class="w-48 text-sm font-semibold">${label}</th><td data-store="next"><span class="flex h-9 items-center gap-3">${line("origin-left")}${number}</span></td></tr>`;
+};
+const rows = [reading("live", "Live stock on slow 4G", "s"), reading("delay", "Until others see a sale", "ms"), reading("memory", "Memory of the server", "MB"), reading("twice", "Pairs sold twice", "", false)].join("");
+const version = JSON.parse(readFileSync(join(folder, "../next/package.json"), "utf8")).dependencies.next as string;
+const html = readFileSync(join(folder, "page.html"), "utf8").replace("ROWS", rows).replace("NEXT_VERSION", version).replace("BLOOD_URL", side.blood.app.url + DROP).replace("NEXT_URL", side.next.app.url + DROP);
 const files: Record<string, [string, string | Buffer]> = {
   "/stage.css": ["text/css", css.stdout],
-  "/page.js": ["text/javascript", readFileSync(join(folder, "page.js"))],
+  ...Object.fromEntries(["page", "video", "notes"].map((f) => [`/${f}.js`, ["text/javascript", readFileSync(join(folder, `${f}.js`))]])),
+  "/video/votes.png": ["image/png", readFileSync(PICTURE)],
   ...Object.fromEntries(["archivo", "archivo-narrow"].map((f) => [`/fonts/${f}.woff2`, ["font/woff2", readFileSync(join(repo, "shared/fonts", `${f}.woff2`))]])),
 };
 
@@ -198,12 +213,23 @@ const server = createServer(async (req, res) => {
     windows.add(res);
     return res.on("close", () => windows.delete(res));
   }
-  if (req.url === "/") {
+  if (req.url!.split("?")[0] === "/") {
     // The stores share one theme cookie with this page, because browsers share cookies between ports.
     const theme = /(?:^|; )theme=(dark|light)(?:;|$)/.exec(req.headers.cookie ?? "")?.[1];
-    return res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "content-security-policy": "frame-ancestors 'none'" }).end(theme ? html.replace("<html", `<html data-theme="${theme}"`) : html);
+    return res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "content-security-policy": "frame-ancestors 'self'" }).end(theme ? html.replace("<html", `<html data-theme="${theme}"`) : html);
+  }
+  // Made again on every load, so a change in the plan or a new result shows after a reload.
+  const page = { "/video": () => videoPage({ blood: side.blood.app.url, next: side.next.app.url }), "/notes": notesPage }[req.url!];
+  if (page) {
+    try {
+      const text = page();
+      return res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "content-security-policy": "frame-ancestors 'none'" }).end(text);
+    } catch (e) {
+      console.error(e);
+      return res.writeHead(500, { "content-type": "text/plain; charset=utf-8" }).end(String(e));
+    }
   }
   const file = files[req.url!];
   return file ? res.writeHead(200, { "content-type": file[0], "cache-control": "no-cache" }).end(file[1]) : res.writeHead(404).end();
 });
-server.listen(PORT, "127.0.0.1", () => console.log(`The stage is open at ${HERE}\nBlood ${side.blood.app.url}   Next.js ${side.next.app.url}\nPress Ctrl+C to stop all of it.`));
+server.listen(PORT, "127.0.0.1", () => console.log(`The stage is open at ${HERE}\nThe video: ${HERE}/video   Its notes, for a second window: ${HERE}/notes\nBlood ${side.blood.app.url}   Next.js ${side.next.app.url}\nPress Ctrl+C to stop all of it.`));

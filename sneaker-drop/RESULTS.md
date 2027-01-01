@@ -9,7 +9,7 @@ A store is named as better only when its worst run beats the other store's best 
 **In short, so far**
 
 - **Blood wins** on download size, server memory and deploy size. Its pages without an interactive part send no JavaScript at all.
-- **Next.js wins** on lines of code. It also sends a slightly smaller CSS file.
+- **Next.js wins** on lines of code.
 - **No times yet.** The Mac was fully busy with other work on 1 January 2027, so load time, delay, orders per second, hot reload and build time are still open. There is no speed winner.
 
 Bytes, folder sizes and lines of code don't depend on how busy the Mac is. Memory moved little between the 10 runs, and the gap is far bigger than the spread.
@@ -24,34 +24,34 @@ Compressed bytes on a first visit. Blood sends Brotli for files, Next.js sends g
 | | Blood | Next.js | Better |
 |---|---|---|---|
 | JavaScript | 14.6 kB | 142.5 kB | Blood |
-| WebAssembly | 70.3 kB | 0.0 kB | Next.js |
-| **JavaScript + WebAssembly** | 84.9 kB | 142.5 kB | Blood |
-| The same if both used gzip | 85.0 kB | 142.3 kB | Blood |
-| The same if both used Brotli | 72.4 kB | 121.5 kB | Blood |
-| CSS | 4.6 kB | 4.5 kB | Next.js |
-| HTML | 2.2 kB | 4.5 kB | Blood |
+| WebAssembly | 70.4 kB | 0 kB | Next.js |
+| **JavaScript + WebAssembly** | 85.0 kB | 142.5 kB | Blood |
+| The same if both used gzip | 85.1 kB | 142.3 kB | Blood |
+| The same if both used Brotli | 72.5 kB | 121.5 kB | Blood |
+| CSS | 4.7 kB | 4.7 kB | Same |
+| HTML | 2.8 kB | 5.8 kB | Blood |
 | Fonts | 58.8 kB | 58.8 kB | Same |
 | Shoe pictures | 0.7 kB | 0.7 kB | Same |
-| Other (Next.js loads linked pages early) | 0.0 kB | 2.8 kB | Blood |
-| **Whole page** | 151.1 kB | 213.8 kB | Blood |
+| Other (Next.js loads linked pages early) | 0 kB | 3.8 kB | Blood |
+| **Whole page** | 152.0 kB | 216.3 kB | Blood |
 <!-- /drop -->
 
-**"How it works", a page with only text, `/about`**
+**"How it works", a static page, `/about`**
 
 <!-- about -->
 | | Blood | Next.js | Better |
 |---|---|---|---|
-| JavaScript | 0.0 kB | 140.4 kB | Blood |
-| WebAssembly | 0.0 kB | 0.0 kB | Same |
-| **JavaScript + WebAssembly** | 0.0 kB | 140.4 kB | Blood |
-| The same if both used gzip | 0.0 kB | 140.2 kB | Blood |
-| The same if both used Brotli | 0.0 kB | 119.7 kB | Blood |
-| CSS | 4.6 kB | 4.5 kB | Next.js |
-| HTML | 1.3 kB | 2.9 kB | Blood |
+| JavaScript | 0 kB | 140.4 kB | Blood |
+| WebAssembly | 0 kB | 0 kB | Same |
+| **JavaScript + WebAssembly** | 0 kB | 140.4 kB | Blood |
+| The same if both used gzip | 0 kB | 140.2 kB | Blood |
+| The same if both used Brotli | 0 kB | 119.7 kB | Blood |
+| CSS | 4.7 kB | 4.7 kB | Same |
+| HTML | 2.1 kB | 4.4 kB | Blood |
 | Fonts | 58.8 kB | 58.8 kB | Same |
-| Shoe pictures | 0.0 kB | 0.0 kB | Same |
-| Other (Next.js loads linked pages early) | 0.0 kB | 2.8 kB | Blood |
-| **Whole page** | 64.6 kB | 209.3 kB | Blood |
+| Shoe pictures | 0 kB | 0 kB | Same |
+| Other (Next.js loads linked pages early) | 0 kB | 3.8 kB | Blood |
+| **Whole page** | 65.6 kB | 212.1 kB | Blood |
 <!-- /about -->
 
 **All drops, `/`**
@@ -59,17 +59,17 @@ Compressed bytes on a first visit. Blood sends Brotli for files, Next.js sends g
 <!-- home -->
 | | Blood | Next.js | Better |
 |---|---|---|---|
-| JavaScript | 0.0 kB | 140.4 kB | Blood |
-| WebAssembly | 0.0 kB | 0.0 kB | Same |
-| **JavaScript + WebAssembly** | 0.0 kB | 140.4 kB | Blood |
-| The same if both used gzip | 0.0 kB | 140.2 kB | Blood |
-| The same if both used Brotli | 0.0 kB | 119.7 kB | Blood |
-| CSS | 4.6 kB | 4.5 kB | Next.js |
-| HTML | 1.5 kB | 4.1 kB | Blood |
+| JavaScript | 0 kB | 140.4 kB | Blood |
+| WebAssembly | 0 kB | 0 kB | Same |
+| **JavaScript + WebAssembly** | 0 kB | 140.4 kB | Blood |
+| The same if both used gzip | 0 kB | 140.2 kB | Blood |
+| The same if both used Brotli | 0 kB | 119.7 kB | Blood |
+| CSS | 4.7 kB | 4.7 kB | Same |
+| HTML | 1.7 kB | 4.6 kB | Blood |
 | Fonts | 58.8 kB | 58.8 kB | Same |
 | Shoe pictures | 2.8 kB | 2.9 kB | Blood |
-| Other (Next.js loads linked pages early) | 0.0 kB | 5.4 kB | Blood |
-| **Whole page** | 67.7 kB | 216.2 kB | Blood |
+| Other (Next.js loads linked pages early) | 0 kB | 6.5 kB | Blood |
+| **Whole page** | 68.1 kB | 217.8 kB | Blood |
 <!-- /home -->
 
 ## 2. Server memory
@@ -79,10 +79,10 @@ The server and all its child processes, as Activity Monitor shows it. Each live 
 <!-- memory -->
 | | Blood | Next.js | Better |
 |---|---|---|---|
-| Nobody connected | 7.9 MB (7.6 MB to 9.0 MB) | 66.0 MB (63.4 MB to 66.7 MB) | Blood |
-| 200 live connections | 8.2 MB (7.9 MB to 9.3 MB) | 100.2 MB (95.6 MB to 104.0 MB) | Blood |
-| 1,000 live connections | 9.0 MB (6.4 MB to 9.7 MB) | 196.4 MB (190.1 MB to 209.4 MB) | Blood |
-| 1,000, after 60 orders | 9.0 MB (6.4 MB to 9.9 MB) | 203.5 MB (194.6 MB to 214.9 MB) | Blood |
+| Nobody connected | 8.6 MB (7.8 MB to 9.2 MB) | 66.5 MB (63.0 MB to 67.7 MB) | Blood |
+| 200 live connections | 8.9 MB (8.1 MB to 9.5 MB) | 99.7 MB (97.1 MB to 103.3 MB) | Blood |
+| 1,000 live connections | 9.7 MB (9.0 MB to 10.4 MB) | 201.3 MB (194.2 MB to 210.7 MB) | Blood |
+| 1,000, after 60 orders | 10.2 MB (6.3 MB to 10.8 MB) | 207.8 MB (199.3 MB to 215.0 MB) | Blood |
 | Server processes | 1 | 1 | Same |
 <!-- /memory -->
 
@@ -93,8 +93,8 @@ The Next.js folder also needs Node.js on the server. Blood's folder needs nothin
 <!-- deploy -->
 | | Blood | Next.js | Better |
 |---|---|---|---|
-| Deploy folder | 6.9 MB | 34.3 MB | Blood |
-| Without Next.js's image library | 6.9 MB | 14.9 MB | Blood |
+| Deploy folder | 6.9 MB | 34.5 MB | Blood |
+| Without Next.js's image library | 6.9 MB | 15.1 MB | Blood |
 <!-- /deploy -->
 
 ## 4. Lines of code we wrote
@@ -104,10 +104,10 @@ Without blank lines, comments, generated files and shared files. Only Blood need
 <!-- lines -->
 | | Blood | Next.js | Better |
 |---|---|---|---|
-| App | 807 | 650 | Next.js |
+| App | 963 | 828 | Next.js |
 | Config | 73 | 76 | Blood |
 | Hot reload setup | 71 | 0 | Next.js |
-| **All** | 951 | 726 | Next.js |
+| **All** | 1,107 | 904 | Next.js |
 <!-- /lines -->
 
 ## 5. Times: only from a quiet Mac
@@ -188,8 +188,8 @@ Apple M4 Pro, 14 cores, 48 GB memory, macOS 27.2.1, Node.js v26.12.1, Google Chr
 
 | Test | When | Runs per store | Processor free before a run | Load |
 |---|---|---|---|---|
-| size | 2027-01-01 08:31 UTC | 10 | 0% (0 to 0) | 35 (30 to 51) |
-| live | 2027-01-01 08:40 UTC | 10 | 0% (0 to 0) | 35 (30 to 42) |
+| size | 2027-01-01 09:54 UTC | 10 | 5% (0 to 19) | 22 (19 to 23) |
+| live | 2027-01-01 10:03 UTC | 10 | 0% (0 to 11) | 39 (21 to 150) |
 <!-- /machine -->
 
 ## What this does NOT prove

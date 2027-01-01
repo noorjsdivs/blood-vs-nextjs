@@ -6,6 +6,7 @@ export type Size = { size: number; made: number; unsold: number };
 export type Stock = { version: number; unsold: number[]; here: number };
 
 export const dropPath = (slug: string) => `/drops/${slug}`;
+export const recordPath = (slug: string) => `/drops/${slug}/record`;
 export const pairPath = (slug: string, pair: number) => `/drops/${slug}/pairs/${pair}`;
 
 const number = new Intl.NumberFormat("en-US");

@@ -16,7 +16,7 @@ const url = `http://127.0.0.1:${(server.address() as { port: number }).port}`;
 
 // 960 and 720 are half of a 1920 and a 1440 screen, the way the stage shows them
 const SIZES = [[360, 740], [390, 844], [720, 700], [768, 1024], [960, 880], [1024, 768], [1440, 900], [1920, 1080]] as const;
-const SHOTS = new Set(["open-dark-390", "picked-light-390", "gone-dark-390", "late-light-360", "home-dark-390", "order-dark-390", "picked-dark-1440", "picked-light-1440", "soldout-dark-1440", "soon-dark-1440", "bought-light-960", "rush-dark-960", "rush-dark-720", "offline-dark-768", "home-dark-1440", "home-light-960", "order-light-1440", "about-light-1440", "picked-dark-1920", "open-dark-1024"]);
+const SHOTS = new Set(["open-dark-390", "picked-light-390", "gone-dark-390", "late-light-360", "home-dark-390", "order-dark-390", "picked-dark-1440", "picked-light-1440", "soldout-dark-1440", "soon-dark-1440", "bought-light-960", "rush-dark-960", "rush-dark-720", "offline-dark-768", "home-dark-1440", "home-light-960", "order-light-1440", "about-light-1440", "about-dark-390", "about-dark-720", "record-dark-1440", "record-light-390", "record-dark-720", "recordfull-light-1440", "picked-dark-1920", "open-dark-1024"]);
 const files = (JSON.parse(readFileSync(new URL("states.json", dist), "utf8")) as string[]).flatMap((s) => [`${s}-dark`, `${s}-light`]);
 const browser = await chromium.launch({ channel: "chrome" });
 const problems: string[] = [];
@@ -43,17 +43,11 @@ await Promise.all(SIZES.flatMap((size) => ["dark", "light"].map((theme) => [...s
     await page.goto(`${url}/${file}.html`);
     await page.evaluate(() => document.fonts.ready);
     report(`${file} ${width}x${height}`, await page.evaluate(look));
-    if (SHOTS.has(`${file}-${width}`)) await page.screenshot({ path: `${shots}${file}-${width}.png` });
+    if (SHOTS.has(`${file}-${width}`)) await page.screenshot({ path: `${shots}${file}-${width}.png`, fullPage: true });
   }
   await page.close();
 }));
-for (const [width, height] of [[1440, 900], [1920, 1080]]) {
-  const page = await browser.newPage({ viewport: { width, height } });
-  await page.goto(`${url}/stage.html`, { waitUntil: "networkidle" });
-  report(`stage ${width}x${height}`, await page.evaluate(look));
-  await page.screenshot({ path: `${shots}stage-${width}.png` });
-}
 await browser.close();
 server.close();
-console.log(problems.join("\n") || `${files.length} pages fit at all ${SIZES.length} sizes, and the stage at 2`);
+console.log(problems.join("\n") || `${files.length} pages fit at all ${SIZES.length} sizes`);
 process.exitCode = problems.length ? 1 : 0;

@@ -28,7 +28,8 @@ const SIZES = [[360, 740], [390, 844], [720, 700], [768, 1024], [960, 880], [102
 const SOME = [3, 4, 6, 8, 9, 11, 9, 7, 4, 2];
 const ME = "a".repeat(32);
 
-type State = { path: string; stock?: number[]; pick?: number; here?: string; offline?: boolean; order?: boolean; then?: number[] };
+/** `orders`: this many pairs of Switchback are sold, as in the drawing. */
+type State = { path: string; orders?: number; stock?: number[]; pick?: number; here?: string; offline?: boolean; order?: boolean; then?: number[] };
 const states: Record<string, State> = {
   open: { path: "/drops/switchback", here: "1 person here" },
   picked: { path: "/drops/switchback", stock: SOME, pick: 42, here: "412 people here" },
@@ -43,6 +44,9 @@ const states: Record<string, State> = {
   home: { path: "/", stock: SOME },
   order: { path: "/drops/switchback/pairs/38", order: true },
   about: { path: "/about" },
+  record: { path: "/drops/switchback/record", orders: 46, order: true },
+  recordfull: { path: "/drops/paperboy/record" },
+  recordempty: { path: "/drops/switchback/record" },
 };
 
 const setStock = (app: App, unsold: number[]) => {
@@ -71,7 +75,9 @@ async function check(browser: Browser, name: string, s: State) {
   await app.start();
   try {
     if (s.stock) setStock(app, s.stock);
-    if (s.order) app.sql(`INSERT INTO orders (drop_id, pair, size, shopper, placed_at) VALUES (1, 38, 42, '${ME}', 0)`);
+    // The drawing shows the first orders of the sold-out shoe. Pair 38 is ours.
+    if (s.orders) app.sql(`INSERT INTO orders SELECT 1, pair, size, CASE pair WHEN 38 THEN '${ME}' ELSE shopper END, placed_at FROM orders WHERE drop_id = 2 AND pair <= ${s.orders}`);
+    else if (s.order) app.sql(`INSERT INTO orders (drop_id, pair, size, shopper, placed_at) VALUES (1, 38, 42, '${ME}', 0)`);
     for (const theme of ["dark", "light"]) {
       const context = await browser.newContext({ reducedMotion: "reduce" });
       await context.addCookies([{ name: "theme", value: theme, url: app.url }, ...(s.order ? [{ name: "shopper", value: ME, url: app.url }] : [])]);
@@ -81,7 +87,7 @@ async function check(browser: Browser, name: string, s: State) {
         if (s.then) setStock(app, s.stock!);
         await Promise.all([real, wanted].map((p) => p.setViewportSize({ width, height })));
         const live = s.here && real.waitForResponse((r) => r.url().endsWith("/live"));
-        await Promise.all([real.goto(app.url + s.path), wanted.goto(`${designUrl}/${name}-${theme}.html`), live]);
+        await Promise.all([real.goto(app.url + s.path), wanted.goto(`${designUrl}/${name}${name === "about" && stack === "next" ? "-next" : ""}-${theme}.html`), live]);
         if (s.pick) await real.locator("label.size", { has: real.locator(`input[value="${s.pick}"]`) }).click();
         if (s.pick) await real.getByText(`Buy size ${s.pick}`).waitFor();
         if (s.offline) await real.getByText("Reconnecting.").waitFor();
@@ -94,12 +100,17 @@ async function check(browser: Browser, name: string, s: State) {
         }
         // The number of people is the one thing that can't be the same as in the drawing.
         if (s.here) await real.getByText(/(person|people) here$/).evaluate((e, text) => (e.textContent = text), s.here);
-        // The one sentence that is meant to differ.
-        if (name === "about" && stack === "next") await wanted.getByText("built with Blood.").evaluate((e) => (e.textContent = e.textContent!.replace("Blood.", "Next.js.")));
         await real.mouse.move(0, 0);
         await real.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))); // the mouse has left
-        const [a, b] = await Promise.all([real, wanted].map(async (p) => { await p.evaluate(() => document.fonts.ready); return p.screenshot({ fullPage: true }); }));
-        const pixels = a!.equals(b!) ? 0 : await differ(tool, a!, b!);
+        const shoot = () => Promise.all([real, wanted].map(async (p) => { await p.evaluate(() => document.fonts.ready); return p.screenshot({ fullPage: true }); }));
+        let [a, b] = await shoot(), pixels = a!.equals(b!) ? 0 : await differ(tool, a!, b!);
+        // Chrome sometimes draws the Buy button's round corners differently, 11 to 16 pixels, also when a page is compared with itself.
+        // A real difference is there every time, so look again before believing one.
+        for (let again = 0; again < 5 && pixels > 5; again++) {
+          await Promise.all([real, wanted].map((p) => p.evaluate(() => { document.body.style.opacity = "0.99"; void document.body.offsetWidth; return new Promise((r) => requestAnimationFrame(() => { document.body.style.opacity = ""; requestAnimationFrame(r); })); })));
+          [a, b] = await shoot();
+          pixels = Math.min(pixels, a!.equals(b!) ? 0 : await differ(tool, a!, b!));
+        }
         const view = `${name}-${theme}-${width}`;
         rows.push({ view, pixels });
         if (shots) { writeFileSync(join(shots, `${view}.png`), a!); if (pixels) writeFileSync(join(shots, `${view}-design.png`), b!); }

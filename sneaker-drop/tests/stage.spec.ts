@@ -19,6 +19,7 @@ test.afterAll(async () => {
 
 const store = (page: Page, name: string) => page.frameLocator(`iframe[name=${name}]`);
 const left = async (page: Page) => Promise.all(["blood", "next"].map(async (n) => Number(await store(page, n).locator(".text-count").innerText())));
+/** Blood first, then Next.js. */
 const reading = async (page: Page, name: string) => (await page.locator(`[data-value=${name}]`).allInnerTexts()).map((t) => (t === "" ? NaN : Number(t)));
 const status = (page: Page) => page.locator("#status");
 const press = (page: Page, name: RegExp) => page.getByRole("button", { name }).click();
@@ -47,7 +48,7 @@ test("1,000 shoppers empty both shelves at the same moment, and nothing is overs
   expect(Math.abs(a! - b!)).toBeLessThan(15);
   await expect(status(page)).toHaveText("Blood sold 100. Next.js sold 100.", { timeout: 35_000 });
   expect(await left(page)).toEqual([0, 0]);
-  expect(await reading(page, "oversold")).toEqual([0, 0]);
+  expect(await reading(page, "twice")).toEqual([0, 0]);
   for (const ms of await reading(page, "delay")) expect(ms).toBeGreaterThan(0);
   for (const mb of await reading(page, "memory")) expect(mb).toBeGreaterThan(1);
   for (const name of ["blood", "next"]) await expect(store(page, name).getByText("1 person here")).toBeVisible();
@@ -134,6 +135,31 @@ test("one busy store can't freeze the other", async ({ page }) => {
   expect(await pause).toBeLessThan(400);
 });
 
+test("with the names hidden, nothing says which store is which", async ({ page }) => {
+  await press(page, /^Hide names/);
+  await expect(page.getByText("Which one is Next.js?")).toBeVisible();
+  await expect(page.locator("table")).toBeHidden();
+  await page.getByText("10", { exact: true }).click();
+  await press(page, /^Send in 10 shoppers/);
+  await expect(status(page)).toHaveText("Store A sold 10. Store B sold 10.", { timeout: 40_000 });
+  expect((await page.locator("main").innerText()).replace("Which one is Next.js?", "")).not.toMatch(/Blood|Next\.js/);
+  await press(page, /^Show names/);
+  await expect(status(page)).toHaveText("Blood sold 10. Next.js sold 10.");
+  await expect(page.locator("table")).toBeVisible();
+});
+
+test("every pair: after a run, both lists show exactly what was sold", async ({ page }) => {
+  await page.getByText("200", { exact: true }).click();
+  await press(page, /^Send in 200 shoppers/);
+  await expect(status(page)).toHaveText(/^Blood sold (\d+)\. Next\.js sold \1\.$/, { timeout: 40_000 });
+  const sold = Number(/\d+/.exec(await status(page).innerText())![0]);
+  await press(page, /^Every pair/);
+  for (const name of ["blood", "next"]) {
+    await expect(store(page, name).getByRole("heading", { name: "Every pair of Switchback" })).toBeVisible();
+    await expect(store(page, name).locator("main ol li").filter({ hasNotText: "not sold" })).toHaveCount(sold);
+  }
+});
+
 test("keyboard only", async ({ page }) => {
   await page.getByRole("radio", { name: "1,000" }).focus();
   await page.keyboard.press("ArrowLeft");
@@ -151,7 +177,7 @@ test("no other site can press the buttons or show the stage", async ({ request }
   for (const headers of [{}, { origin: "http://example.com" }, { origin: "http://127.0.0.1:4101" }] as Record<string, string>[])
     expect((await request.post("/restock", { headers })).status()).toBe(403);
   expect((await request.get("/", { headers: { host: "example.com:4400" } })).status()).toBe(403);
-  expect((await request.get("/")).headers()["content-security-policy"]).toBe("frame-ancestors 'none'");
+  expect((await request.get("/")).headers()["content-security-policy"]).toBe("frame-ancestors 'self'");
 });
 
 for (const [width, height] of [[1280, 720], [1440, 900], [1920, 1080]] as const)
@@ -161,13 +187,15 @@ for (const [width, height] of [[1280, 720], [1440, 900], [1920, 1080]] as const)
       await page.setViewportSize({ width, height });
       await expect(page.locator("[data-value=memory]").first()).not.toBeEmpty();
       // The largest numbers we expect to see.
-      await page.evaluate(() => document.querySelectorAll("[data-value]").forEach((e) => (e.textContent = { live: "12.8", delay: "188", memory: "388", oversold: "0" }[(e as HTMLElement).dataset.value!]!)));
+      await page.evaluate(() => document.querySelectorAll("[data-value]").forEach((e) => (e.textContent = { live: "12.8", delay: "1,188", memory: "388", twice: "0" }[(e as HTMLElement).dataset.value!]!)));
       const look = await page.evaluate(() => ({
         sideways: document.documentElement.scrollWidth - innerWidth,
         down: document.documentElement.scrollHeight - innerHeight,
-        touching: [...document.querySelectorAll("dd")].filter((e) => { const next = e.closest("section")!.querySelectorAll("dd"), i = [...next].indexOf(e); const end = e.querySelector("span")!.getBoundingClientRect().right; return end > (next[i + 1]?.getBoundingClientRect().left ?? e.closest("section")!.getBoundingClientRect().right) - 4; }).length,
+        // Every number stays inside its own space, and every line of text inside the bar.
+        touching: [...document.querySelectorAll("[data-value]")].filter((e) => e.getBoundingClientRect().width > e.parentElement!.getBoundingClientRect().width).length,
+        cut: [...document.querySelectorAll("#steps li, #status, table, #send button, #restock, #slow, #pairs")].filter((e) => e.getBoundingClientRect().bottom > innerHeight || e.scrollWidth > e.clientWidth || (e.tagName !== "TABLE" && e.scrollHeight > e.clientHeight + 1)).map((e) => e.id || e.textContent),
       }));
-      expect(look).toEqual({ sideways: 0, down: 0, touching: 0 });
+      expect(look).toEqual({ sideways: 0, down: 0, touching: 0, cut: [] });
       for (const name of ["blood", "next"]) await expect(store(page, name).getByRole("button", { name: "Buy for $140" })).toBeInViewport({ ratio: 1 });
       // The whole wall is in view, and nothing lies on top of it.
       for (const name of ["blood", "next"]) {

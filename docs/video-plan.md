@@ -5,6 +5,7 @@ For React and Next.js developers. About 12½ minutes, 12 scenes.
 **The idea in one line:** the same store twice, 1,000 shoppers at the same moment, and true numbers, whoever they favour.
 
 - **Every number below is measured**, unless it is a gap like **[LOAD]**. Gaps are times that still need a quiet Mac. They are all listed in [Gaps to fill](#gaps-to-fill).
+- **The scenes are built.** Open `/video` on the stage, and its notes in a second window. [Before you record](#before-you-record) says how.
 - "Say" holds suggested lines, not a full script. Change them to your own words.
 - Numbers come from [the store's results](../sneaker-drop/RESULTS.md). LiveVote numbers come from [its own results](../RESULTS.md) and are marked.
 
@@ -29,7 +30,7 @@ For React and Next.js developers. About 12½ minutes, 12 scenes.
 
 ### 1. 1,000 people, 100 pairs (0:00 to 0:35)
 
-**Show:** the stage during a rush, with the bottom bar cropped away so nobody sees the names. Boxes disappear in both stores until both say "All 100 are gone."
+**Show:** the stage with the names hidden: "Store A" and "Store B". Press **Send in 1,000 shoppers**. Boxes disappear in both stores until both say "All 100 are gone."
 
 **Say:** "A hundred pairs of shoes. A thousand people. Two stores that look the same. One is Next.js. The other is written in a language that was only days old when I started. Which one is which?"
 
@@ -72,9 +73,9 @@ Three short comparisons, Blood left and Next.js right. Highlight only the lines 
 
 | Show | Blood | Next.js | Point to make |
 |---|---|---|---|
-| Selling the last pair | [db.blood, 96 to 112](../sneaker-drop/blood/server/db.blood) | [db.ts, 82 to 96](../sneaker-drop/next/lib/db.ts) | Almost the same. The important part is one line of SQL: `AND unsold > 0` |
-| The live wall | [wall.blood, 69 to 94](../sneaker-drop/blood/ui/wall.blood) | [use-stock.ts, 17 to 59](../sneaker-drop/next/app/drops/%5Bslug%5D/use-stock.ts) | Blood: every event goes through one `match`. React: state and effects |
-| Telling 1,000 windows | [pulse.blood, 60 to 80](../sneaker-drop/blood/server/pulse.blood) | [live.ts, 8 to 45](../sneaker-drop/next/lib/live.ts) | Blood has a live hub and a ticker built in. In Next.js we wrote them ourselves |
+| Selling the last pair | [db.blood, 111 to 127](../sneaker-drop/blood/server/db.blood) | [db.ts, 86 to 100](../sneaker-drop/next/lib/db.ts) | Almost the same. The important part is one line of SQL: `AND unsold > 0` |
+| The live wall | [wall.blood, 69 to 94](../sneaker-drop/blood/ui/wall.blood) | [use-stock.ts, 17 to 44](../sneaker-drop/next/app/drops/%5Bslug%5D/use-stock.ts) | Blood: every event goes through one `match`. React: state and effects |
+| Telling 1,000 windows | [pulse.blood, 60 to 80](../sneaker-drop/blood/server/pulse.blood) | [live.ts, 9 to 45](../sneaker-drop/next/lib/live.ts) | Blood has a live hub and a ticker built in. In Next.js we wrote them ourselves |
 
 **Say:**
 - "If you can read TypeScript, you can read this. It looks a bit like Rust, and the idea of the live part is close to a reducer."
@@ -87,12 +88,12 @@ Three short comparisons, Blood left and Next.js right. Highlight only the lines 
 
 | On screen | Blood | Next.js |
 |---|---|---|
-| JavaScript on the text page | **0 kB** | **140.4 kB** |
-| Code on the product page | 84.9 kB | 142.5 kB |
-| Whole product page | 151.1 kB | 213.8 kB |
+| JavaScript on the static page | **0 kB** | **140.4 kB** |
+| Code on the product page | 85.0 kB | 142.5 kB |
+| Whole product page | 152.0 kB | 216.3 kB |
 
 **Say:**
-- "This page is only text. Next.js still sends 140 kB of JavaScript. Blood sends none."
+- "This page never changes. Next.js still sends 140 kB of JavaScript. Blood sends none."
 - "On the live page the gap is smaller, because Blood needs 70 kB of WebAssembly and 15 kB of framework JavaScript."
 - "To be fair: most of the Next.js part is a fixed cost that the next pages share. In Blood, every interactive part brings its own file. In a big app this can look different."
 
@@ -100,7 +101,7 @@ Three short comparisons, Blood left and Next.js right. Highlight only the lines 
 
 ### 7. The same page on slow 4G (6:20 to 7:10)
 
-**Show:** the stage, then press **Reload on slow 4G**.
+**Show:** the stage, with the names still hidden, then press **Try slow 4G**.
 
 **Say:** "Both pages show the real stock before any code runs. What we wait for is the moment the stock goes live."
 
@@ -110,12 +111,12 @@ Then the measured times: **[LOAD-VISIBLE]** and **[LOAD-LIVE]**.
 
 ### 8. The rush, with the names (7:10 to 8:30)
 
-**Show:** the full stage, now with the bottom bar. Press **Send in 1,000 shoppers**. During the rush, try to buy a pair yourself.
+**Show:** the full stage, now with the names and all readings. Press **Send in 1,000 shoppers**. During the rush, try to buy a pair yourself. Afterwards press **Every pair**: both stores list all 100, in the order they sold.
 
 **Say:**
 - First the answer to scene 1: "Blood is on the left, Next.js is on the right."
 - "Both sold exactly 100 pairs. Nobody got pair 101. That matters more than any speed number."
-- "Now look at memory. With 1,000 open windows, Blood uses 9 MB. Next.js uses 196."
+- "Now look at memory. With 1,000 open windows, Blood uses 10 MB. Next.js uses 201."
 - Then the times: **[DELAY]** and **[ORDERS]**.
 
 **Careful:** the delay includes a wait of up to 50 ms that we chose for both stores. Say it, or people will think both are slow.
@@ -127,7 +128,7 @@ This is the scene where Next.js can shine. Give it real time.
 **Show:** change one word in the wall in both editors and save. Then run both builds.
 
 **Say:**
-- "Next.js needed less code: 726 lines, and Blood 951. 71 of Blood's lines only set up hot reload."
+- "Next.js needed less code: 904 lines, and Blood 1,107. 71 of Blood's lines only set up hot reload."
 - "Saving a file: **[RELOAD]**. Building for production: **[BUILD]**."
 - "And when I'm stuck in Next.js, I find an answer in seconds. For Blood there is the source code."
 
@@ -150,11 +151,11 @@ Short and honest, about 15 seconds each. All of them are in [the diary](../DIARY
 
 | | Blood | Next.js | Better |
 |---|---|---|---|
-| Code on the product page | 84.9 kB | 142.5 kB | Blood |
-| JavaScript on a text page | 0 kB | 140.4 kB | Blood |
-| Memory with 1,000 visitors | 9.0 MB | 196.4 MB | Blood |
-| Deploy folder | 6.9 MB | 34.3 MB, plus Node.js | Blood |
-| Lines of code | 951 | 726 | Next.js |
+| Code on the product page | 85.0 kB | 142.5 kB | Blood |
+| JavaScript on a static page | 0 kB | 140.4 kB | Blood |
+| Memory with 1,000 visitors | 9.7 MB | 201.3 MB | Blood |
+| Deploy folder | 6.9 MB | 34.5 MB, plus Node.js | Blood |
+| Lines of code | 1,107 | 904 | Next.js |
 | Stock goes live on slow 4G | **[LOAD-LIVE]** | **[LOAD-LIVE]** | |
 | Delay with 1,000 visitors | **[DELAY]** | **[DELAY]** | |
 | Orders per second | **[ORDERS]** | **[ORDERS]** | |
@@ -168,7 +169,7 @@ Short and honest, about 15 seconds each. All of them are in [the diary](../DIARY
 **Say:**
 - "For a product your job depends on: stay with Next.js. It has years of fixes, libraries and people who know it."
 - "For a small live tool, or to see where the web could go: try Blood for an evening."
-- "What I take with me: a page with only text doesn't need 140 kB of JavaScript. That's worth thinking about in Next.js too."
+- "What I take with me: a static page doesn't need 140 kB of JavaScript. That's worth thinking about in Next.js too."
 
 **End with a question:** "Did you guess the right store at the start? Tell me which side you picked."
 
@@ -199,25 +200,31 @@ How to say each one, so the sentence is true in every case:
 
 - **"Blood is faster"** without naming what. Say what was measured: download, memory, delay.
 - **"Blood has no JavaScript."** The live page has 15 kB from the framework.
-- **"Next.js needs 196 MB."** Say "in this store, with 1,000 open windows".
+- **"Next.js needs 201 MB."** Say "in this store, with 1,000 open windows".
 - **"Production ready"** about Blood. Nothing here tests that.
+- **"Next.js loses visitors."** It happened only while the Mac had no free processor time, and we haven't measured it on a quiet one.
 - **Any number read off the stage.** Both stores share one Mac there.
 
 Say once, clearly: one small store, one Mac, localhost, only Chrome.
 
 ## Before you record
 
-1. Close everything else. A busy Mac makes both stores stutter.
-2. Start the stage and open `http://127.0.0.1:4400` in full screen. 1920×1080 looks best, and it also fits 1280×720.
+1. Close everything else. A busy Mac makes both stores stutter, and Next.js can lose visitors then. If the stage says "Connections failed", don't use that take.
+2. Start the stage:
    ```sh
    node sneaker-drop/stage/stage.ts
    ```
-3. Use the dark theme in the stores.
-4. Do one full rush as a warm-up, then press **Restock both**.
-5. Record the rush three times. It takes about 30 seconds, and the shelf is empty after about 9 seconds of buying.
-6. For scenes 4 and 6, start the stores on their own. [The store's README](../sneaker-drop/README.md) has the commands.
+3. Open `http://127.0.0.1:4400/video` and press **F** for full screen. Record this window. 1920×1080 looks best, and it also fits 1280×720.
+4. Open `http://127.0.0.1:4400/notes` in a second window of the same browser, on another screen. It shows what to say, and a clock to compare with the planned times.
+   **Right arrow** or **Next** shows the next step in both windows, and **left arrow** goes back. After a click inside a store, press Next in the notes, because the store has the keyboard then.
+   In the video window, 1 to 9 jump to a scene, and 0 to scene 10. Scenes with a store in them start with a full shelf.
+5. Use the dark theme in the stores. Do one full rush as a warm-up.
+6. Record the rush three times. It takes about 30 seconds, and the shelf is empty after about 9 seconds of buying.
+7. For the Network tab in scene 6, start the stores on their own. [The store's README](../sneaker-drop/README.md) has the commands.
 
-**Memory on the stage:** it counts like Activity Monitor and like the results table, but it shows one live moment. In test runs Blood showed 4 to 8 MB and Next.js up to 255 MB. Next.js goes above the table's 196.4 MB, because the stage sends in many more orders. Say the table's numbers out loud.
+**Memory on the stage:** it counts like Activity Monitor and like the results table, but it shows one live moment. In test runs Blood showed 4 to 8 MB and Next.js up to 255 MB. Next.js goes above the table's 201.3 MB, because the stage sends in many more orders. Say the table's numbers out loud.
+
+**What fills itself in:** the numbers, the code and the notes in `/video` come from the results, the stores and this plan. Reload the page after a change. A time without a valid result says "Not measured yet".
 
 ## Extra clips worth recording
 

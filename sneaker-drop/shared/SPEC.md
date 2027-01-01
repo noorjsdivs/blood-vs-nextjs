@@ -31,9 +31,13 @@ The [LiveVote rules](../../shared/SPEC.md) for the theme button, accessibility a
 The interface is black, white and lime. **Lime means yours:** the size you picked, the Buy button, and the label of the pair you bought.
 All other color comes from the shoes and the backdrop each one is shown on. Backdrops are the same in both themes.
 
+## On every page
+
+The header, and a footer: "Hundred is a demo. No payment is taken and nothing ships." with a link to "How a drop works". The main part fills the window below the header (`first-screen`), so the footer and the shoe's details start below the fold.
+
 ## Home `/`
 
-Heading: "100 pairs of each shoe. No second run." The open drop is large, the others small. The whole block is one link.
+Heading: "100 pairs of each shoe. No second run.", and one line that says how it goes. The open drop is large, the others small. The whole block is one link.
 Under each shoe: "63 pairs left", "Sold out", or the text in `opens`. Correct when the page loads, not live.
 
 ## Drop `/drops/{slug}`
@@ -52,7 +56,7 @@ Nothing moves on load, or with reduced motion.
 | Your size sells out while you look | **Pick another size.** | Size 42 just sold out (disabled) |
 | Someone was faster | **Too late for 42. Pick another.** | Buy for $140 |
 | You have a pair | | "Pair 38 is yours." and "See your order" |
-| Sold out | | "All 100 are gone." and "See other drops" |
+| Sold out | | "All 100 are gone." and "See every pair" |
 | Not open yet | | "This drop hasn't opened yet." |
 
 - Without code the button always says "Buy for $140", and the browser itself asks for a size.
@@ -64,13 +68,23 @@ Nothing moves on load, or with reduced motion.
 **Accessibility.** Each radio is labelled "Size 42, 9 pairs left" or "Size 42, sold out". Arrow keys move between sizes. The boxes are decoration.
 A polite live region says "63 pairs left." at most once every 10 seconds, only after a change. The two bold messages are alerts.
 
+**Below the fold**, rendered on the server and never in the browser's code: the shoe's story and materials from the database, a size guide, and a link to every pair.
+
+## Every pair `/drops/{slug}/record`
+
+All 100 pair numbers in the order they sold, each with its size. Sold pairs are filled, the others are outlines, and yours is lime. Correct when the page loads, not live. Neither store adds its own script to it.
+One line sums it up: "46 sold, 54 left. The newest sold 28 seconds after the first." or "All 100 sold in 41 seconds." Times are whole seconds, then minutes from 2 minutes, then hours from 2 hours.
+Paperboy comes sold out, with 100 orders in `seed.sql` (made by `make-seed.mjs`).
+
+After a rush this page is the proof: no number is missing, and the database can't hold one twice.
+
 ## Your pair `/drops/{slug}/pairs/{n}`
 
 "Pair 38 of 100 is yours", then the label from the end of the box: shoe, size, price. Only the buyer's browser can open it. Anyone else gets the 404 page.
 
 ## How it works `/about`
 
-Static text, the same in both apart from the stack's name. This is the "0 KB JavaScript" page: neither app adds its own script to it.
+Static: a drop in four steps with small drawn walls, four questions, and what this version is made of. The same in both apart from the stack's name and its parts. This is the "0 KB JavaScript" page: neither app adds its own script to it.
 
 ## The stage
 
@@ -83,21 +97,33 @@ The shoppers run in their own processes, outside both servers.
 
 Both stores are restocked first, so every run starts the same. Nobody orders until everyone is connected to both stores. The shoppers leave 3 seconds after the last order.
 
-**Restock both** puts all 100 pairs back, and sends the shoppers away if they are still there. **Reload on slow 4G** loads both again at the same moment, with an empty cache,
+**What you see.** Above each store stands its name. In the middle of the bar, both stores share one row per reading, with a bar for each. Lower is better in every row.
+On the right, four steps say where the rush is: 100 pairs on each shelf, the shoppers arrive, they all want to buy, everybody has an answer.
+
+**Hide names** calls them Store A and Store B and hides the readings, for the opening of the video. Nothing on the stage says which is which then.
+
+**Every pair** opens each store's list of all 100 pairs, as the proof after a rush.
+
+**Restock** puts all 100 pairs back, and sends the shoppers away if they are still there. **Try slow 4G** loads both again at the same moment, with an empty cache,
 through a slow connection made by the stage: 150 ms there and back, 1.6 Mbit/s down, 0.75 Mbit/s up, for each store. The next crowd or restock goes back to the normal connection.
 
-The stage starts its own two stores with new databases, and stops them at the end. It uses the same crowd list as `tests/crowd.ts`. One line under the buttons says what is happening.
+The stage starts its own two stores with new databases, and stops them at the end. It uses the same crowd list as `tests/crowd.ts`. One line under the steps says what is happening.
 A reading that hasn't been measured yet says "not yet".
 
 | Reading | How it is measured, the same way for both |
 |---|---|
-| Stock live | From the start of the reload until the page's request for live stock reaches the store. The page is visible before that, and buying already works |
-| Delay | From a shopper sending an order until a different shopper's connection shows that pair as sold. Middle value of the last 50 sales. Includes the wait of up to 50 ms |
-| Memory | Memory of the server and all its child processes, as Activity Monitor shows it, read about once a second |
-| Oversold | Orders confirmed beyond 100, plus any pair number given out twice. Must stay 0 |
+| Live stock on slow 4G | From the start of the reload until the page's request for live stock reaches the store. The page is visible before that, and buying already works |
+| Until others see a sale | From a shopper sending an order until a different shopper's connection shows that pair as sold. Middle value of the last 50 sales. Includes the wait of up to 50 ms |
+| Memory of the server | The server and all its child processes, as Activity Monitor shows them, read about once a second |
+| Pairs sold twice | Orders confirmed beyond 100, plus any pair number given out twice. Must stay 0 |
 
 **The stage is for showing, not for the results.** Both stores share one Mac there and slow each other down. The numbers in `RESULTS.md` come from
 `bench/`, one store at a time.
+
+### The video walkthrough
+
+`/video` shows the scenes of `docs/video-plan.md` full screen, moved with the arrow keys. `/notes` shows the plan's words for the current scene in a second window, and can move both.
+Nothing in them is typed in twice: numbers come from `bench/results`, code from the stores, notes from the plan. A time without a valid result says "Not measured yet".
 
 ## Tests, on both stores
 

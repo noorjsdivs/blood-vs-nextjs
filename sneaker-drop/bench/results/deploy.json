@@ -1,6 +1,6 @@
 {
  "about": "Deploy folder in KB. images: the image library Next.js adds by itself. This store never uses it.",
- "date": "2027-01-01T08:29:01.225Z",
+ "date": "2027-01-01T09:52:18.932Z",
  "machine": {
   "cpu": "Apple M4 Pro",
   "cores": 14,
@@ -13,12 +13,12 @@
  "rows": [
   {
    "app": "blood",
-   "kb": 6706,
+   "kb": 6728,
    "imagesKB": 0
   },
   {
    "app": "next",
-   "kb": 33512,
+   "kb": 33661,
    "imagesKB": 18919
   }
  ]

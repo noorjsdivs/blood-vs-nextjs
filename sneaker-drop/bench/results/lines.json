@@ -1,6 +1,6 @@
 {
  "about": "Lines of code per file, without blank lines and comments.",
- "date": "2027-01-01T08:28:57.199Z",
+ "date": "2027-01-01T09:52:17.934Z",
  "machine": {
   "cpu": "Apple M4 Pro",
   "cores": 14,
@@ -32,8 +32,8 @@
    "group": "app",
    "type": "blood",
    "file": "blood/contract/types.blood",
-   "lines": 22,
-   "characters": 722
+   "lines": 23,
+   "characters": 787
   },
   {
    "app": "blood",
@@ -72,16 +72,16 @@
    "group": "app",
    "type": "blood",
    "file": "blood/server/db.blood",
-   "lines": 99,
-   "characters": 4559
+   "lines": 111,
+   "characters": 4951
   },
   {
    "app": "blood",
    "group": "app",
    "type": "blood",
    "file": "blood/server/main.blood",
-   "lines": 240,
-   "characters": 10023
+   "lines": 246,
+   "characters": 10268
   },
   {
    "app": "blood",
@@ -96,8 +96,8 @@
    "group": "app",
    "type": "blood",
    "file": "blood/server/pages.blood",
-   "lines": 193,
-   "characters": 9748
+   "lines": 330,
+   "characters": 16909
   },
   {
    "app": "blood",
@@ -129,7 +129,7 @@
    "type": "blood",
    "file": "blood/ui/wall.blood",
    "lines": 174,
-   "characters": 6370
+   "characters": 6398
   },
   {
    "app": "blood",
@@ -176,8 +176,8 @@
    "group": "app",
    "type": "tsx",
    "file": "next/app/about/page.tsx",
-   "lines": 26,
-   "characters": 1152
+   "lines": 82,
+   "characters": 3494
   },
   {
    "app": "next",
@@ -208,16 +208,24 @@
    "group": "app",
    "type": "tsx",
    "file": "next/app/drops/[slug]/page.tsx",
-   "lines": 35,
-   "characters": 1512
+   "lines": 79,
+   "characters": 3254
   },
   {
    "app": "next",
    "group": "app",
    "type": "tsx",
    "file": "next/app/drops/[slug]/pairs/[pair]/page.tsx",
-   "lines": 50,
-   "characters": 2133
+   "lines": 56,
+   "characters": 2288
+  },
+  {
+   "app": "next",
+   "group": "app",
+   "type": "tsx",
+   "file": "next/app/drops/[slug]/record/page.tsx",
+   "lines": 53,
+   "characters": 2663
   },
   {
    "app": "next",
@@ -233,7 +241,7 @@
    "type": "tsx",
    "file": "next/app/drops/[slug]/wall.tsx",
    "lines": 123,
-   "characters": 4215
+   "characters": 4241
   },
   {
    "app": "next",
@@ -248,8 +256,8 @@
    "group": "app",
    "type": "tsx",
    "file": "next/app/layout.tsx",
-   "lines": 43,
-   "characters": 1589
+   "lines": 49,
+   "characters": 1923
   },
   {
    "app": "next",
@@ -257,15 +265,15 @@
    "type": "tsx",
    "file": "next/app/not-found.tsx",
    "lines": 13,
-   "characters": 594
+   "characters": 600
   },
   {
    "app": "next",
    "group": "app",
    "type": "tsx",
    "file": "next/app/page.tsx",
-   "lines": 47,
-   "characters": 1920
+   "lines": 57,
+   "characters": 2340
   },
   {
    "app": "next",
@@ -288,8 +296,8 @@
    "group": "app",
    "type": "ts",
    "file": "next/lib/db.ts",
-   "lines": 86,
-   "characters": 4114
+   "lines": 88,
+   "characters": 4410
   },
   {
    "app": "next",
@@ -312,8 +320,8 @@
    "group": "app",
    "type": "ts",
    "file": "next/lib/stock.ts",
-   "lines": 7,
-   "characters": 517
+   "lines": 8,
+   "characters": 586
   },
   {
    "app": "next",

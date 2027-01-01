@@ -13,6 +13,7 @@ priv const R_ASSET: u32 = 9u32
 priv const R_FONT: u32 = 10u32
 priv const R_SHOE: u32 = 11u32
 priv const R_HEALTH: u32 = 12u32
+priv const R_RECORD: u32 = 13u32
 priv const YEAR: str = "Path=/; Max-Age=31536000; SameSite=Lax"
 
 @derive(cli.Command)
@@ -161,6 +162,7 @@ pub layer Hundred: http.Exchange needs { sql.Db, http.SseHub, Site, Pulse, std.s
         b.add(.Get, "/about", R_ABOUT)?
         b.add(.Get, "/drops/{slug}", R_DROP)?
         b.add(.Get, "/drops/{slug}/pairs/{pair}", R_PAIR)?
+        b.add(.Get, "/drops/{slug}/record", R_RECORD)?
         b.add(.Post, "/theme", R_THEME)?
         b.add(.Post, "/api/drops/{slug}/buy", R_BUY)?
         b.add(.Post, "/api/drops/{slug}/restock", R_RESTOCK)?
@@ -191,9 +193,13 @@ priv fn reply(rid: u32, req: http.Request) -> http.Response needs { sql.Db, http
         let drops = list_drops() catch { e => return failed(e) }
         return home_page(look_of(req), drops)
     }
-    if rid == R_DROP || rid == R_PAIR {
+    if rid == R_DROP || rid == R_PAIR || rid == R_RECORD {
         let found = load_drop(slug_of(req), shopper_of(req)) catch { e => return failed(e) }
         let .Some(seen) = found else { return missing_page(look_of(req)) }
+        if rid == R_RECORD {
+            let orders = load_orders(seen.drop.id) catch { e => return failed(e) }
+            return record_page(look_of(req), move seen, orders)
+        }
         if rid == R_PAIR {
             if seen.pair == 0i64 || number(req.param(1u64) ?? "") != seen.pair { return missing_page(look_of(req)) }
             return pair_page(look_of(req), move seen)

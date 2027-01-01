@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { dropPath, pairPath, pairsText, peopleText, type Size } from "@/lib/stock";
+import { dropPath, pairPath, pairsText, peopleText, recordPath, type Size } from "@/lib/stock";
 import { countLeft, type Shelf, useStock } from "./use-stock";
 
 type WallProps = {
@@ -74,7 +74,7 @@ export function Wall({ slug, price, open, pair, late, initial }: WallProps) {
         ) : !open ? (
           <Done text="This drop hasn't opened yet." />
         ) : total === 0 ? (
-          <Done text="All 100 are gone." href="/" link="See other drops" />
+          <Done text="All 100 are gone." href={recordPath(slug)} link="See every pair" />
         ) : (
           <button
             type="submit"

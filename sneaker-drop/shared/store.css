@@ -55,6 +55,17 @@
   }
 }
 
+/* Boxes that are yours, outside the size picker */
+@utility mine {
+  --box: var(--color-lime);
+}
+
+/* Fills the window below the header (48 px, and 64 px from the md width), so what comes after starts below the fold. */
+@utility first-screen {
+  min-height: calc(100dvh - 3rem);
+  @variant md { min-height: calc(100dvh - 4rem); }
+}
+
 /* The column of the picked size. `size` is the label around a radio button and its stack. */
 @utility size {
   &:hover:not(:has(:disabled, :checked)) { --box: var(--text); }

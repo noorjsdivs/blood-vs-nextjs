@@ -25,7 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <div className="flex min-h-dvh flex-col">
+        <div>
           <header className="flex w-full items-center gap-5 px-gutter md:gap-8 md:py-2">
             <Link href="/" className="mr-auto inline-flex min-h-tap items-center font-display text-title font-bold tracking-tight">
               Hundred
@@ -41,6 +41,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <ThemeButton />
           </header>
           {children}
+          <footer className="flex flex-wrap items-center justify-between gap-x-8 border-t border-rule px-gutter py-2 text-sm text-muted">
+            <p className="py-2">Hundred is a demo. No payment is taken and nothing ships.</p>
+            <Link href="/about" className="inline-flex min-h-tap items-center font-medium text-text underline-offset-4 hover:underline">
+              How a drop works
+            </Link>
+          </footer>
         </div>
       </body>
     </html>

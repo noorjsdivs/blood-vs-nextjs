@@ -13,6 +13,7 @@ Both apps answer these requests with the same status, headers and bodies. The sh
 | `GET /` | All drops, by `id` |
 | `GET /drops/{slug}` | The drop with real stock in the HTML. `?late=42` adds the "too late" message if 42 is a real size. Unknown slug: 404 page |
 | `GET /drops/{slug}/pairs/{n}` | That order, if the `shopper` cookie matches. Otherwise the 404 page |
+| `GET /drops/{slug}/record` | All 100 pairs of the drop, and which of them are sold. Unknown slug: 404 page |
 | `GET /about` | Static page |
 | `GET /shoes/{slug}.svg`, `GET /fonts/…` | Files, the same bytes in both |
 

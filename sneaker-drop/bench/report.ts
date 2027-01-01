@@ -1,42 +1,15 @@
 // Fills the tables in ../RESULTS.md from results/*.json.
 //   node bench/report.ts           writes the tables
 //   node bench/report.ts --check   fails if RESULTS.md doesn't match the raw data
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { HERE, median } from "./lib.ts";
+import { compare, countLines, data, folderMB, kB, MB, ms, names, plain, quiet, s } from "./table.ts";
 
-type Row = Record<string, any> & { app: string };
-type File = { date: string; machine: Record<string, any>; rows: Row[] };
-const names = ["size", "live", "deploy", "lines", "load", "busy", "reload", "build-repeat", "build-clean"];
-const data: Record<string, File | undefined> = Object.fromEntries(names.map((n) => {
-  const file = join(HERE, `bench/results/${n}.json`);
-  return [n, existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : undefined];
-}));
-
-// A time counts only if the Mac was quiet: at most 2 of the 20 runs may have started with less than 40% of the processor free.
-const busyRuns = (file: string) => data[file]!.rows.filter((r) => r.freeBefore < 40).length;
-const quiet = (file: string) => !!data[file] && busyRuns(file) <= 2;
-
-type Format = (n: number) => string;
-const kB: Format = (n) => `${(n / 1000).toFixed(1)} kB`;
-const ms: Format = (n) => (n < 10 ? `${n.toFixed(1)} ms` : `${Math.round(n).toLocaleString("en-US")} ms`);
-const s: Format = (n) => `${n.toFixed(1)} s`;
-const MB: Format = (n) => `${n.toFixed(1)} MB`;
-const folderMB: Format = (kib) => `${((kib * 1024) / 1e6).toFixed(1)} MB`;
-const plain: Format = (n) => Math.round(n).toLocaleString("en-US");
-
-/** One table line. A winner is named only if the ranges don't overlap. */
-function line(label: string, file: string, pick: (r: Row) => number, format: Format, { timed = false, more = false } = {}) {
-  if (!data[file] || (timed && !quiet(file))) return `| ${label} | not yet | not yet | |`;
-  const cell = (app: string) => {
-    const v = data[file]!.rows.filter((r) => r.app === app).map(pick);
-    const [low, high] = [Math.min(...v), Math.max(...v)];
-    return { low, high, text: format(low) === format(high) ? format(median(v)) : `${format(median(v))} (${format(low)} to ${format(high)})` };
-  };
-  const [b, n] = [cell("blood"), cell("next")];
-  const bloodLower = b.high < n.low, nextLower = n.high < b.low;
-  const better = b.text === n.text ? "Same" : (more ? nextLower : bloodLower) ? "Blood" : (more ? bloodLower : nextLower) ? "Next.js" : "Too close to call";
-  return `| ${label} | ${b.text} | ${n.text} | ${better} |`;
+/** One table line. */
+function line(label: string, ...how: Parameters<typeof compare>) {
+  const c = compare(...how);
+  return c ? `| ${label} | ${c.blood.text}${c.blood.range} | ${c.next.text}${c.next.range} | ${c.better} |` : `| ${label} | not yet | not yet | |`;
 }
 const table = (...lines: string[]) => ["| | Blood | Next.js | Better |", "|---|---|---|---|", ...lines].join("\n");
 const timed = { timed: true };
@@ -55,9 +28,7 @@ const sizes = (path: string) => {
 };
 
 function lines() {
-  const rows = data.lines!.rows;
-  const sum = (app: string, group?: string) => rows.filter((r) => r.app === app && (!group || r.group === group)).reduce((n, r) => n + r.lines, 0);
-  const row = (label: string, group?: string) => { const [b, n] = [sum("blood", group), sum("next", group)]; return `| ${label} | ${plain(b)} | ${plain(n)} | ${b < n ? "Blood" : n < b ? "Next.js" : "Same"} |`; };
+  const row = (label: string, group?: string) => { const c = countLines(group); return `| ${label} | ${c.blood.text} | ${c.next.text} | ${c.better} |`; };
   return table(row("App", "app"), row("Config", "config"), row("Hot reload setup", "hot reload setup"), row("**All**"));
 }
 

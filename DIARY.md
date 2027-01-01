@@ -140,3 +140,14 @@ Written in one go, then about 2 minutes until all 35 tests passed. It had a head
 | My own load generator was partly holding Blood back | My mistake | Rewritten on plain sockets | ~4 min |
 | 160 new connections at once: thousands of failed answers from Next.js | Most likely macOS, which lets only 128 new connections wait. Not checked further | The test uses 96 | - |
 | The stage counted memory in another way than the results table: 15 and 242 MB, against 9.0 and 196.4 | My mistake | The stage now reads the same value as Activity Monitor | ~10 min |
+
+## Hundred, more pages and the video setup (1 Jan 2027)
+
+| What happened | Type | Fix | Cost |
+|---|---|---|---|
+| Blood refused a list of text as a global constant, and a label built inside a call | Blood's rule: text that is only borrowed must outlive its use | A local variable first. The messages named the exact line | ~1 min |
+| 25 of 480 pictures differed by 11 to 16 pixels around the Buy button | Surprise: Chrome sometimes draws the round corners differently, even when a page is compared with itself | The comparison looks up to 5 more times. A real difference would be there every time | ~5 min |
+| 5 older test lines counted the orders of all shoes, and one shoe now comes with 100 orders | Expected: the seed data grew | They count only the shoe they test | ~1 min |
+| The line numbers in the video plan were wrong again after the change | My mistake to type them in | The video finds the code by its text, and a test compares the plan with it | ~2 min |
+| On a 720 px high screen, pictures with three comparisons were cut off | My mistake. The new test found it | Bars grow with the height of the window | ~1 min |
+| Next.js lost 53 to 245 of 1,000 visitors in four runs on the stage, Blood none | Most likely the full Mac: 0.2% free. Next.js accepts connections on one thread, and macOS lets only 128 wait | Written down. Record only on a quiet Mac | ~5 min |

@@ -6,11 +6,11 @@ import { DatabaseSync } from "node:sqlite";
 import type { Size, Stock } from "./stock";
 
 /** `opens` is empty when the drop is open. */
-export type Drop = { id: number; slug: string; name: string; alt: string; price: number; opens: string; version: number; unsold: number };
+export type Drop = { id: number; slug: string; name: string; alt: string; price: number; opens: string; story: string; upper: string; sole: string; fit: string; version: number; unsold: number };
 type Order = { pair: number; size: number };
 
 const DROPS = `
-  SELECT d.id, d.slug, d.name, d.alt, d.price, d.opens, d.version, sum(s.unsold) AS unsold
+  SELECT d.id, d.slug, d.name, d.alt, d.price, d.opens, d.story, d.upper, d.sole, d.fit, d.version, sum(s.unsold) AS unsold
   FROM drops d JOIN stock s ON s.drop_id = d.id`;
 
 function open() {
@@ -26,6 +26,7 @@ function open() {
     version: db.prepare("SELECT version FROM drops WHERE id = ?"),
     sizes: db.prepare("SELECT size, made, unsold FROM stock WHERE drop_id = ? ORDER BY size"),
     order: db.prepare("SELECT pair, size FROM orders WHERE drop_id = ? AND shopper = ?"),
+    orders: db.prepare("SELECT size, placed_at AS placedAt FROM orders WHERE drop_id = ? ORDER BY pair"),
     take: db.prepare("UPDATE stock SET unsold = unsold - 1 WHERE drop_id = ? AND size = ? AND unsold > 0"),
     sold: db.prepare("SELECT sum(made) - sum(unsold) AS pair FROM stock WHERE drop_id = ?"),
     addOrder: db.prepare("INSERT INTO orders (drop_id, pair, size, shopper, placed_at) VALUES (?, ?, ?, ?, ?)"),
@@ -68,6 +69,9 @@ export function loadDrop(slug: string, shopper: string | null) {
     return { drop, sizes, order: (shopper && findOrder(drop.id, shopper)) || null };
   });
 }
+
+/** Orders by pair number. Pairs are numbered without gaps, so the first one is pair 1. */
+export const listOrders = (id: number) => sql().orders.all(id) as { size: number; placedAt: number }[];
 
 export function loadStock(id: number): Omit<Stock, "here"> {
   return transaction("DEFERRED", () => {

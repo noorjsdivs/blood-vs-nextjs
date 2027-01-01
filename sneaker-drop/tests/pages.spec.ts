@@ -34,7 +34,7 @@ test.describe("without JavaScript", () => {
     await page.getByRole("link", { name: "Watch the rest sell" }).click();
     await status(page, "Pair 1 is yours.");
     await expect(left(page)).toHaveText("99");
-    expect(app.sql("SELECT count(*) AS n FROM orders")).toMatchObject([{ n: 1 }]);
+    expect(app.sql("SELECT count(*) AS n FROM orders WHERE drop_id = 1")).toMatchObject([{ n: 1 }]);
   });
 });
 
@@ -128,6 +128,45 @@ test("a sold-out window comes back to life after a restock", async ({ app, page 
   await expect(buyButton(page)).toHaveText("Buy for $120");
 });
 
+test("every pair is listed in the order it sold, and yours is lime", async ({ app, page }) => {
+  await page.goto("/drops/switchback/record");
+  await expect(page).toHaveTitle("Every pair of Switchback | Hundred");
+  await status(page, "Nobody has bought a pair yet. All 100 are waiting.");
+  await sell(app, 43, 2);
+  await openDrop(page);
+  await size(page, 38).click();
+  await buyButton(page).click();
+  await page.getByRole("link", { name: "See every pair" }).click();
+  await expect(page.getByText(/^3 sold, 97 left\. The newest sold \d+ seconds? after the first\.$/)).toBeVisible();
+  const pairs = page.locator("main ol li");
+  await expect(pairs).toHaveCount(100);
+  expect((await pairs.allInnerTexts()).slice(0, 4).map((t) => t.split(/\s+/).slice(0, 2).join(" "))).toEqual(["1 43", "2 43", "3 38", "4 not"]);
+  const color = (i: number) => pairs.nth(i).evaluate((e) => getComputedStyle(e).backgroundColor);
+  expect([await color(0), await color(2), await color(3)]).toEqual(["rgb(244, 245, 240)", "rgb(200, 255, 61)", "rgba(0, 0, 0, 0)"]);
+  await page.getByRole("link", { name: "Back to Switchback" }).click();
+  await status(page, "Pair 3 is yours.");
+});
+
+test("a sold-out drop leads to its list, and an unknown shoe has none", async ({ app, page }) => {
+  await page.goto("/drops/paperboy");
+  await page.getByRole("link", { name: "See every pair", exact: true }).click();
+  await status(page, "All 100 sold in 41 seconds.");
+  await expect(page.locator("main ol li").getByText("not sold")).toHaveCount(0);
+  await page.goto("/drops/nightbus/record");
+  await status(page, "This drop hasn't opened yet. All 100 pairs are waiting.");
+  expect((await fetch(`${app.url}/drops/nope/record`)).status).toBe(404);
+});
+
+test("below the fold: the shoe's story, a size guide and the way to every pair", async ({ page }) => {
+  await openDrop(page);
+  const about = page.getByRole("complementary", { name: "About Switchback" });
+  await expect(about).toContainText("Red suede with a cream leather stripe");
+  await expect(about.getByText("26.5 cm")).toBeVisible();
+  await expect(about).not.toBeInViewport();
+  await about.getByRole("link", { name: "See every pair, in the order they sold" }).click();
+  await expect(page).toHaveURL(/\/drops\/switchback\/record$/);
+});
+
 test("a drop that isn't open can't be bought", async ({ page }) => {
   await openDrop(page, "nightbus");
   await status(page, "This drop hasn't opened yet.");
@@ -193,7 +232,7 @@ test("boxes only move with transform and opacity, and not with reduced motion", 
 });
 
 test("may be shown inside the stage, and nowhere else", async ({ app }) => {
-  for (const path of ["/", "/about", "/drops/switchback"]) {
+  for (const path of ["/", "/about", "/drops/switchback", "/drops/switchback/record"]) {
     const { headers } = await fetch(app.url + path);
     expect(headers.get("content-security-policy")).toMatch(/frame-ancestors 'self' http:\/\/127\.0\.0\.1:4400(;|$)/);
     expect(headers.get("origin-agent-cluster")).toBe("?1");
@@ -209,7 +248,7 @@ for (const [width, height] of [[360, 740], [390, 844], [720, 700], [768, 1024], 
       const shown = [...document.querySelectorAll<HTMLElement>("a, button, label.size")].filter((e) => e.offsetParent && !e.closest(".sr-only") && !e.matches("[href='#content']"));
       return { sideways: document.documentElement.scrollWidth - innerWidth, small: shown.filter((e) => e.getBoundingClientRect().height < 48).map((e) => e.innerText) };
     });
-    for (const path of ["/drops/switchback", "/drops/switchback?late=43", "/drops/paperboy", "/drops/nightbus", "/", "/about", "/nope"]) {
+    for (const path of ["/drops/switchback", "/drops/switchback?late=43", "/drops/paperboy", "/drops/nightbus", "/drops/paperboy/record", "/", "/about", "/nope"]) {
       await page.goto(path);
       expect(await fit(), path).toEqual({ sideways: 0, small: [] });
     }
