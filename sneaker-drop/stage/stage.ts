@@ -9,6 +9,7 @@ import { promisify } from "node:util";
 import { App, type Stack } from "../tests/store.ts";
 import type { Orders, Report } from "./shoppers.ts";
 import { SlowLink } from "./slow.ts";
+import { explainWindow, resultsPage } from "./results.ts";
 import { notesPage, PICTURE, videoPage } from "./video.ts";
 
 const PORT = 4400; // The stores allow only this address to show them.
@@ -66,6 +67,8 @@ function state() {
     : broken.length ? `Connections failed: ${broken.join(", ")}.` : note;
   const least = (key: "connected" | "served") => Math.min(...reports.map((r) => r?.[key] ?? 0)) / (shoppers || 1);
   return {
+    /** A page from before a restart shows stores that are gone, so it loads again. */
+    stage: process.pid,
     busy: phase !== "ready", status, step, shoppers,
     /** How far the current step is, from 0 to 1. The slower store counts. */
     done: step === "joining" ? least("connected") : step === "ordering" ? least("served") : 0,
@@ -170,13 +173,13 @@ async function slow() {
 // ---- The page ----
 /** One reading: Blood, the shared label, Next.js. */
 const reading = (name: string, label: string, unit: string, bar = true) => {
-  const number = `<span class="w-24 shrink-0 font-display text-title font-bold whitespace-nowrap tabular-nums"><span data-value="${name}" data-unit="${unit}" class="after:ml-1 after:text-base after:content-[attr(data-unit)] empty:font-sans empty:text-sm empty:font-normal empty:text-muted empty:before:content-['not_yet'] empty:after:hidden"></span></span>`;
-  const line = (from: string) => `<span class="min-w-0 flex-1" aria-hidden="true">${bar ? `<span class="reading-bar block ${from}"></span>` : ""}</span>`;
-  return `<tr data-reading="${name}"><td data-store="blood"><span class="flex h-9 items-center gap-3 text-right">${number}${line("origin-right")}</span></td><th scope="row" class="w-48 text-sm font-semibold">${label}</th><td data-store="next"><span class="flex h-9 items-center gap-3">${line("origin-left")}${number}</span></td></tr>`;
+  const number = (end = "") => `<span class="flex w-20 shrink-0 items-center font-display text-title font-bold whitespace-nowrap tabular-nums md:w-24 ${end}"><span data-value="${name}" data-unit="${unit}" class="${unit ? "after:ml-1 after:text-base after:content-[attr(data-unit)]" : ""} empty:font-sans empty:text-sm empty:font-normal empty:text-muted empty:before:content-['not_yet'] empty:after:hidden"></span></span>`;
+  const line = (from: string) => `<span class="hidden min-w-0 flex-1 md:block" aria-hidden="true">${bar ? `<span class="reading-bar block ${from}"></span>` : ""}</span>`;
+  return `<tr data-reading="${name}"><td data-store="blood"><span class="flex h-9 items-center justify-end gap-3">${number("justify-end")}${line("origin-right")}</span></td><th scope="row" class="w-36 text-sm font-semibold md:w-48"><button type="button" data-topic="${name}" class="w-full rounded-control py-1 underline decoration-rule underline-offset-4 enabled:hover:decoration-text disabled:no-underline">${label}</button></th><td data-store="next"><span class="flex h-9 items-center gap-3">${line("origin-left")}${number()}</span></td></tr>`;
 };
 const rows = [reading("live", "Live stock on slow 4G", "s"), reading("delay", "Until others see a sale", "ms"), reading("memory", "Memory of the server", "MB"), reading("twice", "Pairs sold twice", "", false)].join("");
 const version = JSON.parse(readFileSync(join(folder, "../next/package.json"), "utf8")).dependencies.next as string;
-const html = readFileSync(join(folder, "page.html"), "utf8").replace("ROWS", rows).replace("NEXT_VERSION", version).replace("BLOOD_URL", side.blood.app.url + DROP).replace("NEXT_URL", side.next.app.url + DROP);
+const html = readFileSync(join(folder, "page.html"), "utf8").replace("ROWS", rows).replace("EXPLAIN", () => explainWindow()).replace("NEXT_VERSION", version).replace("BLOOD_URL", side.blood.app.url + DROP).replace("NEXT_URL", side.next.app.url + DROP);
 const files: Record<string, [string, string | Buffer]> = {
   "/stage.css": ["text/css", css.stdout],
   ...Object.fromEntries(["page", "video", "notes"].map((f) => [`/${f}.js`, ["text/javascript", readFileSync(join(folder, `${f}.js`))]])),
@@ -213,13 +216,14 @@ const server = createServer(async (req, res) => {
     windows.add(res);
     return res.on("close", () => windows.delete(res));
   }
+  // The stores share one theme cookie with these pages, because browsers share cookies between ports.
+  const theme = /(?:^|; )theme=(dark|light)(?:;|$)/.exec(req.headers.cookie ?? "")?.[1];
+  const themed = (text: string) => (theme ? text.replace("<html", `<html data-theme="${theme}"`) : text);
   if (req.url!.split("?")[0] === "/") {
-    // The stores share one theme cookie with this page, because browsers share cookies between ports.
-    const theme = /(?:^|; )theme=(dark|light)(?:;|$)/.exec(req.headers.cookie ?? "")?.[1];
-    return res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "content-security-policy": "frame-ancestors 'self'" }).end(theme ? html.replace("<html", `<html data-theme="${theme}"`) : html);
+    return res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "content-security-policy": "frame-ancestors 'self'" }).end(themed(html));
   }
   // Made again on every load, so a change in the plan or a new result shows after a reload.
-  const page = { "/video": () => videoPage({ blood: side.blood.app.url, next: side.next.app.url }), "/notes": notesPage }[req.url!];
+  const page = { "/video": () => videoPage({ blood: side.blood.app.url, next: side.next.app.url }), "/notes": notesPage, "/results": () => themed(resultsPage()) }[req.url!];
   if (page) {
     try {
       const text = page();
@@ -232,4 +236,4 @@ const server = createServer(async (req, res) => {
   const file = files[req.url!];
   return file ? res.writeHead(200, { "content-type": file[0], "cache-control": "no-cache" }).end(file[1]) : res.writeHead(404).end();
 });
-server.listen(PORT, "127.0.0.1", () => console.log(`The stage is open at ${HERE}\nThe video: ${HERE}/video   Its notes, for a second window: ${HERE}/notes\nBlood ${side.blood.app.url}   Next.js ${side.next.app.url}\nPress Ctrl+C to stop all of it.`));
+server.listen(PORT, "127.0.0.1", () => console.log(`The stage is open at ${HERE}\nThe results: ${HERE}/results\nThe video: ${HERE}/video   Its notes, for a second window: ${HERE}/notes\nBlood ${side.blood.app.url}   Next.js ${side.next.app.url}\nPress Ctrl+C to stop all of it.`));

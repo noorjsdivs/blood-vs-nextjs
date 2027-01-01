@@ -110,7 +110,31 @@ Without blank lines, comments, generated files and shared files. Only Blood need
 | **All** | 1,107 | 904 | Next.js |
 <!-- /lines -->
 
-## 5. Times: only from a quiet Mac
+## 5. Where the gaps come from
+
+`bench/why.ts` takes the numbers above apart. The plain Node.js server has no Next.js in it: it only holds 1,000 live connections and sends them the same kind of message.
+
+<!-- why -->
+| Number | Part of Next.js's side | Size |
+|---|---|---|
+| Code on the product page | React | 72.2 kB |
+| Code on the product page | Next.js and the theme button | 68.2 kB |
+| Code on the product page | Our wall | 2.1 kB |
+| Memory with 1,000 connections | What a plain Node.js server needs | 54.2 MB |
+| Memory with 1,000 connections | Next.js and our store | 147.1 MB |
+| Deploy folder | An image library this store never uses | 19.4 MB |
+| Deploy folder | Next.js and our store | 15.1 MB |
+
+Each further connection costs Blood 1.2 kB and Next.js 138 kB. Blood's server has 1 thread, and the Next.js one 13.
+<!-- /why -->
+
+- **Code:** Next.js sends React and its own browser code with every page, and further pages share it. Blood sends one WebAssembly file per interactive part, with the framework inside.
+- **Memory:** about a quarter of the Next.js number is what Node.js needs for the connections alone. Blood's server is one program in machine code, without a garbage collector.
+- **Lines:** in Next.js a page gets its address from its folder, and hot reload is built in. In Blood we wrote both by hand.
+
+These are our readings of the numbers. Only the sizes in the table are measured.
+
+## 6. Times: only from a quiet Mac
 
 "Not yet" means there is no result that can be trusted. A time counts only if at least 18 of the 20 runs started with 40% or more of the processor free.
 The scripts are ready and tried out. Close other apps, plug the Mac in, and run `sneaker-drop/bench/run.sh --all`.

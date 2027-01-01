@@ -95,6 +95,7 @@ Three short comparisons, Blood left and Next.js right. Highlight only the lines 
 **Say:**
 - "This page never changes. Next.js still sends 140 kB of JavaScript. Blood sends none."
 - "On the live page the gap is smaller, because Blood needs 70 kB of WebAssembly and 15 kB of framework JavaScript."
+- **Why:** "Look inside the 142. React is 72, Next.js itself 68, and our live wall is only 2. You pay for the tools, not for the page."
 - "To be fair: most of the Next.js part is a fixed cost that the next pages share. In Blood, every interactive part brings its own file. In a big app this can look different."
 
 **Careful:** the Network tab counts headers too, so its numbers are slightly different. Put the table's numbers on screen.
@@ -117,6 +118,7 @@ Then the measured times: **[LOAD-VISIBLE]** and **[LOAD-LIVE]**.
 - First the answer to scene 1: "Blood is on the left, Next.js is on the right."
 - "Both sold exactly 100 pairs. Nobody got pair 101. That matters more than any speed number."
 - "Now look at memory. With 1,000 open windows, Blood uses 10 MB. Next.js uses 201."
+- **Why:** "Blood's server is one program in machine code. Next.js runs inside Node.js. And Node.js alone, without Next.js, needs 54 MB for these 1,000 connections. So not all of it is Next.js."
 - Then the times: **[DELAY]** and **[ORDERS]**.
 
 **Careful:** the delay includes a wait of up to 50 ms that we chose for both stores. Say it, or people will think both are slow.
@@ -129,6 +131,7 @@ This is the scene where Next.js can shine. Give it real time.
 
 **Say:**
 - "Next.js needed less code: 904 lines, and Blood 1,107. 71 of Blood's lines only set up hot reload."
+- **Why:** "In Next.js, a folder is an address. In Blood I wrote every address by hand."
 - "Saving a file: **[RELOAD]**. Building for production: **[BUILD]**."
 - "And when I'm stuck in Next.js, I find an answer in seconds. For Blood there is the source code."
 
@@ -177,7 +180,7 @@ Short and honest, about 15 seconds each. All of them are in [the diary](../DIARY
 
 ## Gaps to fill
 
-The timed tests start by themselves when the Mac is quiet. Then these come from [RESULTS.md, section 5](../sneaker-drop/RESULTS.md).
+The timed tests start by themselves when the Mac is quiet. Then these come from [RESULTS.md, section 6](../sneaker-drop/RESULTS.md).
 
 | Gap | What goes in | Scenes |
 |---|---|---|
@@ -223,6 +226,8 @@ Say once, clearly: one small store, one Mac, localhost, only Chrome.
 7. For the Network tab in scene 6, start the stores on their own. [The store's README](../sneaker-drop/README.md) has the commands.
 
 **Memory on the stage:** it counts like Activity Monitor and like the results table, but it shows one live moment. In test runs Blood showed 4 to 8 MB and Next.js up to 255 MB. Next.js goes above the table's 201.3 MB, because the stage sends in many more orders. Say the table's numbers out loud.
+
+**To explain something live:** press **What is happening?** on the stage, or click a reading's name. A window shows one sale in four steps, or why a number differs. It stays away while the names are hidden. `http://127.0.0.1:4400/results` has all results with their reasons on one page, for the end of the video or the description.
 
 **What fills itself in:** the numbers, the code and the notes in `/video` come from the results, the stores and this plan. Reload the page after a change. A time without a valid result says "Not measured yet".
 

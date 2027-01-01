@@ -4,6 +4,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { HERE, median } from "./lib.ts";
+import { splits } from "../stage/numbers.ts";
 import { compare, countLines, data, folderMB, kB, MB, ms, names, plain, quiet, s } from "./table.ts";
 
 /** One table line. */
@@ -41,7 +42,16 @@ function machine() {
   return [`${m.cpu}, ${m.cores} cores, ${m.memoryGB} GB memory, macOS ${m.macOS}, Node.js ${m.node}, ${m.chrome}.`, "", "| Test | When | Runs per store | Processor free before a run | Load |", "|---|---|---|---|---|", ...rows].join("\n");
 }
 
+/** What Next.js's numbers are made of. */
+function why() {
+  const is = splits(), rows = (what: string, { format, next }: typeof is.code) => next.map(([label, n]) => `| ${what} | ${label} | ${format(n)} |`);
+  const { threads } = data.why!.rows[0] as any;
+  return ["| Number | Part of Next.js's side | Size |", "|---|---|---|", ...rows("Code on the product page", is.code), ...rows("Memory with 1,000 connections", is.memory), ...rows("Deploy folder", is.deploy), "",
+    `Each further connection costs Blood ${is.perWindow.blood.text} and Next.js ${is.perWindow.next.text}. Blood's server has ${threads.blood} thread${threads.blood === 1 ? "" : "s"}, and the Next.js one ${threads.next}.`].join("\n");
+}
+
 const sections: Record<string, () => string> = {
+  why,
   drop: () => sizes(DROP),
   about: () => sizes("/about"),
   home: () => sizes("/"),

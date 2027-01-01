@@ -2,8 +2,10 @@
 // Nothing here is typed in twice. Numbers come from bench/results, code from the stores, and the notes from the plan.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { median } from "../bench/lib.ts";
-import { compare, countLines, folderMB, kB, MB, ms, plain, s, type Compared, type Row } from "../bench/table.ts";
+import type { Compared } from "../bench/table.ts";
+import { bars, DROP, NUMBERS, parts, splits } from "./numbers.ts";
+
+export { NUMBERS };
 
 const store = join(import.meta.dirname, ".."), repo = join(store, "..");
 const read = (file: string) => readFileSync(join(store, file), "utf8");
@@ -72,44 +74,8 @@ function code(name: string, parts: Part[]) {
 const codeShot = ({ title, blood, next }: (typeof CODE)[keyof typeof CODE]) =>
   `<div class="flex h-full flex-col gap-4 px-gutter py-8"><h2 class="font-display text-question-sm font-bold">${title}</h2><div class="code grid min-h-0 flex-1 grid-cols-2 gap-gutter" data-step data-lights>${code("Blood", blood)}${code("Next.js", next)}</div></div>`;
 
-// ---- Numbers ----
-const DROP = "/drops/switchback", timed = { timed: true };
-const size = (path: string, pick: (page: any) => number) => compare("size", (r) => pick(r.pages[path]), kB);
-const code_ = (p: any) => p.javascript + p.wasm;
-/** The voting app has its own raw data. */
-function votes(): Compared {
-  const { rows } = JSON.parse(readFileSync(join(repo, "bench/results/size.json"), "utf8")) as { rows: Row[] };
-  const cell = (app: string) => { const middle = median(rows.filter((r) => r.app === app).map((r) => r.pages["/p/1"].js + r.pages["/p/1"].wasm)); return { middle, text: kB(middle), range: "" }; };
-  return { blood: cell("blood"), next: cell("next"), better: "Blood" };
-}
-const sentence = (one: string, pick: (r: Row) => number) => compare("size", pick, kB)![one as "blood"].text;
-export const NUMBERS = () => ({
-  votes: votes(),
-  textPage: size("/about", (p) => p.javascript),
-  textPageAll: size("/about", (p) => p.total),
-  dropCode: size(DROP, code_),
-  dropAll: size(DROP, (p) => p.total),
-  visible: compare("load", (r) => r.lcp["slow 4G"][DROP], ms, timed),
-  live: compare("load", (r) => r.live["slow 4G"], ms, timed),
-  memory: compare("live", (r) => r["1000"].mb, MB),
-  delay: compare("live", (r) => r["1000"].oneWindowMs, ms, timed),
-  orders: compare("busy", (r) => r.orders.perSecond, plain, { timed: true, more: true }),
-  deploy: compare("deploy", (r) => r.kb, folderMB),
-  lines: countLines(),
-  reload: compare("reload", (r) => r.clientMs, ms, timed),
-  build: compare("build-clean", (r) => r.seconds, s, timed),
-});
-
-/** Two bars. The better one is lime, and nobody is better when the ranges overlap. */
-function bars(label: string, c: Compared | undefined, hint = "Lower is better") {
-  const top = c ? Math.max(c.blood.middle, c.next.middle) || 1 : 1;
-  const row = (name: "Blood" | "Next.js", key: "blood" | "next") => `<div class="grid grid-cols-[9rem_1fr] items-center"><dt class="text-lg font-semibold">${name}</dt>${
-    c ? `<dd class="bar-row flex items-center gap-4"><span class="h-full shrink-0 ${c.better === name ? "bg-lime" : "bg-bar"}" style="width:calc((100% - 16rem) * ${(c[key].middle / top).toFixed(4)} + 2px)"></span><span class="font-display text-question-sm font-bold whitespace-nowrap tabular-nums">${c[key].text}</span></dd>`
-      : `<dd class="bar-row flex items-center text-lg text-muted">Not measured yet</dd>`}</div>`;
-  const end = c?.better === "Too close to call" ? "Too close to call" : hint;
-  return `<div data-step class="flex flex-col gap-3"><div class="flex items-baseline justify-between gap-8"><h3 class="font-display text-title font-bold">${label}</h3><p class="text-muted">${end}</p></div><dl class="flex flex-col gap-2">${row("Blood", "blood")}${row("Next.js", "next")}</dl></div>`;
-}
 const page = (title: string, inside: string) => `<div class="scene-page mx-auto flex h-full max-w-page flex-col px-gutter"><h2 class="max-w-page font-display text-question-md font-bold text-balance">${title}</h2>${inside}</div>`;
+const because = (text: string) => `<p data-step class="max-w-page border-t border-rule pt-6 text-title">${text}</p>`;
 const list = (items: string[], numbered = false) => `<${numbered ? "ol" : "ul"} class="flex flex-col">${items.map((t, i) => `<li data-step class="flex gap-6 border-t border-rule py-5 font-display text-question-sm font-bold text-balance">${numbered ? `<span class="tabular-nums">${i + 1}.</span>` : ""}<span>${t}</span></li>`).join("")}</${numbered ? "ol" : "ul"}>`;
 
 // ---- The scenes ----
@@ -123,7 +89,7 @@ type Shot = {
   html?: string;
 };
 function shots(plan: Scene[]): Shot[] {
-  const n = NUMBERS();
+  const n = NUMBERS(), is = splits();
   const wrong = plan.find((p) => p.n === 10)!.body.split("\n").filter((l) => /^\| (Blood|Next\.js|Both) \|/.test(l)).map((l) => l.slice(1, -1).split("|").map((c) => c.trim()) as [string, string]);
   const rows: [string, Compared | undefined][] = [
     ["Code on the product page", n.dropCode], ["JavaScript on a static page", n.textPage], ["Memory with 1,000 visitors", n.memory], ["Deploy folder", n.deploy], ["Lines of code", n.lines],
@@ -141,11 +107,13 @@ function shots(plan: Scene[]): Shot[] {
     { scene: 5, html: codeShot(CODE.wall) },
     { scene: 5, html: codeShot(CODE.pulse) },
     { scene: 6, html: page("A page that never changes", bars("JavaScript", n.textPage) + bars("Whole page, with fonts and styles", n.textPageAll)) },
-    { scene: 6, html: page("The product page, with live stock", bars("Code", n.dropCode) + `<p data-step class="max-w-page text-lg">Blood sends ${sentence("blood", (r) => r.pages[DROP].wasm)} of WebAssembly, and ${sentence("blood", (r) => r.pages[DROP].javascript)} of JavaScript from its framework.</p>` + bars("Whole page", n.dropAll)) },
+    { scene: 6, html: page("The product page, with live stock", bars("Code", n.dropCode) + bars("Whole page", n.dropAll)) },
+    { scene: 6, html: page("What that code is made of", parts(is.code) + because("Further pages in Next.js share most of this. In Blood, each interactive part brings its own file.")) },
     { scene: 7, frame: "stage", view: { names: false, readings: "live" }, restock: true },
     { scene: 7, html: page("The product page on slow 4G", bars("Until you see it", n.visible) + bars("Until the stock is live", n.live)) },
     { scene: 8, frame: "stage", view: { names: true, readings: "all" }, restock: true },
-    { scene: 8, html: page("1,000 visitors at the same time", bars("Memory of the server", n.memory) + bars("Until others see a sale", n.delay) + bars("Orders per second", n.orders, "More is better")) },
+    { scene: 8, html: page("1,000 visitors at the same time", bars("Memory of the server", n.memory) + bars("Until others see a sale", n.delay) + bars("Orders per second", n.orders, { hint: "More is better" })) },
+    { scene: 8, html: page("Why the memory differs", parts(is.memory) + because("Blood’s server is one program in machine code. Next.js runs inside Node.js, a whole JavaScript engine.")) },
     { scene: 9, html: page("A day of working with it", bars("Lines of code", n.lines) + bars("From saving a file to seeing it", n.reload) + bars("Clean build", n.build)) },
     { scene: 10, html: page("What went wrong", `<dl class="flex flex-col">${wrong.map(([side, text]) => `<div data-step class="grid grid-cols-[9rem_1fr] border-t border-rule py-5"><dt class="font-display text-title font-bold">${side}</dt><dd class="text-title">${inline(text)}</dd></div>`).join("")}</dl>`) },
     { scene: 11, html: `<div class="mx-auto flex h-full max-w-page flex-col justify-center gap-4 px-gutter py-6"><h2 class="font-display text-question-sm font-bold">The full table</h2><table class="w-full table-fixed border-collapse text-left"><thead><tr><td></td><th scope="col" class="px-2 text-lg">Blood</th><th scope="col" class="px-2 text-lg">Next.js</th></tr></thead><tbody>${rows.map(([label, c]) => `<tr data-step class="border-t border-rule"><th scope="row" class="py-2.5 pr-8 text-lg font-semibold">${label}</th>${cell(c, "blood", "Blood")}${cell(c, "next", "Next.js")}</tr>`).join("")}</tbody></table></div>` },
@@ -155,16 +123,15 @@ function shots(plan: Scene[]): Shot[] {
 }
 
 // ---- The two pages ----
-const head = (title: string, script: string) => `<!doctype html>
-<html lang="en" data-theme="dark">
+export const head = (title: string, script: string) => `<!doctype html>
+<html lang="en"${script === "results" ? "" : ' data-theme="dark"'}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/stage.css">
-<script type="module" src="/${script}.js"></script>
-</head>`;
+${script === "results" ? "" : `<script type="module" src="/${script}.js"></script>\n`}</head>`;
 
 export function videoPage(urls: { blood: string; next: string }) {
   const plan = readPlan();
@@ -194,7 +161,7 @@ export function notesPage() {
     <p id="lost" class="text-lg font-semibold">Open /video in another window of this browser.</p>
     ${plan.map((p) => `<article hidden data-scene="${p.n}" class="flex max-w-page flex-col gap-4"><h1 class="font-display text-question-sm font-bold text-balance">${p.n}. ${escape(p.title)}</h1><p class="text-muted tabular-nums">Planned from ${p.from} to ${p.to}</p>${markdown(p.body)}</article>`).join("\n    ")}
   </div>
-  <nav aria-label="Scenes" class="border-l border-rule py-4"><ol class="flex flex-col">${plan.map((p) => `<li><button type="button" data-go="${p.n}" class="flex min-h-tap w-full items-center gap-3 px-4 text-left hover:bg-hover aria-[current=step]:bg-text aria-[current=step]:text-page"><span class="w-6 text-right tabular-nums">${p.n}</span>${escape(p.title)}</button></li>`).join("")}</ol><p class="px-4 pt-4 text-sm text-muted">${all.length} pictures. Right and left arrow move both windows.</p></nav>
+  <nav aria-label="Scenes" class="border-l border-rule py-4"><ol class="flex flex-col">${plan.map((p) => `<li><button type="button" data-go="${p.n}" class="flex min-h-tap w-full items-center gap-3 px-4 text-left hover:bg-hover aria-[current=step]:bg-text aria-[current=step]:text-page"><span class="w-6 shrink-0 text-right tabular-nums">${p.n}</span>${escape(p.title)}</button></li>`).join("")}</ol><p class="px-4 pt-4 text-sm text-muted">${all.length} pictures. Right and left arrow move both windows.</p></nav>
 </main>
 </body></html>`;
 }

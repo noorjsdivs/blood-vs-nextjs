@@ -151,3 +151,6 @@ Written in one go, then about 2 minutes until all 35 tests passed. It had a head
 | The line numbers in the video plan were wrong again after the change | My mistake to type them in | The video finds the code by its text, and a test compares the plan with it | ~2 min |
 | On a 720 px high screen, pictures with three comparisons were cut off | My mistake. The new test found it | Bars grow with the height of the window | ~1 min |
 | Next.js lost 53 to 245 of 1,000 visitors in four runs on the stage, Blood none | Most likely the full Mac: 0.2% free. Next.js accepts connections on one thread, and macOS lets only 128 wait | Written down. Record only on a quiet Mac | ~5 min |
+| Blood's framework compares views before it changes the page, like React does | Surprise | So "no virtual DOM" is not a reason for anything here. Checked in its README before writing any reason down | ~5 min |
+| A plain Node.js server needs 54 MB for 1,000 live connections, without Next.js | Surprise | `bench/why.ts` measures it, and every explanation of the memory says it | ~10 min |
+| In a narrow browser window the stage showed only the Blood store | My mistake: it was fixed to 1280 px | Both stores now stay next to each other at any width | ~10 min |

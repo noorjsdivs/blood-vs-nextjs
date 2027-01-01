@@ -4,7 +4,7 @@ const all = (q) => [...document.querySelectorAll(q)];
 const status = find("#status"), said = find("#said"), form = find("#send"), sendButton = find("#send button"), slowButton = find("#slow"), pairsButton = find("#pairs");
 const frames = all("iframe");
 const SHOW = { live: (n) => n.toFixed(1), delay: (n) => n.toFixed(0), memory: (n) => n.toFixed(0), twice: String };
-let busy = false, crowd = 0;
+let busy = false, crowd = 0, stage;
 
 // ---- Names ----
 // For the opening of the video: nothing on the page says which store is which.
@@ -24,6 +24,10 @@ function setView(next) {
   find("#question").hidden = view.readings !== "none";
   for (const row of all("[data-reading]")) row.hidden = view.readings !== "all" && view.readings !== row.dataset.reading;
   status.textContent = say(words);
+  // An explanation would give the answer away.
+  find("#explain").close();
+  find("#explain-open").hidden = !view.names;
+  for (const b of all("th [data-topic]")) b.disabled = !view.names;
 }
 // The video walkthrough shows this page in a frame and sets what the scene needs.
 window.setView = setView;
@@ -34,6 +38,7 @@ find("#names").addEventListener("click", () => setView(view.names ? { names: fal
 const live = new EventSource("/live");
 live.onmessage = ({ data }) => {
   const state = JSON.parse(data);
+  if ((stage ??= state.stage) !== state.stage) return location.reload();
   for (const row of all("[data-reading]")) {
     const name = row.dataset.reading, values = Object.values(state.stores).map((s) => s[name]), top = Math.max(...values);
     Object.keys(state.stores).forEach((store, i) => {
@@ -79,6 +84,21 @@ function open(i, url) {
   loads[i] = 0;
   frames[i].src = url;
 }
+
+const stores = find("#stores");
+new ResizeObserver(() => stores.style.setProperty("--fit", Math.min(1, stores.clientWidth / 2 / 360))).observe(stores);
+
+// ---- The window that explains ----
+const explain = find("#explain");
+function about(topic) {
+  for (const s of all("[data-about]")) s.hidden = s.dataset.about !== topic;
+  for (const b of all("#explain [data-topic]")) b.setAttribute("aria-pressed", String(b.dataset.topic === topic));
+  if (!explain.open) explain.showModal();
+}
+for (const b of all("[data-topic]")) b.addEventListener("click", () => about(b.dataset.topic));
+find("#explain-open").addEventListener("click", () => about("sale"));
+// A click beside the window closes it.
+explain.addEventListener("click", (e) => { if (e.target === explain) { const r = explain.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) explain.close(); } });
 
 // ---- Buttons ----
 const press = async (path) => {

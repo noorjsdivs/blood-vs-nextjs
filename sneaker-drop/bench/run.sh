@@ -9,6 +9,7 @@ if curl -s -o /dev/null http://127.0.0.1:4400; then echo "Close the stage first.
 blood/build.sh >/dev/null
 (cd next && npm run build >/dev/null)
 for name in lines deploy size live load busy reload; do node "bench/$name.ts"; done
+node bench/why.ts
 node bench/build.ts repeat
 if [ "${1:-}" = "--all" ]; then node bench/build.ts clean; fi
 node bench/report.ts

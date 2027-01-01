@@ -32,10 +32,12 @@ HUNDRED_KEY=demo npm start          # http://127.0.0.1:4201
 Build both stores first. The stage starts its own two stores, so the ones above can stay open or closed.
 
 ```sh
-node sneaker-drop/stage/stage.ts    # http://127.0.0.1:4400, for windows from 1280 px wide
+node sneaker-drop/stage/stage.ts    # http://127.0.0.1:4400. Best from 1280 px wide
 ```
 
 Press "Send in 1,000 shoppers", and afterwards "Every pair" to see all 100 in the order they sold. Ctrl+C stops the stage and its stores. **The numbers on it are for showing, not results:** both stores share one Mac there.
+
+Press "What is happening?" or a reading's name for an explanation. All results with their reasons are at `http://127.0.0.1:4400/results`.
 
 The video's scenes are at `http://127.0.0.1:4400/video`, and the speaker notes for a second window at `http://127.0.0.1:4400/notes`. The arrow keys move both. [The plan](../docs/video-plan.md) explains the rest.
 

@@ -1,5 +1,6 @@
 // The stage with both stores in it. Everything here goes through the page, the way you use it on camera.
 import { type ChildProcess, spawn } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { test } from "./playwright.ts";
 import { expect, type Page } from "./app.ts";
 
@@ -76,7 +77,7 @@ test("restocking sends the shoppers away and fills both shelves", async ({ page 
 
 test("reloading on slow 4G measures both, and a crowd goes back to the normal connection", async ({ page }) => {
   const normal = await addresses(page);
-  await press(page, /slow 4G/);
+  await press(page, /^Try slow 4G/);
   await expect(status(page)).toHaveText("Stock is live in both stores.", { timeout: 30_000 });
   const times = await reading(page, "live");
   // One round trip to connect, one for the page, and then the code. Anything faster didn't go through the slow link.
@@ -90,7 +91,7 @@ test("reloading on slow 4G measures both, and a crowd goes back to the normal co
 });
 
 test("pressing buttons quickly one after another never mixes things up", async ({ page }) => {
-  const buttons = [/^Send/, /^Restock/, /slow 4G/];
+  const buttons = [/^Send/, /^Restock/, /^Try slow 4G/];
   // Without waiting for a button to be ready, as a hurried person would.
   for (const i of [1, 2, 1, 0, 1, 1, 2, 0, 1]) await page.getByRole("button", { name: buttons[i]! }).click({ force: true });
   await expect(status(page)).toHaveText("All 100 pairs are back in both stores.");
@@ -158,6 +159,78 @@ test("every pair: after a run, both lists show exactly what was sold", async ({ 
     await expect(store(page, name).getByRole("heading", { name: "Every pair of Switchback" })).toBeVisible();
     await expect(store(page, name).locator("main ol li").filter({ hasNotText: "not sold" })).toHaveCount(sold);
   }
+});
+
+const topics = { live: "Until the stock is live, on slow 4G", delay: "Until others see a sale", memory: "Server memory with 1,000 visitors", twice: "Why no pair is sold twice" };
+test("the window explains a sale and every reading, and stays closed while the names are hidden", async ({ page }) => {
+  const explain = page.locator("#explain");
+  await press(page, /^What is happening/);
+  await expect(explain.getByRole("heading", { name: "What happens in one sale" })).toBeVisible();
+  await expect(explain.getByRole("listitem")).toHaveCount(4);
+  await page.keyboard.press("Escape");
+  await expect(explain).toBeHidden();
+  // Each label in the middle opens its own explanation.
+  for (const [id, title] of Object.entries(topics)) {
+    await page.locator(`#readings [data-topic=${id}]`).click();
+    await expect(explain.getByRole("heading", { name: title })).toBeVisible();
+    await expect(explain.locator("section:visible")).toHaveCount(1);
+    await page.keyboard.press("Escape");
+  }
+  await press(page, /^Hide names/);
+  await expect(page.getByRole("button", { name: /^What is happening/ })).toBeHidden();
+  for (const b of await page.locator("#readings [data-topic]").all()) await expect(b).toBeDisabled();
+});
+
+for (const [width, height] of [[390, 844], [549, 853], [900, 1000], [1200, 800]] as const)
+  test(`a narrow window, ${width}x${height}, still shows both stores next to each other`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+    const boxes = await Promise.all(["blood", "next"].map((n) => page.locator(`iframe[name=${n}]`).boundingBox()));
+    expect(Math.abs(boxes[0]!.width - boxes[1]!.width)).toBeLessThan(1);
+    expect(boxes[0]!.y).toBe(boxes[1]!.y);
+    expect(boxes[1]!.x).toBeCloseTo(width / 2, 0);
+    for (const name of ["blood", "next"]) {
+      // The whole wall with its sizes, and the button below it. Nothing is cut off at the side.
+      const look = await store(page, name).locator("fieldset").evaluate((wall) => ({
+        wall: wall.getBoundingClientRect().bottom, buy: [...document.querySelectorAll("button")].find((b) => b.textContent!.startsWith("Buy"))!.getBoundingClientRect().toJSON(), high: innerHeight, sideways: document.documentElement.scrollWidth - innerWidth, wide: innerWidth,
+      }));
+      expect(look.wall).toBeLessThanOrEqual(look.buy.top);
+      expect(look.buy.bottom).toBeLessThanOrEqual(look.high);
+      expect(look.sideways).toBe(0);
+      expect(look.wide).toBeGreaterThanOrEqual(359);
+    }
+    // Every explanation can be read there too.
+    await press(page, /^What is happening/);
+    expect(await page.locator("#explain").evaluate((d) => d.scrollWidth - d.clientWidth)).toBe(0);
+  });
+
+test("every explanation fits a 1280x720 recording", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  for (const id of ["sale", ...Object.keys(topics)]) {
+    await page.evaluate((id) => document.querySelector<HTMLElement>(`#explain [data-topic=${id}]`)!.click(), id);
+    expect(await page.locator("#explain").evaluate((d) => d.scrollHeight - d.clientHeight), id).toBe(0);
+  }
+});
+
+test("the results page says what RESULTS.md says, with a reason for each", async ({ page }) => {
+  const results = readFileSync(`${import.meta.dirname}/../RESULTS.md`, "utf8");
+  await page.goto("/results");
+  const rows = { code: "**JavaScript + WebAssembly**", memory: "1,000 live connections", deploy: "Deploy folder", lines: "**All**" };
+  for (const [id, label] of Object.entries(rows)) {
+    const [, , blood, next, better] = results.split("\n").find((l) => l.startsWith(`| ${label} |`))!.split("|").map((c) => c.trim().replace(/ \(.*/, ""));
+    await expect(page.locator(`#${id} dd`)).toHaveText([blood!, next!]);
+    await expect(page.locator(`#${id} dl > div:has(.bg-lime) dt`)).toHaveText(better!);
+    await expect(page.locator(`#${id}`).getByRole("heading", { name: "Why" })).toBeVisible();
+  }
+  // Every link at the top leads somewhere, and the limits are there.
+  for (const a of await page.locator("header a[href^='#']").all()) await expect(page.locator((await a.getAttribute("href"))!)).toHaveCount(1);
+  await expect(page.getByText("Nothing about maturity.")).toBeVisible();
+  for (const width of [360, 549, 768, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${width}`).toBe(0);
+  }
+  await page.getByRole("link", { name: "Back to both stores" }).click();
+  await expect(page.getByRole("button", { name: /^Send/ })).toBeVisible();
 });
 
 test("keyboard only", async ({ page }) => {

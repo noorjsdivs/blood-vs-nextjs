@@ -4,6 +4,8 @@
 @source "./page.html";
 @source "./stage.ts";
 @source "./video.ts";
+@source "./numbers.ts";
+@source "./results.ts";
 
 
 /* One step of the rush: a dot, the words, and how far it is. Set data-state to done or now, and --done from 0 to 1. */
@@ -46,9 +48,27 @@
   transition: transform 300ms var(--ease-board);
 }
 
+/* Each store keeps a readable phone layout in a narrow window: never under 360 px wide, and then shown smaller. --fit comes from page.js. */
+@utility shop-frame {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: calc(100% / var(--fit, 1));
+  height: calc(100% / var(--fit, 1));
+  transform: scale(var(--fit, 1));
+  transform-origin: 0 0;
+}
+
+/* The four steps of a sale light up one after another when the window opens. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-about="sale"]:not([hidden]) .sale-step { animation: sale-step 500ms calc(var(--at) * 700ms) var(--ease-board) backwards; }
+}
+@keyframes sale-step { from { opacity: 0.25; } }
+
 /* ---- The video walkthrough ---- */
 @theme {
   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  /* From here the whole stage fits one screen, with both stores in their wide layout. */
+  --breakpoint-wide: 80rem;
 }
 
 /* A step that isn't shown yet takes no space. Code is always there, and its step lights up the lines that matter. */
@@ -62,7 +82,7 @@
   padding-block: 8dvh 4dvh;
 }
 @utility bar-row {
-  height: 6.4dvh;
+  height: var(--bar-row, 6.4dvh);
 }
 @utility code-line {
   display: block;

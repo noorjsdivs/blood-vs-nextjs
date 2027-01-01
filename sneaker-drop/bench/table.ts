@@ -7,7 +7,7 @@ import { HERE, median } from "./lib.ts";
 export type Row = Record<string, any> & { app: string };
 type File = { date: string; machine: Record<string, any>; rows: Row[] };
 export const names = ["size", "live", "deploy", "lines", "load", "busy", "reload", "build-repeat", "build-clean"];
-export const data: Record<string, File | undefined> = Object.fromEntries(names.map((n) => {
+export const data: Record<string, File | undefined> = Object.fromEntries([...names, "why"].map((n) => {
   const file = join(HERE, `bench/results/${n}.json`);
   return [n, existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : undefined];
 }));

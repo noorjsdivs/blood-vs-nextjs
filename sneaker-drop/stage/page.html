@@ -9,22 +9,24 @@
 <script type="module" src="/page.js"></script>
 </head>
 <body>
-<main class="flex h-dvh min-w-320 flex-col">
+<main class="relative flex min-h-dvh flex-col wide:h-dvh">
   <h1 class="sr-only">The same store twice, side by side</h1>
+  <nav aria-label="Stage" class="flex h-11 shrink-0 items-center justify-end gap-1 border-b border-rule px-3 wide:absolute wide:top-0 wide:right-3 wide:z-10 wide:h-10 wide:border-0 wide:px-0">
+    <button id="explain-open" type="button" class="min-h-9 shrink-0 rounded-control px-3 text-sm font-semibold hover:bg-hover">What is happening?</button>
+    <a id="results" href="/results" class="inline-flex items-center min-h-9 shrink-0 rounded-control px-3 text-sm font-semibold hover:bg-hover">Results</a>
+    <button id="names" type="button" class="min-h-9 shrink-0 rounded-control px-3 text-sm font-semibold hover:bg-hover">Hide names</button>
+  </nav>
   <div class="grid h-10 shrink-0 grid-cols-2 items-center border-b border-rule">
-    <p class="flex items-baseline gap-3 px-6"><span data-name="blood" class="font-display text-title font-bold">Blood</span><span data-made class="text-sm text-muted">Version 0.0.28. The live wall runs as WebAssembly.</span></p>
-    <div class="flex items-center justify-between gap-3 px-6">
-      <p class="flex items-baseline gap-3"><span data-name="next" class="font-display text-title font-bold">Next.js</span><span data-made class="text-sm text-muted">Version NEXT_VERSION. The live wall runs as JavaScript.</span></p>
-      <button id="names" type="button" class="min-h-9 shrink-0 rounded-control px-3 text-sm font-semibold hover:bg-hover">Hide names</button>
-    </div>
+    <p class="flex items-baseline gap-3 px-3 md:px-6"><span data-name="blood" class="font-display text-title font-bold">Blood</span><span data-made class="text-sm text-muted">0.0.28<span class="hidden min-[100rem]:inline">, the live wall runs as WebAssembly</span></span></p>
+    <p class="flex items-baseline gap-3 px-3 md:px-6"><span data-name="next" class="font-display text-title font-bold">Next.js</span><span data-made class="text-sm text-muted">NEXT_VERSION<span class="hidden min-[100rem]:inline">, the live wall runs as JavaScript</span></span></p>
   </div>
   <!-- The line between the stores lies on top, so each store gets a full half: 640 px on a 1280 screen is its wide layout. -->
-  <div class="relative flex min-h-0 flex-1 after:pointer-events-none after:absolute after:inset-y-0 after:left-1/2 after:w-1 after:-translate-x-1/2 after:bg-rule">
-    <iframe title="Store built with Blood" name="blood" src="BLOOD_URL" class="min-w-0 flex-1 bg-page"></iframe>
-    <iframe title="Store built with Next.js" name="next" src="NEXT_URL" class="min-w-0 flex-1 bg-page"></iframe>
+  <div id="stores" class="relative flex h-[calc(100dvh-28rem)] min-h-[calc(42rem*var(--fit,1))] shrink-0 after:pointer-events-none after:absolute after:inset-y-0 after:left-1/2 after:w-1 after:-translate-x-1/2 after:bg-rule wide:h-auto wide:min-h-0 wide:flex-1 wide:shrink">
+    <div class="relative min-w-0 flex-1 overflow-hidden"><iframe title="Store built with Blood" name="blood" src="BLOOD_URL" class="shop-frame bg-page"></iframe></div>
+    <div class="relative min-w-0 flex-1 overflow-hidden"><iframe title="Store built with Next.js" name="next" src="NEXT_URL" class="shop-frame bg-page"></iframe></div>
   </div>
-  <div class="grid h-46 shrink-0 grid-cols-[20rem_1fr_20rem] items-center border-t-4 border-rule">
-    <section aria-label="Controls" class="flex flex-col gap-1.5 pl-6">
+  <div class="grid shrink-0 items-center gap-y-4 border-t-4 border-rule py-3 md:grid-cols-2 wide:h-46 wide:grid-cols-[20rem_1fr_20rem] wide:py-0">
+    <section aria-label="Controls" class="flex flex-col gap-1.5 px-3 md:px-6 wide:pr-0">
       <form id="send" class="flex flex-col gap-1.5">
         <fieldset class="grid grid-cols-3 gap-1">
           <legend class="sr-only">Shoppers</legend>
@@ -41,7 +43,7 @@
       </div>
     </section>
     <!-- Both stores share one label per row, and the bars grow away from it. -->
-    <div class="mx-auto w-full max-w-224 px-6">
+    <div class="mx-auto w-full max-w-224 px-3 md:order-last md:col-span-2 md:px-6 wide:order-none wide:col-span-1">
       <p id="question" hidden class="text-center font-display text-question-sm font-bold">Which one is Next.js?</p>
       <table id="readings" class="w-full table-fixed border-collapse">
         <caption class="sr-only">Live readings. Lower is better.</caption>
@@ -49,10 +51,10 @@
         <tbody>
           ROWS
         </tbody>
-        <tfoot><tr><td></td><td class="w-48 text-center text-sm text-muted">Lower is better</td><td></td></tr></tfoot>
+        <tfoot><tr><td></td><td class="w-36 text-center text-sm text-muted md:w-48">Lower is better</td><td></td></tr></tfoot>
       </table>
     </div>
-    <section aria-label="What is happening" class="flex flex-col gap-1 pr-6">
+    <section aria-label="What is happening" class="flex flex-col gap-1 px-3 md:px-6 wide:pl-0">
       <ol id="steps" class="flex flex-col text-sm">
         <li data-step="full" class="step-line">100 pairs on each shelf</li>
         <li data-step="joining" class="step-line"><span><span data-crowd>1,000</span> shoppers arrive</span></li>
@@ -64,5 +66,6 @@
     </section>
   </div>
 </main>
+EXPLAIN
 </body>
 </html>

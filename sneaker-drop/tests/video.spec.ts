@@ -55,7 +55,9 @@ test("the opening gives no names away, and scene 8 shows them", async ({ page })
   const stagePage = page.frameLocator("#frame-stage iframe");
   await expect(stagePage.getByText("Which one is Next.js?")).toBeVisible();
   await expect(stagePage.getByText("Store A", { exact: true }).first()).toBeVisible();
-  await expect(stagePage.getByText("Blood", { exact: true })).toHaveCount(0);
+  // The closed window with the explanations has the names in it, so only what can be seen counts.
+  await expect(stagePage.getByText(/Blood|Next\.js(?!\?)/).filter({ visible: true })).toHaveCount(0);
+  await expect(stagePage.getByRole("button", { name: "What is happening?" })).toBeHidden();
   await page.keyboard.press("7");
   await expect(stagePage.getByText("Live stock on slow 4G")).toBeVisible();
   await expect(stagePage.getByText("Memory of the server")).toBeHidden();
@@ -95,9 +97,9 @@ test("the notes follow the video, and their buttons move it", async ({ context }
   await expect(notes.getByRole("heading", { level: 1 })).toHaveText("1. 1,000 people, 100 pairs");
   await notes.getByRole("button", { name: "Next" }).click();
   await expect(notes.getByRole("heading", { level: 1 })).toHaveText("2. What is Blood, and the rules");
-  await expect(notes.locator("#steps")).toHaveText("Picture 2 of 20, step 0 of 3");
+  await expect(notes.locator("#steps")).toHaveText("Picture 2 of 22, step 0 of 3");
   await notes.keyboard.press("ArrowRight");
-  await expect(notes.locator("#steps")).toHaveText("Picture 2 of 20, step 1 of 3");
+  await expect(notes.locator("#steps")).toHaveText("Picture 2 of 22, step 1 of 3");
   await expect(video.getByText("The server is one program.")).toBeVisible();
   await expect(video.getByText("Only days old.")).toBeHidden();
   await notes.getByRole("button", { name: "The full table" }).click();

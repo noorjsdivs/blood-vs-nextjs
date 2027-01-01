@@ -88,7 +88,8 @@ Static: a drop in four steps with small drawn walls, four questions, and what th
 
 ## The stage
 
-`node stage/stage.ts` opens on `http://127.0.0.1:4400` and shows both running stores next to each other. For screens from 1280 px.
+`node stage/stage.ts` opens on `http://127.0.0.1:4400` and shows both running stores next to each other. From 1280 px everything fits one screen.
+In a narrower window both stores stay next to each other in their phone layout, never under 360 px wide and then shown smaller, and the controls and readings move below.
 
 **Send in shoppers.** 10, 200 or 1,000. The same shoppers go to both stores at the same moment: same order, same sizes, same timing, from a fixed list.
 They connect within 3 seconds. Orders start slowly and build up over 20 seconds: after `t` seconds, `(t / 20)²` of them have ordered.
@@ -101,6 +102,10 @@ Both stores are restocked first, so every run starts the same. Nobody orders unt
 On the right, four steps say where the rush is: 100 pairs on each shelf, the shoppers arrive, they all want to buy, everybody has an answer.
 
 **Hide names** calls them Store A and Store B and hides the readings, for the opening of the video. Nothing on the stage says which is which then.
+
+**What is happening?** opens a window with one sale in four steps. Clicking a reading's name opens the same window with its measured result and the reason. Both are off while the names are hidden.
+
+**Results**, at `/results`, shows every measured number, who is better and why, what a number is made of, what isn't measured yet, and what none of it proves. Numbers come from `bench/results`, and the limits from `RESULTS.md`.
 
 **Every pair** opens each store's list of all 100 pairs, as the proof after a rush.
 
