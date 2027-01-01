@@ -1,8 +1,16 @@
 # Blood programming language vs Next.js: the same full-stack app, built twice
 
+[![Subscribe to ReactBD on YouTube](https://img.shields.io/badge/YouTube-Subscribe-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@reactjsBD?sub_confirmation=1)
+[![Follow @reactbd on Medium](https://img.shields.io/badge/Medium-Follow-000000?style=for-the-badge&logo=medium&logoColor=white)](https://medium.com/@reactbd)
+[![Join the Discord](https://img.shields.io/badge/Discord-Join-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/emtX5zCUku)
+[![Visit reactbd.com](https://img.shields.io/badge/Website-reactbd.com-DC5842?style=for-the-badge&logo=react&logoColor=white)](https://reactbd.com/)
+[![Portfolio of Noor Mohammad](https://img.shields.io/badge/Portfolio-Noor%20Mohammad-333333?style=for-the-badge&logo=github&logoColor=white)](https://noormohammad.reactbd.com/)
+[![Buy Me a Coffee](https://img.shields.io/badge/Support-Buy%20Me%20a%20Coffee-B8860B?style=for-the-badge&logo=buymeacoffee&logoColor=white)](https://buymeacoffee.com/reactbd)
+
 [![Blood Programming Language Is Actually Insane: the video](video/youtube/thumbnail.jpg)](https://youtu.be/8nPyECoE5eo)
 
-**[Watch the full build on YouTube](https://youtu.be/8nPyECoE5eo)** (40 minutes), by [Noor Mohammad](https://noormohammad.reactbd.com/) from [ReactBD](https://www.youtube.com/@reactjsBD).
+**[Watch the full build on YouTube](https://youtu.be/8nPyECoE5eo)** (40 minutes), by [Noor Mohammad](https://noormohammad.reactbd.com/) from [ReactBD](https://www.youtube.com/@reactjsBD).<br>
+New to Blood? Start with the [Blood Language Full Course](https://www.youtube.com/watch?v=wHOxu4rz3fY). I write about it on [Medium](https://medium.com/@reactbd) too.
 
 One live sneaker store, built once in the new [Blood programming language](https://blood-lang.org) and once in [Next.js](https://nextjs.org), with the same design and the same tests. Then both were measured: server memory, speed, bundle size, hot reload and build time.
 
@@ -26,18 +34,6 @@ Blood is a new language from the team behind OpenCode. It compiles to machine co
 This is one small store on one Mac (Apple M4 Pro), all on localhost. Both stores were written with Claude, an AI. [All results, and what they don't prove](sneaker-drop/RESULTS.md).
 
 Blood is early pre-alpha, and its web framework is only days old. Use it to learn, not for a product you depend on.
-
-## Watch and follow
-
-| | |
-|---|---|
-| This video | [Blood Programming Language Is Actually Insane (I Tested It vs Next.js)](https://youtu.be/8nPyECoE5eo) |
-| New to Blood? | [Blood Language Full Course](https://www.youtube.com/watch?v=wHOxu4rz3fY) |
-| YouTube | [Subscribe to ReactBD](https://www.youtube.com/@reactjsBD?sub_confirmation=1) |
-| Website | [reactbd.com](https://reactbd.com/) and [my portfolio](https://noormohammad.reactbd.com/) |
-| Community | [Discord](https://discord.gg/emtX5zCUku) |
-| Articles | [Medium](https://medium.com/@reactbd) |
-| Support my work | [Buy Me a Coffee](https://buymeacoffee.com/reactbd) |
 
 If this project helped you, a star on GitHub helps other people find it.
 
