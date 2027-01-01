@@ -188,6 +188,8 @@ const files: Record<string, [string, string | Buffer]> = {
 };
 
 const server = createServer(async (req, res) => {
+  // The same Mac under its other name: go to the address the stores allow.
+  if (req.method === "GET" && req.headers.host === `localhost:${PORT}`) return res.writeHead(302, { location: HERE + new URL(req.url!, HERE).pathname }).end();
   // Only this page may press the buttons, and only under this address.
   if (req.headers.host !== `127.0.0.1:${PORT}`) return res.writeHead(403).end();
   if (req.method === "POST") {

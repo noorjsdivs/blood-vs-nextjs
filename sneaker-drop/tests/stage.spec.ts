@@ -251,6 +251,10 @@ test("no other site can press the buttons or show the stage", async ({ request }
     expect((await request.post("/restock", { headers })).status()).toBe(403);
   expect((await request.get("/", { headers: { host: "example.com:4400" } })).status()).toBe(403);
   expect((await request.get("/")).headers()["content-security-policy"]).toBe("frame-ancestors 'self'");
+  // "localhost" leads to the right address, but can't press anything.
+  const other = await request.get("/results", { headers: { host: "localhost:4400" }, maxRedirects: 0 });
+  expect([other.status(), other.headers().location]).toEqual([302, "http://127.0.0.1:4400/results"]);
+  expect((await request.post("/restock", { headers: { host: "localhost:4400", origin: "http://localhost:4400" } })).status()).toBe(403);
 });
 
 for (const [width, height] of [[1280, 720], [1440, 900], [1920, 1080]] as const)
