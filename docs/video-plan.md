@@ -138,7 +138,7 @@ Short and honest, about 15 seconds each. All of them are in [the diary](../DIARY
 | Side | What happened |
 |---|---|
 | Blood | The button said "Buy for ${s.drop.price}". Our mistake: in Blood, `$$` is one dollar sign. The compiler gave no warning, the browser tests found it |
-| Blood | Hot reload rebuilt the code, but the page didn't change, and there was no error. Our mistake: we used the entry meant for production. With so few guides, it took a while to see |
+| Blood | Hot reload rebuilt the code, but the page didn't change, and there was no error. Our mistake: we used the entry meant for production. It cost about 6 minutes |
 | Next.js | In the voting app: vote, leave, press Back. The old page came back from memory. The obvious fix then broke another case |
 | Both | My first measurements were worthless. The Mac was busy, and the same store was almost five times slower from one try to the next |
 
