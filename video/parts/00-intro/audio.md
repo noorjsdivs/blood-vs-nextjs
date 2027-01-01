@@ -12,7 +12,7 @@ Only the ` ```text ` block below is spoken. Everything else is notes for the edi
 | Project | Blood vs Next.js: 00 Intro |
 | Voice | Noor – OrbitX natural |
 | Style | Calm, clear teacher in one even tone from the first line to the last. No delivery cues |
-| Target length | About 4:30 of voice (786 words at 205 a minute, plus the pauses) |
+| Target length | About 4:30 of voice (787 words at 205 a minute, plus the pauses) |
 | Audience | React and Next.js developers. No knowledge of Blood is needed |
 | Goal | Show both stores selling out and every result first, then say what Blood is, the rules, and how to build along |
 | Must mention | a thousand people and a hundred pairs · why Blood is a topic · which side is Next.js · every result · what Blood is · the four rules · the five slices · the last part has the numbers |
@@ -56,7 +56,7 @@ And it's version zero point zero point twenty-eight. Two newer ones came out wit
 
 To make this fair, I set four rules. One. The same design, the same database, and the same tests. [pause] Two. In the Blood version, we write no Java Script. The framework brings a little of its own, and I count that too. [pause]
 
-Three. I built both with Claude, an A I. So this compares two tools, and my typing speed doesn't matter. [pause] And four. If Next J S wins something, I'll say it. [pause]
+Three. I built both with an A I called Claude. So this compares two tools, and my typing speed doesn't matter. [pause] And four. If Next J S wins something, I'll say it. [pause]
 
 This is the store that we build. It's called Hundred. There's a home page with four shoes, and a product page where every box is one pair, and a column is one size. [pause] You pick a size, you buy, and you get a number. Pair one of a hundred. And everybody else sees your box disappear. [pause]
 
@@ -103,12 +103,12 @@ One row for each paragraph above. The times are estimates until the voice is rec
 | 16 | 2:40 | "And it's version zero" | **Scene 2** in `/notes`. The version number. **Right arrow** at "And it's version zero" |
 | 17 | 2:49 | "To make this fair," | **Scene 2** in `/notes`. The first two rules. **Right arrow** at "To make this fair,", "One. The same design,", "Two. In the Blood" |
 | 18 | 3:03 | "Three. I built both" | **Scene 2** in `/notes`. The last two rules. **Right arrow** at "Three. I built both", "And four. If Next" |
-| 19 | 3:14 | "This is the store" | The finished store. The home page, then a product page. A size is picked, a pair is bought, and "Pair 1 of 100 is yours" appears |
+| 19 | 3:15 | "This is the store" | The finished store. The home page, then a product page. A size is picked, a pair is bought, and "Pair 1 of 100 is yours" appears |
 | 20 | 3:33 | "We build it in" | Five slices appear one after the other: home, wall, buying, live, last pages. Then the same five again, under them |
 | 21 | 3:49 | "After every slice, the" | The five slices light up, and a browser window opens after each one |
-| 22 | 3:57 | "All the code is" | The page with the build steps scrolls by, and stops at one of them |
+| 22 | 3:58 | "All the code is" | The page with the build steps scrolls by, and stops at one of them |
 | 23 | 4:09 | "At the end, your" | Terminal: `node video/tools/follow.ts ~/hundred`. Every step says ok, and the last lines say that the files are exactly the real ones |
-| 24 | 4:21 | "If you only want" | The video's timeline, with the last part lit |
+| 24 | 4:22 | "If you only want" | The video's timeline, with the last part lit |
 
 ## Facts behind every line
 

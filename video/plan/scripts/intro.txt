@@ -54,7 +54,7 @@ Why would anybody make a new language now? Its creator, Kit Langton, wrote a lot
 [next] To make this fair, I set four rules. [next] One. The same design, the same database, and the same tests. [pause] [next] Two. In the Blood version, we write no Java Script. The framework brings a little of its own, and I count that too. [pause]
 
 [STAGE 2 :: The last two rules]
-[next] Three. I built both with Claude, an A I. So this compares two tools, and my typing speed doesn't matter. [pause] [next] And four. If Next J S wins something, I'll say it. [pause]
+[next] Three. I built both with an A I called Claude. So this compares two tools, and my typing speed doesn't matter. [pause] [next] And four. If Next J S wins something, I'll say it. [pause]
 
 [APP The finished store :: The home page, then a product page. A size is picked, a pair is bought, and "Pair 1 of 100 is yours" appears]
 This is the store that we build. It's called Hundred. There's a home page with four shoes, and a product page where every box is one pair, and a column is one size. [pause] You pick a size, you buy, and you get a number. Pair one of a hundred. And everybody else sees your box disappear. [pause]
