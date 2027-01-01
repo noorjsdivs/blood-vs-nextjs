@@ -1,9 +1,10 @@
 # Hundred: a sneaker drop, built twice
 
-100 pairs, 1,000 shoppers, the same store in Blood and in Next.js. **Both stores work and look the same.** Nothing has been measured yet, so there is no winner here.
+100 pairs, 1,000 shoppers, the same store in Blood and in Next.js. **Both stores work and look the same**, and the stage shows them side by side.
+Nothing has been measured properly yet, so there is no winner here.
 
 - [What it does](shared/SPEC.md) and [the API contract](shared/API.md)
-- How they are made: [Blood](../docs/ch08.md), [Next.js](../docs/ch09.md)
+- How they are made: [Blood](../docs/ch08.md), [Next.js](../docs/ch09.md), [the stage](../docs/ch10.md)
 
 ## Start the Blood store
 
@@ -26,6 +27,16 @@ npm run build
 HUNDRED_KEY=demo npm start          # http://127.0.0.1:4201
 ```
 
+## Open the stage
+
+Build both stores first. The stage starts its own two stores, so the ones above can stay open or closed.
+
+```sh
+node sneaker-drop/stage/stage.ts    # http://127.0.0.1:4400, for windows from 1280 px wide
+```
+
+Press "Send in 1,000 shoppers". Ctrl+C stops the stage and its stores. **The numbers on it are for showing, not results:** both stores share one Mac there.
+
 ## Restock
 
 Puts all 100 pairs back. Use port 4201 for Next.js.
@@ -42,6 +53,7 @@ The tests use the Playwright from the LiveVote `tests/` folder and your installe
 
 ```sh
 tests/run.sh                          # the shared tests on both stores. One store: --project blood or next
+tests/stage.sh                        # the stage's own tests. Close the stage first
 node tests/compare.ts next            # every page and state against the design, 8 widths, 2 themes
 node tests/crowd.ts next 1000 --watch # watch 1,000 shoppers empty the shelf
 ./design/build.sh                     # the design preview

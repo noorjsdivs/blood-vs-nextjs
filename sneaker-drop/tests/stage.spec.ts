@@ -1,0 +1,181 @@
+// The stage with both stores in it. Everything here goes through the page, the way you use it on camera.
+import { type ChildProcess, spawn } from "node:child_process";
+import { test } from "./playwright.ts";
+import { expect, type Page } from "./app.ts";
+
+let stage: ChildProcess, log = "";
+test.beforeAll(async () => {
+  stage = spawn(process.execPath, [`${import.meta.dirname}/../stage/stage.ts`]);
+  for (const out of [stage.stdout!, stage.stderr!]) out.on("data", (d) => (log += d));
+  await expect.poll(() => log, { timeout: 15_000 }).toContain("The stage is open");
+});
+test.afterAll(async () => {
+  const gone = new Promise((r) => stage.once("exit", r));
+  stage.kill();
+  await gone;
+  // Nothing keeps running afterwards.
+  for (const url of log.match(/http:\/\/127\.0\.0\.1:\d+/g)!) await expect(fetch(url)).rejects.toThrow();
+});
+
+const store = (page: Page, name: string) => page.frameLocator(`iframe[name=${name}]`);
+const left = async (page: Page) => Promise.all(["blood", "next"].map(async (n) => Number(await store(page, n).locator(".text-count").innerText())));
+const reading = async (page: Page, name: string) => (await page.locator(`[data-value=${name}]`).allInnerTexts()).map((t) => (t === "" ? NaN : Number(t)));
+const status = (page: Page) => page.locator("#status");
+const press = (page: Page, name: RegExp) => page.getByRole("button", { name }).click();
+const addresses = (page: Page) => page.locator("iframe").evaluateAll((all) => all.map((f) => (f as HTMLIFrameElement).src));
+
+async function restock(page: Page) {
+  const done = page.waitForResponse((r) => r.url().endsWith("/restock"));
+  await press(page, /^Restock/);
+  expect((await done).status()).toBe(204);
+  await expect(status(page)).toHaveText("All 100 pairs are back in both stores.");
+  await expect(page.getByRole("button", { name: /^Send/ })).toBeEnabled();
+  await expect.poll(() => left(page)).toEqual([100, 100]);
+}
+
+test.beforeEach(async ({ page }) => {
+  await page.goto("/");
+  await restock(page);
+});
+
+test("1,000 shoppers empty both shelves at the same moment, and nothing is oversold", async ({ page }) => {
+  await press(page, /^Send in 1,000 shoppers/);
+  for (const name of ["blood", "next"]) await expect(store(page, name).getByText("1,001 people here")).toBeVisible({ timeout: 15_000 });
+  // Halfway through the rush, both are about equally empty.
+  await expect.poll(async () => Math.max(...(await left(page))), { timeout: 15_000, intervals: [50] }).toBeLessThan(60);
+  const [a, b] = await left(page);
+  expect(Math.abs(a! - b!)).toBeLessThan(15);
+  await expect(status(page)).toHaveText("Blood sold 100. Next.js sold 100.", { timeout: 35_000 });
+  expect(await left(page)).toEqual([0, 0]);
+  expect(await reading(page, "oversold")).toEqual([0, 0]);
+  for (const ms of await reading(page, "delay")) expect(ms).toBeGreaterThan(0);
+  for (const mb of await reading(page, "memory")) expect(mb).toBeGreaterThan(1);
+  for (const name of ["blood", "next"]) await expect(store(page, name).getByText("1 person here")).toBeVisible();
+});
+
+test("the sold number is what really left the shelf, also with a few shoppers", async ({ page }) => {
+  await page.getByText("10", { exact: true }).click();
+  await press(page, /^Send in 10 shoppers/);
+  await expect(status(page)).toHaveText("Blood sold 10. Next.js sold 10.", { timeout: 40_000 });
+  expect(await left(page)).toEqual([90, 90]);
+});
+
+test("restocking sends the shoppers away and fills both shelves", async ({ page }) => {
+  await page.getByText("200", { exact: true }).click();
+  await press(page, /^Send in 200 shoppers/);
+  await expect.poll(async () => Math.max(...(await left(page))), { timeout: 20_000 }).toBeLessThan(97);
+  await expect(page.getByRole("button", { name: /^Send/ })).toBeDisabled();
+  await press(page, /^Restock/);
+  await expect.poll(() => left(page)).toEqual([100, 100]);
+  for (const name of ["blood", "next"]) await expect(store(page, name).getByText("1 person here")).toBeVisible();
+  await page.waitForTimeout(1500);
+  expect(await left(page)).toEqual([100, 100]);
+  await expect(page.getByRole("button", { name: /^Send/ })).toBeEnabled();
+});
+
+test("reloading on slow 4G measures both, and a crowd goes back to the normal connection", async ({ page }) => {
+  const normal = await addresses(page);
+  await press(page, /slow 4G/);
+  await expect(status(page)).toHaveText("Stock is live in both stores.", { timeout: 30_000 });
+  const times = await reading(page, "live");
+  // One round trip to connect, one for the page, and then the code. Anything faster didn't go through the slow link.
+  for (const s of times) { expect(s).toBeGreaterThan(0.4); expect(s).toBeLessThan(20); }
+  const slow = await addresses(page);
+  expect(slow.filter((url) => normal.includes(url))).toEqual([]);
+  expect(await left(page)).toEqual([100, 100]);
+  await press(page, /^Restock/);
+  await expect.poll(() => addresses(page)).toEqual(normal);
+  await expect.poll(() => reading(page, "live")).toEqual(times);
+});
+
+test("pressing buttons quickly one after another never mixes things up", async ({ page }) => {
+  const buttons = [/^Send/, /^Restock/, /slow 4G/];
+  // Without waiting for a button to be ready, as a hurried person would.
+  for (const i of [1, 2, 1, 0, 1, 1, 2, 0, 1]) await page.getByRole("button", { name: buttons[i]! }).click({ force: true });
+  await expect(status(page)).toHaveText("All 100 pairs are back in both stores.");
+  await page.waitForTimeout(4000);
+  await expect(status(page)).toHaveText("All 100 pairs are back in both stores.");
+  expect(await left(page)).toEqual([100, 100]);
+  for (const name of ["blood", "next"]) await expect(store(page, name).getByText("1 person here")).toBeVisible();
+});
+
+test("the buttons always come back after a quick restock", async ({ page }) => {
+  for (let i = 0; i < 15; i++) {
+    const done = page.waitForResponse((r) => r.url().endsWith("/restock"));
+    await press(page, /^Restock/);
+    await done;
+    // The next update comes within 200 ms. Any later means the page only heard by luck, from another change.
+    await expect(page.getByRole("button", { name: /^Send/ })).toBeEnabled({ timeout: 400 });
+  }
+});
+
+test("you can buy in both stores by hand, and the next run shows the shelf again", async ({ page }) => {
+  for (const name of ["blood", "next"]) {
+    await store(page, name).locator("label.size", { has: page.locator('input[value="42"]') }).click();
+    await store(page, name).getByRole("button", { name: "Buy size 42 for $140" }).click();
+    await expect(store(page, name).getByRole("heading", { name: "Pair 1 of 100 is yours" })).toBeVisible();
+  }
+  await press(page, /^Restock/);
+  await expect.poll(() => left(page)).toEqual([100, 100]);
+});
+
+test("one busy store can't freeze the other", async ({ page }) => {
+  const pause = page.frame("next")!.evaluate(async () => {
+    let last = performance.now(), worst = 0;
+    for (const end = last + 1200; last < end; ) {
+      await new Promise((r) => setTimeout(r, 5));
+      worst = Math.max(worst, performance.now() - last);
+      last = performance.now();
+    }
+    return worst;
+  });
+  await page.waitForTimeout(200);
+  await page.frame("blood")!.evaluate(() => { for (const end = performance.now() + 700; performance.now() < end; ); });
+  expect(await pause).toBeLessThan(400);
+});
+
+test("keyboard only", async ({ page }) => {
+  await page.getByRole("radio", { name: "1,000" }).focus();
+  await page.keyboard.press("ArrowLeft");
+  await expect(page.getByRole("button", { name: "Send in 200 shoppers" })).toBeVisible();
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Enter");
+  await expect(status(page)).toContainText("shoppers are in both stores");
+  await expect(page.getByRole("button", { name: /^Send/ })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Space");
+  await expect(status(page)).toHaveText("All 100 pairs are back in both stores.");
+});
+
+test("no other site can press the buttons or show the stage", async ({ request }) => {
+  for (const headers of [{}, { origin: "http://example.com" }, { origin: "http://127.0.0.1:4101" }] as Record<string, string>[])
+    expect((await request.post("/restock", { headers })).status()).toBe(403);
+  expect((await request.get("/", { headers: { host: "example.com:4400" } })).status()).toBe(403);
+  expect((await request.get("/")).headers()["content-security-policy"]).toBe("frame-ancestors 'none'");
+});
+
+for (const [width, height] of [[1280, 720], [1440, 900], [1920, 1080]] as const)
+  for (const colorScheme of ["dark", "light"] as const)
+    test(`fits ${width}x${height}, ${colorScheme}`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme });
+      await page.setViewportSize({ width, height });
+      await expect(page.locator("[data-value=memory]").first()).not.toBeEmpty();
+      // The largest numbers we expect to see.
+      await page.evaluate(() => document.querySelectorAll("[data-value]").forEach((e) => (e.textContent = { live: "12.8", delay: "188", memory: "388", oversold: "0" }[(e as HTMLElement).dataset.value!]!)));
+      const look = await page.evaluate(() => ({
+        sideways: document.documentElement.scrollWidth - innerWidth,
+        down: document.documentElement.scrollHeight - innerHeight,
+        touching: [...document.querySelectorAll("dd")].filter((e) => { const next = e.closest("section")!.querySelectorAll("dd"), i = [...next].indexOf(e); const end = e.querySelector("span")!.getBoundingClientRect().right; return end > (next[i + 1]?.getBoundingClientRect().left ?? e.closest("section")!.getBoundingClientRect().right) - 4; }).length,
+      }));
+      expect(look).toEqual({ sideways: 0, down: 0, touching: 0 });
+      for (const name of ["blood", "next"]) await expect(store(page, name).getByRole("button", { name: "Buy for $140" })).toBeInViewport({ ratio: 1 });
+      // The whole wall is in view, and nothing lies on top of it.
+      for (const name of ["blood", "next"]) {
+        const wall = await store(page, name).locator("fieldset").boundingBox(), buy = await store(page, name).getByRole("button", { name: "Buy for $140" }).boundingBox();
+        expect(wall!.y + wall!.height).toBeLessThanOrEqual(buy!.y);
+      }
+      // Both stores and the stage show the same theme.
+      const colors = await Promise.all([page.locator("html"), store(page, "blood").locator("html"), store(page, "next").locator("html")].map((e) => e.evaluate((h) => getComputedStyle(h).backgroundColor)));
+      expect(new Set(colors).size).toBe(1);
+      if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/fit-${width}-${colorScheme}.png` });
+    });

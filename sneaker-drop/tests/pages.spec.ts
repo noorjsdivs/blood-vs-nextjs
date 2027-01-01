@@ -194,8 +194,9 @@ test("boxes only move with transform and opacity, and not with reduced motion", 
 
 test("may be shown inside the stage, and nowhere else", async ({ app }) => {
   for (const path of ["/", "/about", "/drops/switchback"]) {
-    const csp = (await fetch(app.url + path)).headers.get("content-security-policy") ?? "";
-    expect(csp).toMatch(/frame-ancestors 'self' http:\/\/127\.0\.0\.1:4400(;|$)/);
+    const { headers } = await fetch(app.url + path);
+    expect(headers.get("content-security-policy")).toMatch(/frame-ancestors 'self' http:\/\/127\.0\.0\.1:4400(;|$)/);
+    expect(headers.get("origin-agent-cluster")).toBe("?1");
   }
 });
 

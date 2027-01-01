@@ -81,12 +81,18 @@ They connect within 3 seconds. Orders start slowly and build up over 20 seconds:
 With 1,000 shoppers the 100th order comes after about 6 seconds, and with 200 after about 14. A shopper who is too late tries one other size.
 The shoppers run in their own processes, outside both servers.
 
-**Restock both** puts all 100 pairs back. **Reload on slow 4G** loads both again at the same moment, with an empty cache, through a slow connection made by the stage.
+Both stores are restocked first, so every run starts the same. Nobody orders until everyone is connected to both stores. The shoppers leave 3 seconds after the last order.
+
+**Restock both** puts all 100 pairs back, and sends the shoppers away if they are still there. **Reload on slow 4G** loads both again at the same moment, with an empty cache,
+through a slow connection made by the stage: 150 ms there and back, 1.6 Mbit/s down, 0.75 Mbit/s up, for each store. The next crowd or restock goes back to the normal connection.
+
+The stage starts its own two stores with new databases, and stops them at the end. It uses the same crowd list as `tests/crowd.ts`. One line under the buttons says what is happening.
+A reading that hasn't been measured yet says "not yet".
 
 | Reading | How it is measured, the same way for both |
 |---|---|
-| Stock live | From the start of the reload until the page opens its live connection. The page is visible before that, and buying already works |
-| Delay | From a shopper sending an order until a different shopper's connection shows that pair as sold. Middle value of the last 5 seconds. Includes the wait of up to 50 ms |
+| Stock live | From the start of the reload until the page's request for live stock reaches the store. The page is visible before that, and buying already works |
+| Delay | From a shopper sending an order until a different shopper's connection shows that pair as sold. Middle value of the last 50 sales. Includes the wait of up to 50 ms |
 | Memory | Resident memory of the server and all its child processes, read from macOS once a second |
 | Oversold | Orders confirmed beyond 100, plus any pair number given out twice. Must stay 0 |
 

@@ -4,7 +4,7 @@
 import { spawnSync } from "node:child_process";
 import { rmSync } from "node:fs";
 import { Agent, get, request } from "node:http";
-import { App, FULL, shopper, SIZES, type Stack, type Stock } from "./app.ts";
+import { App, crowd, shopper, type Stack, type Stock } from "./store.ts";
 
 const stack = process.argv[2] as Stack;
 if (stack !== "blood" && stack !== "next") throw new Error("Say which store: blood or next");
@@ -13,11 +13,7 @@ const shoppers = Number(process.argv[3] ?? 1000);
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const middle = (n: number[]) => [...n].sort((a, b) => a - b)[Math.floor(n.length / 2)]!;
 
-// The same random numbers every time, so every store gets the same crowd.
-let seed = 42;
-const random = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 2 ** 32);
-const pickSize = () => { let n = random() * 100; return SIZES[FULL.findIndex((made) => (n -= made) < 0)]!; };
-const crowd = Array.from({ length: shoppers }, (_, i) => ({ at: 20_000 * Math.sqrt((i + 1) / shoppers), size: pickSize(), second: pickSize(), joins: random() * 3000 }));
+const everybody = crowd(shoppers);
 
 const app = new App(stack);
 await app.start();
@@ -36,9 +32,9 @@ if (watching) {
 }
 
 /** When each window first showed this many pairs left, or fewer. */
-const seen = crowd.map(() => [] as { at: number; left: number }[]);
+const seen = everybody.map(() => [] as { at: number; left: number }[]);
 let messages = 0, peak = 0, most = 0, broken = 0;
-const streams = await Promise.all(crowd.map(async ({ joins }, i) => {
+const streams = await Promise.all(everybody.map(async ({ joins }, i) => {
   await sleep(joins);
   return new Promise<ReturnType<typeof get>>((done) => {
     const req = get(`${app.url}/api/drops/switchback/live`, { agent: false }, (res) => {
@@ -74,7 +70,7 @@ const buy = (i: number, size: number) =>
   });
 
 const start = performance.now();
-const replies = (await Promise.all(crowd.map(async (s, i) => {
+const replies = (await Promise.all(everybody.map(async (s, i) => {
   await sleep(start + s.at - performance.now());
   const first = { i, ...(await buy(i, s.size)) };
   return first.where.includes("?late=") ? [first, { i, ...(await buy(i, s.second)) }] : [first];

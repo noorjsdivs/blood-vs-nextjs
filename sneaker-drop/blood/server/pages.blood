@@ -10,9 +10,10 @@ pub struct Look {
 priv const LINK: str = "inline-flex min-h-tap items-center font-medium underline-offset-4 hover:underline"
 
 /// The stage shows both stores inside one page, so it is the one place allowed to frame them.
+/// The second header gives each store its own browser thread there, so neither can hold up the other.
 priv fn framed(move r: http.Response, tier: web.http.Tier) -> http.Response {
     let csp = web.http.csp_for(tier).replace("frame-ancestors 'none'", "frame-ancestors 'self' http://127.0.0.1:4400")
-    r.with_header("Content-Security-Policy", csp)
+    r.with_header("Content-Security-Policy", csp).with_header("Origin-Agent-Cluster", "?1")
 }
 
 priv fn head(title: str, island: str) -> web.Head needs { Site } {

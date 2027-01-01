@@ -77,6 +77,7 @@ Browsers share cookies between ports, so both stores see the same `shopper`. The
 
 `buy` and `/theme` refuse other sites the way LiveVote does, with `Sec-Fetch-Site` and `Origin` against `Host`. No CORS headers.
 Both stores may be shown inside the stage's page: `Content-Security-Policy: frame-ancestors 'self' http://127.0.0.1:4400`.
+Every page also sends `Origin-Agent-Cluster: ?1`. It gives each store its own browser thread inside the stage, so neither can hold up the other.
 
 ## Running
 

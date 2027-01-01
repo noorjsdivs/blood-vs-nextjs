@@ -2,6 +2,8 @@
 
 The same live voting app, built twice and measured fairly.
 
+The second example is [Hundred, a live sneaker drop store](sneaker-drop/README.md), also built twice, with both stores on one page.
+
 - [RESULTS.md](RESULTS.md): the numbers, and what they don't prove
 - [DIARY.md](DIARY.md): errors, workarounds and surprises
 - [shared/SPEC.md](shared/SPEC.md) and [shared/API.md](shared/API.md): what both apps must do

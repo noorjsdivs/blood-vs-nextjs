@@ -118,3 +118,14 @@ Written in one go, then about 2 minutes until all 35 tests passed. It had a head
 | A size picked before the code arrives stays picked and can be bought, but the text still says "Pick one" | Small flaw, the same in both stores | Left as it is, so both stay equal | - |
 | `next dev` wrote an `AGENTS.md` again, this time with upgrade reminders for AI tools | Surprise: a second setting does that | `experimental: { agentUpgrade: false }` | ~2 min |
 | Hot reload showed a change faster than Blood in a first try | Good surprise | Measured properly later | - |
+
+## Hundred, the stage (1 Jan 2027)
+
+| What happened | Type | Fix | Cost |
+|---|---|---|---|
+| Both store pages shared one browser thread, so a busy Blood page also froze the Next.js page | Surprise: the browser sees two ports on 127.0.0.1 as one site | The header `Origin-Agent-Cluster: ?1` in both stores, and a test | ~3 min |
+| "Reload on slow 4G" loaded nothing at first | My mistake: the slow connection was paused and never started again | One word, `resume()` | <1 min |
+| Pressing "Reload" right after "Restock" mixed the two up | My mistake. The tests found it | Buttons wait for each other, and a test that presses them quickly | ~4 min |
+| The delay shown at the end came from a single late sale | My mistake in the rule: "the last 5 seconds" can hold one sale | It uses the last 50 sales now | <1 min |
+| On a 1280 px screen each store was 2 px too narrow for its wide layout, and the Buy button covered the boxes | My mistake: the line between the stores took 4 px | The line now lies on top of the edge | ~2 min |
+| Once in a while the buttons stayed grey after a restock | My mistake. The restock was over before the next update, so the page never heard about it. Seen once in 15 tests | The stage now always reports after a button press, and a test restocks 15 times in a row | ~3 min |

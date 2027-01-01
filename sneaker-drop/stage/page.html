@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blood and Next.js, side by side</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/stage.css">
+<script type="module" src="/page.js"></script>
+</head>
+<body>
+<main class="flex h-dvh min-w-320 flex-col">
+  <h1 class="sr-only">The same store in Blood and in Next.js, side by side</h1>
+  <!-- The line between the stores lies on top, so each store gets a full half: 640 px on a 1280 screen is its wide layout. -->
+  <div class="relative flex min-h-0 flex-1 after:pointer-events-none after:absolute after:inset-y-0 after:left-1/2 after:w-1 after:-translate-x-1/2 after:bg-rule">
+    <iframe title="Store built with Blood" name="blood" src="BLOOD_URL" class="min-w-0 flex-1 bg-page"></iframe>
+    <iframe title="Store built with Next.js" name="next" src="NEXT_URL" class="min-w-0 flex-1 bg-page"></iframe>
+  </div>
+  <div class="flex items-stretch border-t-4 border-rule">
+    <section aria-label="Blood" data-store="blood" class="flex min-w-0 flex-1 flex-col justify-between gap-3 px-6 py-4">
+      <h2 class="font-display text-title font-bold">Blood</h2>
+      <dl class="grid grid-cols-[1fr_1fr_1.35fr_0.9fr] gap-3">
+        <div class="flex flex-col-reverse justify-end gap-1">
+          <dt class="text-sm text-muted">Stock live</dt>
+          <dd class="font-display text-question-sm font-bold whitespace-nowrap tabular-nums"><span data-value="live" data-unit="s" class="empty:font-sans empty:text-sm empty:font-normal empty:tracking-normal empty:text-muted empty:before:content-['not_yet'] empty:after:hidden after:ml-1 after:text-lg after:tracking-normal after:content-[attr(data-unit)]"></span></dd>
+        </div>
+        <div class="flex flex-col-reverse justify-end gap-1">
+          <dt class="text-sm text-muted">Delay</dt>
+          <dd class="font-display text-question-sm font-bold whitespace-nowrap tabular-nums"><span data-value="delay" data-unit="ms" class="empty:font-sans empty:text-sm empty:font-normal empty:tracking-normal empty:text-muted empty:before:content-['not_yet'] empty:after:hidden after:ml-1 after:text-lg after:tracking-normal after:content-[attr(data-unit)]"></span></dd>
+        </div>
+        <div class="flex flex-col-reverse justify-end gap-1">
+          <dt class="text-sm text-muted">Memory</dt>
+          <dd class="font-display text-question-sm font-bold whitespace-nowrap tabular-nums"><span data-value="memory" data-unit="MB" class="empty:font-sans empty:text-sm empty:font-normal empty:tracking-normal empty:text-muted empty:before:content-['not_yet'] empty:after:hidden after:ml-1 after:text-lg after:tracking-normal after:content-[attr(data-unit)]"></span></dd>
+        </div>
+        <div class="flex flex-col-reverse justify-end gap-1">
+          <dt class="text-sm text-muted">Oversold</dt>
+          <dd class="font-display text-question-sm font-bold whitespace-nowrap tabular-nums"><span data-value="oversold"></span></dd>
+        </div>
+      </dl>
+    </section>
+    <section aria-label="Controls" class="flex w-96 shrink-0 flex-col justify-center gap-2 py-3">
+      <form id="send" class="flex flex-col gap-2">
+        <fieldset class="grid grid-cols-3 gap-1">
+          <legend class="sr-only">Shoppers</legend>
+          <label class="flex min-h-tap cursor-pointer items-center justify-center rounded-control border-2 border-rule font-semibold tabular-nums hover:bg-hover has-checked:border-text has-checked:bg-text has-checked:text-page has-focus-visible:outline-3 has-focus-visible:outline-offset-3"><input type="radio" name="shoppers" value="10" class="sr-only">10</label>
+          <label class="flex min-h-tap cursor-pointer items-center justify-center rounded-control border-2 border-rule font-semibold tabular-nums hover:bg-hover has-checked:border-text has-checked:bg-text has-checked:text-page has-focus-visible:outline-3 has-focus-visible:outline-offset-3"><input type="radio" name="shoppers" value="200" class="sr-only">200</label>
+          <label class="flex min-h-tap cursor-pointer items-center justify-center rounded-control border-2 border-rule font-semibold tabular-nums hover:bg-hover has-checked:border-text has-checked:bg-text has-checked:text-page has-focus-visible:outline-3 has-focus-visible:outline-offset-3"><input type="radio" name="shoppers" value="1000" class="sr-only" checked>1,000</label>
+        </fieldset>
+        <button class="inline-flex min-h-14 items-center justify-center rounded-control bg-lime px-6 text-lg font-bold text-ink hover:bg-lime-press aria-disabled:cursor-default aria-disabled:bg-slab aria-disabled:text-on-slab">Send in 1,000 shoppers</button>
+      </form>
+      <div class="grid grid-cols-2 gap-1">
+        <button id="restock" type="button" class="min-h-tap rounded-control font-semibold hover:bg-hover aria-disabled:cursor-default aria-disabled:text-muted aria-disabled:hover:bg-page">Restock both</button>
+        <button id="slow" type="button" class="min-h-tap rounded-control font-semibold hover:bg-hover aria-disabled:cursor-default aria-disabled:text-muted aria-disabled:hover:bg-page">Reload on slow 4G</button>
+      </div>
+      <p id="status" class="min-h-5 text-center text-sm text-balance text-muted tabular-nums"></p>
+      <p id="said" role="status" class="sr-only"></p>
+    </section>
+    <section aria-label="Next.js" data-store="next" class="flex min-w-0 flex-1 flex-col justify-between gap-3 px-6 py-4">
+      <h2 class="font-display text-title font-bold">Next.js</h2>
+      <dl class="grid grid-cols-[1fr_1fr_1.35fr_0.9fr] gap-3">
+        <div class="flex flex-col-reverse justify-end gap-1">
+          <dt class="text-sm text-muted">Stock live</dt>
+          <dd class="font-display text-question-sm font-bold whitespace-nowrap tabular-nums"><span data-value="live" data-unit="s" class="empty:font-sans empty:text-sm empty:font-normal empty:tracking-normal empty:text-muted empty:before:content-['not_yet'] empty:after:hidden after:ml-1 after:text-lg after:tracking-normal after:content-[attr(data-unit)]"></span></dd>
+        </div>
+        <div class="flex flex-col-reverse justify-end gap-1">
+          <dt class="text-sm text-muted">Delay</dt>
+          <dd class="font-display text-question-sm font-bold whitespace-nowrap tabular-nums"><span data-value="delay" data-unit="ms" class="empty:font-sans empty:text-sm empty:font-normal empty:tracking-normal empty:text-muted empty:before:content-['not_yet'] empty:after:hidden after:ml-1 after:text-lg after:tracking-normal after:content-[attr(data-unit)]"></span></dd>
+        </div>
+        <div class="flex flex-col-reverse justify-end gap-1">
+          <dt class="text-sm text-muted">Memory</dt>
+          <dd class="font-display text-question-sm font-bold whitespace-nowrap tabular-nums"><span data-value="memory" data-unit="MB" class="empty:font-sans empty:text-sm empty:font-normal empty:tracking-normal empty:text-muted empty:before:content-['not_yet'] empty:after:hidden after:ml-1 after:text-lg after:tracking-normal after:content-[attr(data-unit)]"></span></dd>
+        </div>
+        <div class="flex flex-col-reverse justify-end gap-1">
+          <dt class="text-sm text-muted">Oversold</dt>
+          <dd class="font-display text-question-sm font-bold whitespace-nowrap tabular-nums"><span data-value="oversold"></span></dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</main>
+</body>
+</html>
