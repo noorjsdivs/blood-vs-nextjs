@@ -1,14 +1,15 @@
 // Sends in the crowd from SPEC.md: everyone connects within 3 seconds, and after t seconds (t / 20)² of them have ordered.
-// Run: node tests/crowd.ts [shoppers] [--watch]   With --watch you get 10 seconds to open the store first, and 30 to look afterwards.
+// Run: node tests/crowd.ts blood|next [shoppers] [--watch]   With --watch you get 10 seconds to open the store first, and 30 to look afterwards.
 // One run on a busy Mac is a check, not a result.
 import { spawnSync } from "node:child_process";
 import { rmSync } from "node:fs";
 import { Agent, get, request } from "node:http";
 import { App, FULL, shopper, SIZES, type Stack, type Stock } from "./app.ts";
 
-const stack: Stack = "blood";
+const stack = process.argv[2] as Stack;
+if (stack !== "blood" && stack !== "next") throw new Error("Say which store: blood or next");
 const watching = process.argv.includes("--watch");
-const shoppers = Number(process.argv[2] ?? 1000);
+const shoppers = Number(process.argv[3] ?? 1000);
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const middle = (n: number[]) => [...n].sort((a, b) => a - b)[Math.floor(n.length / 2)]!;
 
@@ -20,7 +21,13 @@ const crowd = Array.from({ length: shoppers }, (_, i) => ({ at: 20_000 * Math.sq
 
 const app = new App(stack);
 await app.start();
-const memory = () => Number(spawnSync("ps", ["-o", "rss=", "-p", String(app.pid)], { encoding: "utf8" }).stdout) / 1024;
+/** The server and all its child processes, in MB. */
+function memory() {
+  const all = spawnSync("ps", ["-axo", "pid=,ppid=,rss="], { encoding: "utf8" }).stdout.trim().split("\n").map((l) => l.trim().split(/\s+/).map(Number) as [number, number, number]);
+  const tree = [app.pid!];
+  for (const pid of tree) for (const [child, parent] of all) if (parent === pid) tree.push(child);
+  return all.filter(([pid]) => tree.includes(pid)).reduce((n, [, , kb]) => n + kb, 0) / 1024;
+}
 await sleep(1000);
 const idle = memory();
 if (watching) {

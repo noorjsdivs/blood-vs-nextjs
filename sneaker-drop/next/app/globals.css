@@ -1,0 +1,6 @@
+/* Tailwind looks for class names only in the .tsx files. */
+@import "tailwindcss" source(none);
+@import "../../../shared/theme.css";
+@import "../../shared/store.css";
+@source "../app/**/*.tsx";
+@source "../components/**/*.tsx";

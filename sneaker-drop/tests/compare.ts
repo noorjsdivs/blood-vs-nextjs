@@ -1,13 +1,14 @@
 // Puts the real store in every state of the design and compares the pictures, pixel by pixel.
-// Run: node tests/compare.ts [folder for pictures]
+// Run: node tests/compare.ts blood|next [folder for pictures]
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, join } from "node:path";
 import { App, type Browser, chromium, FULL, listen, type Page, type Stack } from "./app.ts";
 
-const stack: Stack = "blood";
-const shots = process.argv[2];
+const stack = process.argv[2] as Stack;
+if (stack !== "blood" && stack !== "next") throw new Error("Say which store: blood or next");
+const shots = process.argv[3];
 if (shots) mkdirSync(shots, { recursive: true });
 const design = join(import.meta.dirname, "../design");
 const sh = (cmd: string, args: string[]) => { const r = spawnSync(cmd, args, { cwd: design, encoding: "utf8" }); if (r.status) throw new Error(r.stderr); };
@@ -89,9 +90,12 @@ async function check(browser: Browser, name: string, s: State) {
           const other = await listen(app); // one more person: the store reads the stock again
           await real.getByText("Pick another size.").waitFor();
           other.close();
+          await real.getByText("1 person here", { exact: true }).waitFor(); // or the count changes after it is filled in below
         }
         // The number of people is the one thing that can't be the same as in the drawing.
         if (s.here) await real.getByText(/(person|people) here$/).evaluate((e, text) => (e.textContent = text), s.here);
+        // The one sentence that is meant to differ.
+        if (name === "about" && stack === "next") await wanted.getByText("built with Blood.").evaluate((e) => (e.textContent = e.textContent!.replace("Blood.", "Next.js.")));
         await real.mouse.move(0, 0);
         await real.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))); // the mouse has left
         const [a, b] = await Promise.all([real, wanted].map(async (p) => { await p.evaluate(() => document.fonts.ready); return p.screenshot({ fullPage: true }); }));

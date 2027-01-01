@@ -21,7 +21,7 @@ The [LiveVote rules](../../shared/SPEC.md) for the theme button, accessibility a
 - **Buying is a plain HTML form.** It works before any code has loaded, and with code turned off. The code only makes the stock live.
 - Never sell pair 101. Stock and order are saved in one database transaction.
 - One pair per browser per drop, using a cookie. Trying again shows the pair you already have.
-- Stock changes are sent with Server-Sent Events, grouped so that a window gets at most one message every 50 ms.
+- Stock changes are sent with Server-Sent Events, grouped so that a window gets at most one message every 50 ms. Both use a steady 50 ms beat and not two different methods, so a delay compares the stacks and not the grouping.
 - Each app is one server process. SQLite settings are the ones LiveVote uses.
 - Blood: no JavaScript written by us. Next.js: Server Components by default, one small client component for the live part.
 - Prices are whole dollars. This is a demo: no payment page, no address, nothing ships, and the page says so.

@@ -115,5 +115,8 @@ test("the text page has no script of ours", async ({ app }) => {
   const html = await fetch(`${app.url}/about`).then((r) => r.text());
   expect(html).toContain("How a drop works");
   expect(html).not.toMatch(/wall\.wasm|EventSource/);
+  const files = [...html.matchAll(/<script[^>]*\ssrc="([^"]+)"/g)].map((m) => m[1]!);
+  if (app.stack === "blood") expect(files).toEqual([]);
+  for (const file of files) expect(await fetch(app.url + file).then((r) => r.text()), file).not.toContain("Each box is one pair");
   if (app.stack === "blood") expect(html).not.toContain("<script");
 });

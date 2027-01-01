@@ -1,0 +1,6 @@
+next-env.d.ts
+*.tsbuildinfo
+# Copied from the shared folders by "npm run shared"
+public/fonts/
+public/shoes/
+data/

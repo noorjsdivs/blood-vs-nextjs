@@ -9,7 +9,7 @@ import { DatabaseSync } from "node:sqlite";
 import { type Page, test as base } from "./playwright.ts";
 
 export { type Browser, chromium, expect, type Page } from "./playwright.ts";
-export type Stack = "blood";
+export type Stack = "blood" | "next";
 export type Options = { stack: Stack };
 export type Stock = { version: number; unsold: number[]; here: number };
 
@@ -19,6 +19,7 @@ export const FULL = [4, 6, 9, 13, 16, 17, 14, 10, 7, 4];
 const root = resolve(import.meta.dirname, "..");
 const commands: Record<Stack, { cwd: string; run: string[] }> = {
   blood: { cwd: join(root, "blood"), run: ["./dist/hundred"] },
+  next: { cwd: join(root, "next/.next/standalone/sneaker-drop/next"), run: [process.execPath, "server.js"] },
 };
 
 const freePort = () =>

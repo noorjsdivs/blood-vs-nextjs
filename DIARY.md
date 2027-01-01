@@ -105,3 +105,16 @@ About 7 minutes from the accepted design to the first working build, then about 
 | `dev.sh` kept running when it was told to stop | My mistake in the script | It now passes the stop signal on | ~1 min |
 | No radio button in the framework | Missing feature | Plain `input` element. The browser keeps the choice, so a size picked before the code arrives isn't lost | - |
 | Pages refuse to be shown inside another page | Safe default | The stage's address is allowed, and only that one | - |
+
+## Hundred, the Next.js store (1 Jan 2027)
+
+Written in one go, then about 2 minutes until all 35 tests passed. It had a head start: the design, the tests and the LiveVote code were already there.
+
+| What happened | Type | Fix | Cost |
+|---|---|---|---|
+| TypeScript refused one event handler on the whole size list | Good catch: the type was a guess | One handler on each radio button, the usual React way | <1 min |
+| Two tests found two alerts on the page | Surprise: Next.js adds a hidden alert that reads out page changes | The tests now look inside the page's content, in both stores | ~1 min |
+| 4 of 192 pictures showed "1 person here" and not the example number | My mistake in the comparison tool: it didn't wait long enough | It waits now. Both stores match the design | ~4 min |
+| A size picked before the code arrives stays picked and can be bought, but the text still says "Pick one" | Small flaw, the same in both stores | Left as it is, so both stay equal | - |
+| `next dev` wrote an `AGENTS.md` again, this time with upgrade reminders for AI tools | Surprise: a second setting does that | `experimental: { agentUpgrade: false }` | ~2 min |
+| Hot reload showed a change faster than Blood in a first try | Good surprise | Measured properly later | - |

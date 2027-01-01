@@ -10,5 +10,8 @@ export default defineConfig<Options>({
   expect: { timeout: 5_000 },
   reporter: [["list"]],
   use: { channel: "chrome", trace: "retain-on-failure", viewport: { width: 1440, height: 900 }, colorScheme: "dark" },
-  projects: [{ name: "blood", use: { stack: "blood" } }],
+  projects: [
+    { name: "blood", use: { stack: "blood" } },
+    { name: "next", use: { stack: "next" } },
+  ],
 });

@@ -3,6 +3,8 @@ import { type App, buyButton, expect, left, openDrop, type Page, shopper, size, 
 const sell = async (app: App, n: number, count: number, from = 100) => {
   for (let i = 0; i < count; i++) expect((await app.buy("switchback", `size=${n}`, shopper(from + i))).where).toContain("/pairs/");
 };
+// Inside the page's content: Next.js adds a hidden alert of its own that reads out page changes.
+const alert = (page: Page) => page.locator("main").getByRole("alert");
 const status = (page: Page, text: string) => expect(page.getByText(text, { exact: true })).toBeVisible();
 
 test("home shows every drop and its real stock", async ({ app, page }) => {
@@ -92,12 +94,12 @@ test("your size sells out while you look", async ({ app, page }) => {
   await size(page, 47).click();
   await status(page, "Size 47: 4 pairs left.");
   await sell(app, 47, 4);
-  await expect(page.getByRole("alert")).toHaveText("Pick another size.");
+  await expect(alert(page)).toHaveText("Pick another size.");
   await expect(buyButton(page)).toHaveText("Size 47 just sold out");
   await expect(buyButton(page)).toBeDisabled();
   await expect(page.getByRole("radio", { name: "Size 47, sold out" })).toBeDisabled();
   await size(page, 46).click();
-  await expect(page.getByRole("alert")).toHaveCount(0);
+  await expect(alert(page)).toHaveCount(0);
   await expect(buyButton(page)).toHaveText("Buy size 46 for $140");
   await expect(buyButton(page)).toBeEnabled();
 });
@@ -109,10 +111,10 @@ test("someone was faster", async ({ app, page }) => {
   await sell(app, 47, 4);
   await buyButton(page).click();
   await expect(page).toHaveURL(/\?late=47$/);
-  await expect(page.getByRole("alert")).toHaveText("Too late for 47. Pick another.");
+  await expect(alert(page)).toHaveText("Too late for 47. Pick another.");
   await expect(buyButton(page)).toHaveText("Buy for $140");
   await page.goto("/drops/switchback?late=99");
-  await expect(page.getByRole("alert")).toHaveCount(0);
+  await expect(alert(page)).toHaveCount(0);
 });
 
 test("a sold-out window comes back to life after a restock", async ({ app, page }) => {
