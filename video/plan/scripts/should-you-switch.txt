@@ -17,7 +17,7 @@ And I think that's the bigger story here. For years, a new page meant more Java 
 This was one small store, on one Mac, in one browser. My numbers can't tell you more than that. [pause]
 
 [STAGE 12 :: The last picture]
-[next] So, did you guess the right store at the start? Blood was on the left. Write me which side you picked, and why. And if you built along, tell me which step was the hardest. [pause]
+[next] So, did you guess the right store? Blood was on the left. Write me which side you picked, and why. And if you built along, tell me which step was the hardest. [pause]
 
 [S The project's page with the code, the steps and the raw numbers]
 All the code, the steps and the raw numbers are in the project. If this helped you, subscribe to React B D, and I'll see you in the next one.

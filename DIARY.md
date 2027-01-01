@@ -196,3 +196,5 @@ Written in one go, then about 2 minutes until all 35 tests passed. It had a head
 | VS Code sometimes never showed `next/lib/db.ts`, after it had been through other build steps. Asking again didn't help | The cause isn't known. It only happened in a window that had seen other parts | Each run photographs one part now. That worked all three times | 3 failed tries |
 | Lines that were talked about could lie below the visible code, and then all of it was dark | My mistake | The code scrolls to them | - |
 | Twenty scenes showed only a red ground for some seconds, until their first picture came | My mistake. I had looked at the end of each scene only | They open with a few of the spoken words. A small check now looks for empty seconds in the finished film | 1 stopped drawing |
+
+- Two sentences still spoke of a guess "at the start", which the new intro no longer asks for. Parts 18 and 22 were recorded again, and the film was drawn again from part 18 on.

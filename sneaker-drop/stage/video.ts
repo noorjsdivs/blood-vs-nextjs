@@ -118,7 +118,7 @@ function shots(plan: Scene[]): Shot[] {
     { scene: 10, html: page("What went wrong", `<dl class="flex flex-col">${wrong.map(([side, text]) => `<div data-step class="grid grid-cols-[9rem_1fr] border-t border-rule py-5"><dt class="font-display text-title font-bold">${side}</dt><dd class="text-title">${inline(text)}</dd></div>`).join("")}</dl>`) },
     { scene: 11, html: `<div class="mx-auto flex h-full max-w-page flex-col justify-center gap-4 px-gutter py-6"><h2 class="font-display text-question-sm font-bold">The full table</h2><table class="w-full table-fixed border-collapse text-left"><thead><tr><td></td><th scope="col" class="px-2 text-lg">Blood</th><th scope="col" class="px-2 text-lg">Next.js</th></tr></thead><tbody>${rows.map(([label, c]) => `<tr data-step class="border-t border-rule"><th scope="row" class="py-2.5 pr-8 text-lg font-semibold">${label}</th>${cell(c, "blood", "Blood")}${cell(c, "next", "Next.js")}</tr>`).join("")}</tbody></table></div>` },
     { scene: 12, html: page("So, should you switch?", list(["Your job depends on it: stay with Next.js.", "A small live tool: try Blood for an evening.", "A static page doesn't need 140 kB of JavaScript."])) },
-    { scene: 12, html: page("Did you guess the right store at the start?", `<p class="text-lg">Blood was on the left. Next.js was on the right.</p>`) },
+    { scene: 12, html: page("Did you guess the right store?", `<p class="text-lg">Blood was on the left. Next.js was on the right.</p>`) },
   ];
 }
 

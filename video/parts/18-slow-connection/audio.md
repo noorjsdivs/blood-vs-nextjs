@@ -12,17 +12,17 @@ Only the ` ```text ` block below is spoken. Everything else is notes for the edi
 | Project | Blood vs Next.js: 18 The same page on a slow connection |
 | Voice | Noor – OrbitX natural |
 | Style | Calm, clear teacher in one even tone from the first line to the last. No delivery cues |
-| Target length | About 0:47 of voice (140 words at 205 a minute, plus the pauses) |
+| Target length | About 0:47 of voice (139 words at 205 a minute, plus the pauses) |
 | Audience | React and Next.js developers. No knowledge of Blood is needed |
 | Goal | See what the size of the code means on a slow phone connection |
-| Must mention | the names are hidden again · both show the real stock first · the wait is for the live part · one win for each |
+| Must mention | the names are hidden · both show the real stock first · the wait is for the live part · one win for each |
 | Must not | part numbers · a new welcome or introduction · addresses, file paths or symbols read aloud · "card", "cart", "rider", "writer" (the voice says them wrong) · a speed winner without a measurement |
 | Generate | Only when asked: `node video/tools/voice.ts 18`. It makes `video/parts/18-slow-connection/audio.mp3` |
 
 ## Narration
 
 ```text
-What does that mean on a bad connection? The names are hidden again, so you can still change your guess. [pause]
+What does that mean on a bad connection? This time the names are hidden, so make your guess now. [pause]
 
 Look closely. Both of them show the real stock before any of our code has run, because the server sends a finished page. What we wait for is the moment when it goes live. [pause]
 
@@ -39,7 +39,7 @@ One row for each paragraph above. The times are estimates until the voice is rec
 | --- | --- | --- | --- |
 | 1 | 0:00 | "What does that mean" | **Scene 7** in `/notes`. The names are hidden. Press **Try slow 4G** |
 | 2 | 0:07 | "Look closely. Both of" | **Scene 7** in `/notes`. Both stores show the stock, and both are still waiting to go live |
-| 3 | 0:19 | "On a slow mobile" | **Scene 7** in `/notes`. Both are live now |
+| 3 | 0:18 | "On a slow mobile" | **Scene 7** in `/notes`. Both are live now |
 | 4 | 0:26 | "So here are the" | **Scene 7** in `/notes`. The measured times. **Right arrow** at "So here are the", "So here are the", "And until it's live," |
 
 ## Facts behind every line

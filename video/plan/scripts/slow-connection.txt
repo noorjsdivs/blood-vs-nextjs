@@ -1,8 +1,8 @@
 goal: See what the size of the code means on a slow phone connection
-mention: the names are hidden again · both show the real stock first · the wait is for the live part · one win for each
+mention: the names are hidden · both show the real stock first · the wait is for the live part · one win for each
 
 [STAGE 7 :: The names are hidden. Press **Try slow 4G**]
-What does that mean on a bad connection? The names are hidden again, so you can still change your guess. [pause]
+What does that mean on a bad connection? This time the names are hidden, so make your guess now. [pause]
 
 [STAGE 7 :: Both stores show the stock, and both are still waiting to go live]
 Look closely. Both of them show the real stock before any of our code has run, because the server sends a finished page. What we wait for is the moment when it goes live. [pause]

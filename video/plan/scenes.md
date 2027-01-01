@@ -176,7 +176,7 @@ Short and honest, about 15 seconds each. All of them are in [the diary](../../DI
 - "For a small live tool, or to see where the web could go: try Blood for an evening."
 - "What I take with me: a static page doesn't need 140 kB of JavaScript. That's worth thinking about in Next.js too."
 
-**End with a question:** "Did you guess the right store at the start? Tell me which side you picked."
+**End with a question:** "Did you guess the right store? Tell me which side you picked."
 
 **Careful:** this ending doesn't depend on the times.
 

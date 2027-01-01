@@ -16,7 +16,7 @@ The plan behind every script. It is not narrated. The tables are measured from t
 
 | | |
 | --- | --- |
-| Words | 6,793 |
+| Words | 6,789 |
 | **Voice (every `audio.mp3` together)** | **38 min** at 205 words a minute, with the pauses |
 | Video | Longer than the voice, because typing, builds and demos come on top |
 | A shorter cut | The intro and parts 15 to 22: 13 min of voice. Sentences that point back to the build need a change |
@@ -30,7 +30,7 @@ The speed comes from four finished recordings of the same voice. The first recor
 | The intro | 00 | 955 | 5:16 | 14% | It starts with Blood itself, then other languages, then Next.js |
 | We build it in Blood | 01 to 08 | 2,810 | 15:45 | 41% | The store runs after every slice |
 | We build it in Next.js | 09 to 14 | 1,584 | 8:56 | 23% | The same slices again, so every step is a comparison |
-| What we measured, and why | 15 to 22 | 1,444 | 8:05 | 21% | The answer, the reasons, and "should you switch?" |
+| What we measured, and why | 15 to 22 | 1,440 | 8:04 | 21% | The answer, the reasons, and "should you switch?" |
 
 ## The parts
 
@@ -54,11 +54,11 @@ The speed comes from four finished recordings of the same voice. The first recor
 | 15 | [Are they really the same?](parts/15-really-the-same/audio.md) | Trust the numbers, because both stores really do the same | - | 104 | 29:57 | 0:35 |
 | 16 | [The same job, side by side](parts/16-side-by-side/audio.md) | Compare the three pieces of code that matter, and say who gave us more | - | 123 | 30:32 | 0:42 |
 | 17 | [What the browser downloads](parts/17-downloads/audio.md) | Know what the browser downloads in each store, and what it is made of | - | 184 | 31:14 | 1:02 |
-| 18 | [The same page on a slow connection](parts/18-slow-connection/audio.md) | See what the size of the code means on a slow phone connection | - | 140 | 32:17 | 0:47 |
+| 18 | [The same page on a slow connection](parts/18-slow-connection/audio.md) | See what the size of the code means on a slow phone connection | - | 139 | 32:17 | 0:47 |
 | 19 | [The rush, with the names](parts/19-the-rush/audio.md) | Answer the question from the start, run the rush with names, and explain the memory | - | 293 | 33:04 | 1:38 |
-| 20 | [A day of working with it](parts/20-a-day-of-work/audio.md) | Say what working in each stack is like, and give Next.js its win | - | 167 | 34:43 | 0:55 |
+| 20 | [A day of working with it](parts/20-a-day-of-work/audio.md) | Say what working in each stack is like, and give Next.js its win | - | 167 | 34:42 | 0:55 |
 | 21 | [What went wrong](parts/21-what-went-wrong/audio.md) | Tell four honest mistakes, and make the viewer careful with benchmarks | - | 173 | 35:38 | 0:58 |
-| 22 | [So, should you switch?](parts/22-should-you-switch/audio.md) | Give a clear answer, name the limits, and ask for the viewer's guess | - | 260 | 36:36 | 1:27 |
+| 22 | [So, should you switch?](parts/22-should-you-switch/audio.md) | Give a clear answer, name the limits, and ask for the viewer's guess | - | 257 | 36:36 | 1:26 |
 
 ## Before you record
 

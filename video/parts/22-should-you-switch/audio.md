@@ -12,7 +12,7 @@ Only the ` ```text ` block below is spoken. Everything else is notes for the edi
 | Project | Blood vs Next.js: 22 So, should you switch? |
 | Voice | Noor – OrbitX natural |
 | Style | Calm, clear teacher in one even tone from the first line to the last. No delivery cues |
-| Target length | About 1:27 of voice (260 words at 205 a minute, plus the pauses) |
+| Target length | About 1:26 of voice (257 words at 205 a minute, plus the pauses) |
 | Audience | React and Next.js developers. No knowledge of Blood is needed |
 | Goal | Give a clear answer, name the limits, and ask for the viewer's guess |
 | Must mention | the direction of the web · stay with Next.js for your job · try Blood for an evening · a page that never changes · one store on one Mac · the answer to the guess · comments |
@@ -32,7 +32,7 @@ And I think that's the bigger story here. For years, a new page meant more Java 
 
 This was one small store, on one Mac, in one browser. My numbers can't tell you more than that. [pause]
 
-So, did you guess the right store at the start? Blood was on the left. Write me which side you picked, and why. And if you built along, tell me which step was the hardest. [pause]
+So, did you guess the right store? Blood was on the left. Write me which side you picked, and why. And if you built along, tell me which step was the hardest. [pause]
 
 All the code, the steps and the raw numbers are in the project. If this helped you, subscribe to React B D, and I'll see you in the next one.
 ```
@@ -49,7 +49,7 @@ One row for each paragraph above. The times are estimates until the voice is rec
 | 4 | 0:41 | "And I think that's" | Two roads that come from far apart and run closer and closer together. On one drives Next.js, on the other one Blood |
 | 5 | 0:59 | "This was one small" | One store on one Mac, and a lot of empty space around it |
 | 6 | 1:06 | "So, did you guess" | **Scene 12** in `/notes`. The last picture. **Right arrow** at "So, did you guess" |
-| 7 | 1:17 | "All the code, the" | The project's page with the code, the steps and the raw numbers |
+| 7 | 1:16 | "All the code, the" | The project's page with the code, the steps and the raw numbers |
 
 ## Facts behind every line
 
