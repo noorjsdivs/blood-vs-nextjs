@@ -12,7 +12,7 @@ Only the ` ```text ` block below is spoken. Everything else is notes for the edi
 | Project | Blood vs Next.js: 09 Next.js, the project |
 | Voice | Noor – OrbitX natural |
 | Style | Calm, clear teacher in one even tone from the first line to the last. No delivery cues |
-| Target length | About 0:58 of voice (172 words at 205 a minute, plus the pauses) |
+| Target length | About 1:00 of voice (179 words at 205 a minute, plus the pauses) |
 | Audience | React and Next.js developers. No knowledge of Blood is needed |
 | Goal | Set up the Next.js project the way an experienced developer would |
 | Must mention | no extra libraries · three packages for the app · exact versions · the standalone folder · the same headers |
@@ -35,7 +35,7 @@ Only the ` ```text ` block below is spoken. Everything else is notes for the edi
 ```text
 Now the same store in Next J S, the way an experienced Next J S developer would write it. No extra libraries, and no tricks to make it look bad. [pause]
 
-We have three packages for the app. Next, React, and React for the browser. Everything else is types and Tailwind. And there's no database package, because S Q Lite is now a part of Node itself. [pause] The versions are exact, with no little arrow in front. So you get what I got. [pause]
+This is Next J S sixteen, and we have three packages for the app. Next, React, and React for the browser. Everything else is types and Tailwind. And there's no database package, because S Q Lite is now a part of Node itself. [pause] The versions are exact, with no little arrow in front. So you get what I got. [pause]
 
 In the config, one line matters most, and that's the word standalone. It makes a folder with only what the server needs. That's the fair version to compare. Without it, we'd have to count every package that we installed. [pause]
 
@@ -51,15 +51,15 @@ One row for each paragraph above. The times are estimates until the voice is rec
 | # | At | First words | On screen |
 | --- | --- | --- | --- |
 | 1 | 0:00 | "Now the same store" | The empty place on the right. The five slices appear in it, still grey |
-| 2 | 0:10 | "We have three packages" | VS Code: `next/package.json`. The dependencies |
-| 3 | 0:28 | "In the config, one" | VS Code: `next/next.config.ts`. The line "standalone" |
-| 4 | 0:40 | "The other lines tell" | VS Code: `next/next.config.ts`, `next/tsconfig.json`, `next/postcss.config.mjs`, `next/.gitignore`. Page by page |
-| 5 | 0:52 | "Then we install. This" | Terminal: `npm ci`. The packages are installed |
+| 2 | 0:10 | "This is Next J" | VS Code: `next/package.json`. The dependencies |
+| 3 | 0:30 | "In the config, one" | VS Code: `next/next.config.ts`. The line "standalone" |
+| 4 | 0:42 | "The other lines tell" | VS Code: `next/next.config.ts`, `next/tsconfig.json`, `next/postcss.config.mjs`, `next/.gitignore`. Page by page |
+| 5 | 0:54 | "Then we install. This" | Terminal: `npm ci`. The packages are installed |
 
 ## Facts behind every line
 
 | The narration says | Where it is true |
 | --- | --- |
-| Three packages for the app, in exact versions | next/package.json |
+| Next.js 16.5.3, and three packages for the app, in exact versions | next/package.json |
 | SQLite is part of Node | nodejs.org/api/sqlite.html, used in next/lib/db.ts as `node:sqlite` |
 | The same headers as in Blood | next/next.config.ts and blood/server/main.blood |

@@ -1,8 +1,11 @@
 goal: Draw a hundred boxes that react when you touch them, without writing JavaScript
-mention: the browser's package may do nothing · props, state, message, draw · radio buttons · the small door to the browser · one transaction for the page · mount · Buy leads nowhere yet
+mention: what Web Assembly is · the browser's package may do nothing · props, state, message, draw · radio buttons · the small door to the browser · one transaction for the page · mount · Buy leads nowhere yet
 
 [S A wall of a hundred boxes. A finger touches one column, and it lights up]
 Now the interesting part. A hundred boxes that react when you touch them. And we still write no Java Script. [pause]
+
+[S A browser with two doors. Through one comes JavaScript, through the other a small, closed box called WebAssembly. A small helper carries its wishes to the page]
+For that, we need one idea, and it's called Web Assembly. Your browser can run two kinds of programs. One is Java Script. The other one is a small, finished program that was written in another language. [pause] Every big browser has had this for years. But such a program can't touch the page by itself. So a little Java Script from the framework stands in between, and does that part. [pause]
 
 [CODE blood/ui/package.blood; blood/workspace.blood; blood/server/package.blood :: The empty list of capabilities, and the new names in the other two files]
 This gets its own package, called U I. And its list of capabilities is empty again. The code that runs in your visitor's browser can't even ask for a file. [pause] In the workspace and in the server, we only add the new names. [pause]
@@ -41,6 +44,7 @@ Open a shoe, and there are a hundred boxes. I pick forty-three, and the column t
 If you press buy now, you get a page that says not found. We have a button, but nobody is listening. So let's fix that. [pause]
 
 facts:
+WebAssembly runs in all big browsers and has no direct access to the page | developer.mozilla.org/docs/WebAssembly, and webassembly.org
 The ui package may do nothing | blood/ui/package.blood, `caps`
 The server draws the wall with the real stock | tests/pages.spec.ts, "you can buy, see your pair, and come back to it", without JavaScript
 Buy has no address yet in this step | video/tools/steps.ts, b-wall

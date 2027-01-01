@@ -12,7 +12,7 @@ Only the ` ```text ` block below is spoken. Everything else is notes for the edi
 | Project | Blood vs Next.js: 19 The rush, with the names |
 | Voice | Noor – OrbitX natural |
 | Style | Calm, clear teacher in one even tone from the first line to the last. No delivery cues |
-| Target length | About 1:16 of voice (223 words at 205 a minute, plus the pauses) |
+| Target length | About 1:24 of voice (247 words at 205 a minute, plus the pauses) |
 | Audience | React and Next.js developers. No knowledge of Blood is needed |
 | Goal | Answer the question from the start, run the rush with names, and explain the memory |
 | Must mention | Blood is left, Next.js is right · nobody got pair one hundred and one · the memory · no garbage collector · a plain Node server needs a good part of it |
@@ -32,7 +32,7 @@ So, what did it cost? With a thousand open windows, Blood's server uses about te
 
 The two speed tests here are still open, so let's stay with the memory. [pause]
 
-Why is it so different? Blood's server is one compiled program, and it has no garbage collector. Everything that you see fits in ten megabytes. [pause]
+Why is it so different? Blood's server is one compiled program, and it has no garbage collector. That's a helper that runs next to your code, and looks for memory that nobody needs anymore. Blood settles that while it compiles. [pause] So everything that you see fits in ten megabytes. [pause]
 
 Next J S runs inside Node. So I also tested a plain Node server, without Next J S. For the same thousand connections, that alone needs fifty-four. [pause] The rest is Next J S and our store. So a good part of it is the price of a whole Java Script engine, and you'd pay that with any Node framework. [pause]
 ```
@@ -57,7 +57,7 @@ One row for each paragraph above. The times are estimates until the voice is rec
 | 4 | 0:34 | "So, what did it" | **Scene 8** in `/notes`. The memory of both servers. **Right arrow** at "So, what did it", "With a thousand open" |
 | 5 | 0:43 | "The two speed tests" | **Scene 8** in `/notes`. The delay and the orders per second. Without valid measurements they say "Not measured yet". **Right arrow** at "The two speed tests", "The two speed tests" |
 | 6 | 0:48 | "Why is it so" | **Scene 8** in `/notes`. Blood's memory, taken apart. **Right arrow** at "Why is it so", "Blood's server is one" |
-| 7 | 0:57 | "Next J S runs" | **Scene 8** in `/notes`. The memory of Next.js, taken apart. **Right arrow** at "Next J S runs", "The rest is Next" |
+| 7 | 1:05 | "Next J S runs" | **Scene 8** in `/notes`. The memory of Next.js, taken apart. **Right arrow** at "Next J S runs", "The rest is Next" |
 
 ## Facts behind every line
 

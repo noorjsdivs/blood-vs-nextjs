@@ -18,7 +18,7 @@ Here is every pair, in the order they sold. One to a hundred, in both stores. No
 later: [next] Until other people see a sale, it takes [DELAY, Blood] in Blood, and [DELAY, Next.js] in Next J S. Up to fifty milliseconds of that is our own heartbeat. [pause] [next] And in one second, Blood answers [ORDERS, Blood] orders, and Next J S [ORDERS, Next.js]. [pause]
 
 [STAGE 8 :: Blood's memory, taken apart]
-[next] Why is it so different? [next] Blood's server is one compiled program, and it has no garbage collector. Everything that you see fits in ten megabytes. [pause]
+[next] Why is it so different? [next] Blood's server is one compiled program, and it has no garbage collector. That's a helper that runs next to your code, and looks for memory that nobody needs anymore. Blood settles that while it compiles. [pause] So everything that you see fits in ten megabytes. [pause]
 
 [STAGE 8 :: The memory of Next.js, taken apart]
 [next] Next J S runs inside Node. So I also tested a plain Node server, without Next J S. For the same thousand connections, that alone needs fifty-four. [pause] [next] The rest is Next J S and our store. So a good part of it is the price of a whole Java Script engine, and you'd pay that with any Node framework. [pause]

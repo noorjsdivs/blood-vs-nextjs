@@ -2,7 +2,8 @@
 // A part whose words are the ones that were recorded is skipped, so this can be stopped and started again.
 //   node video/tools/voice.ts all list      what still has to be recorded
 //   node video/tools/voice.ts 0             one part, here the intro
-//   node video/tools/voice.ts all           everything, two parts at a time
+//   node video/tools/voice.ts all           everything, two parts at a time, or one while another project records
+//   node video/tools/voice.ts all join      puts all parts together in video/audio.mp3
 import { execFile, execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -10,7 +11,6 @@ import { join } from "node:path";
 import { promisify } from "node:util";
 import { type Part, pick, TITLE, VIDEO, VOICE } from "./lib.ts";
 
-const AT_ONCE = 2; // more than two make each one slower, and the Mac hot
 const run = promisify(execFile);
 const tool = process.env.VSTOOL ?? join(VIDEO, "dist/tool/vstool"), kept = join(VIDEO, "dist/voice");
 const [, , which, mode] = process.argv;
@@ -36,11 +36,17 @@ async function record({ part, mark, hash, mp3 }: ReturnType<typeof about>) {
   console.log(`${part.id} in ${Math.round((Date.now() - started) / 60_000)} min. ${stdout.split("\n")[0]}`);
 }
 
-if (mode !== "list" && queue.length) {
-  // Another project may be recording with the same voice. Both would only get slower.
+if (mode === "join") {
+  if (queue.length) { console.log("Record these first. Nothing was joined."); process.exit(1); }
+  const all = pick().map((p) => join(p.dir, "audio.mp3")), out = join(VIDEO, "audio.mp3"), n = all.length;
+  // A short rest between two parts, so a new part is heard as one.
+  const pads = all.map((_, i) => `[${i}:a]apad=pad_dur=${i < n - 1 ? 0.8 : 0}[p${i}]`).join(";");
+  await run("ffmpeg", ["-v", "error", "-y", ...all.flatMap((f) => ["-i", f]), "-filter_complex", `${pads};${all.map((_, i) => `[p${i}]`).join("")}concat=n=${n}:v=0:a=1[a]`, "-map", "[a]", "-ac", "1", "-b:a", "256k", "-metadata", `title=${TITLE}`, out]);
+  console.log(`joined ${n} parts in video/audio.mp3`);
+} else if (mode !== "list" && queue.length) {
+  // Another project may be recording with the same voice. Then this one takes only one part at a time. More makes the Mac hot.
   const busy = execFileSync("ps", ["-axo", "command"], { encoding: "utf8" }).split("\n").some((l) => /vstool tts-project /.test(l));
-  if (busy) { console.log("Voice Studio is already recording something on this Mac. Nothing was started. Try again when it is done."); process.exit(1); }
-  await Promise.all(Array.from({ length: AT_ONCE }, async () => {
+  await Promise.all(Array.from({ length: busy ? 1 : 2 }, async () => {
     for (let next = queue.shift(); next; next = queue.shift()) await record(next).catch((e: Error) => { console.log(`${next!.part.id} FAILED: ${e.message.split("\n").slice(0, 3).join(" ")}`); process.exitCode = 1; });
   }));
 }

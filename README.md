@@ -19,7 +19,7 @@ The second example is [Hundred, a live sneaker drop store](sneaker-drop/README.m
 
 ## What you need
 
-An Apple Silicon Mac with Blood 0.0.28, Node.js 26, Google Chrome, and `wasm-ld` (it comes with Rust, or `brew install lld`).
+An Apple Silicon Mac with Blood 0.0.28 (`curl -fsSL https://blood-lang.org/install.sh | sh -s -- --version 0.0.28`), Node.js 26, Google Chrome, and `wasm-ld` (it comes with Rust, or `brew install lld`).
 Blood also needs the Tailwind program. Run this in the repo folder:
 
 ```sh

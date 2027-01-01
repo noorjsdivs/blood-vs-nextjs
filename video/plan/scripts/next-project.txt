@@ -5,7 +5,7 @@ mention: no extra libraries · three packages for the app · exact versions · t
 Now the same store in Next J S, the way an experienced Next J S developer would write it. No extra libraries, and no tricks to make it look bad. [pause]
 
 [CODE next/package.json :: The dependencies]
-We have three packages for the app. Next, React, and React for the browser. Everything else is types and Tailwind. And there's no database package, because S Q Lite is now a part of Node itself. [pause] The versions are exact, with no little arrow in front. So you get what I got. [pause]
+This is Next J S sixteen, and we have three packages for the app. Next, React, and React for the browser. Everything else is types and Tailwind. And there's no database package, because S Q Lite is now a part of Node itself. [pause] The versions are exact, with no little arrow in front. So you get what I got. [pause]
 
 [CODE next/next.config.ts :: The line "standalone"]
 In the config, one line matters most, and that's the word standalone. It makes a folder with only what the server needs. That's the fair version to compare. Without it, we'd have to count every package that we installed. [pause]
@@ -17,6 +17,6 @@ The other lines tell Next J S where our shared design is, and add two headers, t
 Then we install. This command takes exactly what's in the lock file, and nothing newer. [pause]
 
 facts:
-Three packages for the app, in exact versions | next/package.json
+Next.js 16.5.3, and three packages for the app, in exact versions | next/package.json
 SQLite is part of Node | nodejs.org/api/sqlite.html, used in next/lib/db.ts as `node:sqlite`
 The same headers as in Blood | next/next.config.ts and blood/server/main.blood

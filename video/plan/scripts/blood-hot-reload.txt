@@ -1,5 +1,5 @@
 goal: Save a file and see the open page change, and know what that costs in Blood
-mention: build, restart, reload is no fun · a second door to the browser · a program that watches · seventy-one lines · the mistake with the production door
+mention: what we learned about Blood · build, restart, reload is no fun · a second door to the browser · a program that watches · seventy-one lines · the mistake with the production door
 
 [S One word is changed, and then three long steps follow: build, restart, reload]
 The store is finished. But I wouldn't want to work like this every day. You change one word, you build, you restart, and you reload the page. [pause]
@@ -18,6 +18,9 @@ We have new packages, so we write the lock file one last time. Then we start the
 
 [RUN Change a word in the wall and save :: The open page shows the new word]
 I change one word, and I save. And the open page changes too. [pause]
+
+[S Three short lines appear: "say what you need", "send nothing by default", "more by hand"]
+So, what did we learn about Blood? You write down what your code needs, and the compiler checks it. The browser gets a small program only where something moves, and every other page sends no code at all. [pause] And the price is that you do more by hand, like the addresses and hot reload. [pause]
 
 [S The finished Blood store: one server, one wall. It slides to the left, and an empty place opens on the right]
 That's the whole Blood store. One server, one wall, and no Java Script from us. Now we do it all again. [pause]

@@ -12,7 +12,7 @@ Only the ` ```text ` block below is spoken. Everything else is notes for the edi
 | Project | Blood vs Next.js: 05 Blood, selling a pair |
 | Voice | Noor – OrbitX natural |
 | Style | Calm, clear teacher in one even tone from the first line to the last. No delivery cues |
-| Target length | About 2:10 of voice (382 words at 205 a minute, plus the pauses) |
+| Target length | About 2:13 of voice (391 words at 205 a minute, plus the pauses) |
 | Audience | React and Next.js developers. No knowledge of Blood is needed |
 | Goal | Sell the last pair to exactly one person, and make it work without JavaScript |
 | Must mention | a write transaction · you can't buy twice · one line of SQL takes the pair · never read first and write later · every possible answer · the cookie · the pair page is only for you · it works without JavaScript |
@@ -35,7 +35,7 @@ Only the ` ```text ` block below is spoken. Everything else is notes for the edi
 ```text
 This is the most important function in the whole video. A thousand people press the same button, and one pair is left. Who gets it? [pause]
 
-The function is called buy, and everything in it happens inside a write transaction. The database lets only one of them in at a time. Everybody else waits outside the door for a moment. [pause]
+The function is called buy, and everything in it happens inside a write transaction. That means, all of its steps count as one. The database lets only one of them in at a time. Everybody else waits outside the door for a moment. [pause]
 
 Inside, we ask simple questions. Does this shoe exist? Do we make this size? Is the drop open? [pause] And, do you already have a pair? If you do, you get your old number back. So pressing twice doesn't hurt. [pause]
 
@@ -66,16 +66,16 @@ One row for each paragraph above. The times are estimates until the voice is rec
 | --- | --- | --- | --- |
 | 1 | 0:00 | "This is the most" | A thousand hands reach for one box |
 | 2 | 0:09 | "The function is called" | VS Code: `blood/server/db.blood`. `buy`, the transaction around it |
-| 3 | 0:20 | "Inside, we ask simple" | VS Code: `blood/server/db.blood`. The questions at the start of `buy` |
-| 4 | 0:34 | "And then this line." | VS Code: `blood/server/db.blood`. The update that takes a pair |
-| 5 | 0:46 | "We never read the" | Two people read a sign that says "1 left". Both cross it out and write "0", and one shoe is pulled in two directions |
-| 6 | 0:57 | "After that, we count" | VS Code: `blood/server/db.blood`. The pair number, the order and the end of `buy` |
-| 7 | 1:07 | "Look at what comes" | VS Code: `blood/server/db.blood`, `blood/server/main.blood`. The list of answers, and the match that handles each one |
-| 8 | 1:19 | "On the server side," | VS Code: `blood/server/main.blood`. `order`, with the cookie and the check of the page it came from |
-| 9 | 1:32 | "And then we send" | VS Code: `blood/server/pages.blood`. `pair_page` |
-| 10 | 1:42 | "So we build it" | Terminal: `./build.sh && ./dist/hundred`. The build, then the address of the server |
-| 11 | 1:48 | "Let's try it. Size" | **Checkpoint.** Buy size 43. "Pair 1 of 100 is yours" |
-| 12 | 1:53 | "And now watch this." | The product page in a private window, with JavaScript switched off. Pair 2 is sold |
+| 3 | 0:23 | "Inside, we ask simple" | VS Code: `blood/server/db.blood`. The questions at the start of `buy` |
+| 4 | 0:36 | "And then this line." | VS Code: `blood/server/db.blood`. The update that takes a pair |
+| 5 | 0:49 | "We never read the" | Two people read a sign that says "1 left". Both cross it out and write "0", and one shoe is pulled in two directions |
+| 6 | 0:59 | "After that, we count" | VS Code: `blood/server/db.blood`. The pair number, the order and the end of `buy` |
+| 7 | 1:09 | "Look at what comes" | VS Code: `blood/server/db.blood`, `blood/server/main.blood`. The list of answers, and the match that handles each one |
+| 8 | 1:22 | "On the server side," | VS Code: `blood/server/main.blood`. `order`, with the cookie and the check of the page it came from |
+| 9 | 1:35 | "And then we send" | VS Code: `blood/server/pages.blood`. `pair_page` |
+| 10 | 1:44 | "So we build it" | Terminal: `./build.sh && ./dist/hundred`. The build, then the address of the server |
+| 11 | 1:51 | "Let's try it. Size" | **Checkpoint.** Buy size 43. "Pair 1 of 100 is yours" |
+| 12 | 1:56 | "And now watch this." | The product page in a private window, with JavaScript switched off. Pair 2 is sold |
 
 ## Facts behind every line
 

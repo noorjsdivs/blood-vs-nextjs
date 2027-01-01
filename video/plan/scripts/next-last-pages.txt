@@ -1,5 +1,5 @@
 goal: Finish the store, and find the hundred and forty kilobytes on a page that only has text
-mention: two folders and two files · no client code · made ahead of time · still JavaScript · React, the router and the theme button
+mention: what we learned about Next.js · two folders and two files · no client code · made ahead of time · still JavaScript · React, the router and the theme button
 
 [CODE next/app/drops/[slug]/record/page.tsx; next/app/about/page.tsx; next/lib/db.ts :: The two pages, and one more query]
 The last two pages. Every pair in the order they sold, and how it works. That's two folders, two files, and one more question to the database. [pause] In both of them, nothing says use client, and there is no state. They're as simple as a page can be. [pause]
@@ -12,6 +12,9 @@ So, open the network tab. The page is static, we wrote no client code for it, an
 
 [S The line "0 kB and 140 kB" in the results table, now with the page behind it]
 That's the line from the table. Now you've built it yourself, and you know where it comes from. [pause]
+
+[S Three short lines appear: "folders are addresses", "hot reload is there", "JavaScript always comes along"]
+So, what did we learn on this side? Your folders are your addresses, hot reload is there from the first minute, and most files are short. [pause] But React always comes along, even to a page that never moves. And for the live updates, we had to write the hard part ourselves. [pause]
 
 facts:
 The page is made ahead of time | the list of routes that `npm run build` prints

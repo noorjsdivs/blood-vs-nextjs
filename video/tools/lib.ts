@@ -61,14 +61,14 @@ export function read(part: Part): Draft {
   for (const key of ["goal", "mention"]) if (!head[key]) problems.push(`the header has no ${key}`);
   const paragraphs = blocks.flatMap((block, i): Paragraph[] => {
     const [tag, ...rest] = block.split("\n");
-    const [, kind, inside] = /^\[(STAGE|S|APP|CODE|CMD|RUN) (.*)\]$/.exec(tag!.trim()) ?? [];
+    const [, kind, inside] = /^\[(STAGE|S|DOC|APP|CODE|CMD|RUN) (.*)\]$/.exec(tag!.trim()) ?? [];
     if (!kind) { problems.push(`paragraph ${i + 1}: starts with "${tag!.slice(0, 40)}" and not with a tag`); return []; }
     const later = rest.find((l) => l.startsWith("later: "))?.slice(7), raw = rest.filter((l) => !l.startsWith("later: ")).join(" ").trim();
     const cut = inside!.indexOf(" :: "), what = cut < 0 ? inside! : inside!.slice(0, cut), note = cut < 0 ? "" : inside!.slice(cut + 4);
     const names = kind === "CODE" ? what.split(";").map((f) => f.trim()) : [];
     for (const f of names) if (!tracked.has(`sneaker-drop/${f}`)) problems.push(`paragraph ${i + 1}: no such file: ${f}`);
     const screen = {
-      STAGE: `**Scene ${what}** in \`/notes\`. ${note}`, S: inside!, APP: `${what}. ${note}`, CODE: `VS Code: ${names.map((f) => `\`${f}\``).join(", ")}. ${note}`,
+      STAGE: `**Scene ${what}** in \`/notes\`. ${note}`, S: inside!, DOC: `The page ${what}. ${note}`, APP: `${what}. ${note}`, CODE: `VS Code: ${names.map((f) => `\`${f}\``).join(", ")}. ${note}`,
       CMD: `Terminal: \`${what}\`. ${note}`, RUN: `**Checkpoint.** ${what}. ${note}`,
     }[kind]!;
     const presses = raw.split("[next]").slice(1).map((_, k, all) => opening(all.slice(k).join(" ")));

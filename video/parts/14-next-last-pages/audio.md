@@ -12,10 +12,10 @@ Only the ` ```text ` block below is spoken. Everything else is notes for the edi
 | Project | Blood vs Next.js: 14 Next.js, the pages that never change |
 | Voice | Noor – OrbitX natural |
 | Style | Calm, clear teacher in one even tone from the first line to the last. No delivery cues |
-| Target length | About 0:50 of voice (150 words at 205 a minute, plus the pauses) |
+| Target length | About 1:07 of voice (201 words at 205 a minute, plus the pauses) |
 | Audience | React and Next.js developers. No knowledge of Blood is needed |
 | Goal | Finish the store, and find the hundred and forty kilobytes on a page that only has text |
-| Must mention | two folders and two files · no client code · made ahead of time · still JavaScript · React, the router and the theme button |
+| Must mention | what we learned about Next.js · two folders and two files · no client code · made ahead of time · still JavaScript · React, the router and the theme button |
 | Must not | part numbers · a new welcome or introduction · addresses, file paths or symbols read aloud · "card", "cart", "rider", "writer" (the voice says them wrong) · a speed winner without a measurement |
 | Generate | Only when asked: `node video/tools/voice.ts 14`. It makes `video/parts/14-next-last-pages/audio.mp3` |
 
@@ -40,6 +40,8 @@ Now the production build. And look at this list. Next J S tells you which pages 
 So, open the network tab. The page is static, we wrote no client code for it, and still, there is Java Script. React, the router, and our theme button. One hundred and forty kilobytes, for a page that only has text. [pause]
 
 That's the line from the table. Now you've built it yourself, and you know where it comes from. [pause]
+
+So, what did we learn on this side? Your folders are your addresses, hot reload is there from the first minute, and most files are short. [pause] But React always comes along, even to a page that never moves. And for the live updates, we had to write the hard part ourselves. [pause]
 ```
 
 ## Scene map
@@ -52,6 +54,7 @@ One row for each paragraph above. The times are estimates until the voice is rec
 | 2 | 0:16 | "Now the production build." | Terminal: `npm run build`. The list of routes. "/about" is marked as static |
 | 3 | 0:30 | "So, open the network" | **Checkpoint.** HUNDRED_KEY=demo npm start, then "How it works" with the Network tab, filtered on JavaScript. 140 kB of JavaScript |
 | 4 | 0:44 | "That's the line from" | The line "0 kB and 140 kB" in the results table, now with the page behind it |
+| 5 | 0:50 | "So, what did we" | Three short lines appear: "folders are addresses", "hot reload is there", "JavaScript always comes along" |
 
 ## Facts behind every line
 

@@ -5,7 +5,7 @@ mention: a write transaction · you can't buy twice · one line of SQL takes the
 This is the most important function in the whole video. A thousand people press the same button, and one pair is left. Who gets it? [pause]
 
 [CODE blood/server/db.blood :: `buy`, the transaction around it]
-The function is called buy, and everything in it happens inside a write transaction. The database lets only one of them in at a time. Everybody else waits outside the door for a moment. [pause]
+The function is called buy, and everything in it happens inside a write transaction. That means, all of its steps count as one. The database lets only one of them in at a time. Everybody else waits outside the door for a moment. [pause]
 
 [CODE blood/server/db.blood :: The questions at the start of `buy`]
 Inside, we ask simple questions. Does this shoe exist? Do we make this size? Is the drop open? [pause] And, do you already have a pair? If you do, you get your old number back. So pressing twice doesn't hurt. [pause]

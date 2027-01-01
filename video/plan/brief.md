@@ -16,6 +16,7 @@ A header (`goal:` and `mention:`), an empty line, then one block for each paragr
 | --- | --- |
 | `[STAGE 6 :: what is seen]` | Scene 6 in `/notes` and `/video` on the stage |
 | `[S a picture, described so that somebody can draw it]` | A drawn scene |
+| `[DOC https://… :: what is lit on the page]` | A web page |
 | `[APP Two windows :: what happens]` | The running store |
 | `[CODE blood/server/db.blood; next/lib/db.ts :: what is lit]` | VS Code, with paths from `sneaker-drop/` |
 | `[CMD the command :: what it prints]` | The terminal |
@@ -34,7 +35,7 @@ A header (`goal:` and `mention:`), an empty line, then one block for each paragr
 - Numbers in words, no digits.
 - **Never "card", "cart", "rider" or "writer"**: the voice says them wrong.
 - No dash and no semicolon.
-- The AI is named once, in the rules of the intro, because it is part of how this comparison was made.
+- AI is named only in the intro: in the reason why Blood exists, and in the rule about how both stores were built.
 
 | On screen | In the narration |
 | --- | --- |

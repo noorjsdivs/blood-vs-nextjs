@@ -12,10 +12,10 @@ Only the ` ```text ` block below is spoken. Everything else is notes for the edi
 | Project | Blood vs Next.js: 08 Blood, hot reload, by hand |
 | Voice | Noor – OrbitX natural |
 | Style | Calm, clear teacher in one even tone from the first line to the last. No delivery cues |
-| Target length | About 1:16 of voice (222 words at 205 a minute, plus the pauses) |
+| Target length | About 1:34 of voice (276 words at 205 a minute, plus the pauses) |
 | Audience | React and Next.js developers. No knowledge of Blood is needed |
 | Goal | Save a file and see the open page change, and know what that costs in Blood |
-| Must mention | build, restart, reload is no fun · a second door to the browser · a program that watches · seventy-one lines · the mistake with the production door |
+| Must mention | what we learned about Blood · build, restart, reload is no fun · a second door to the browser · a program that watches · seventy-one lines · the mistake with the production door |
 | Must not | part numbers · a new welcome or introduction · addresses, file paths or symbols read aloud · "card", "cart", "rider", "writer" (the voice says them wrong) · a speed winner without a measurement |
 | Generate | Only when asked: `node video/tools/voice.ts 8`. It makes `video/parts/08-blood-hot-reload/audio.mp3` |
 
@@ -45,6 +45,8 @@ We have new packages, so we write the lock file one last time. Then we start the
 
 I change one word, and I save. And the open page changes too. [pause]
 
+So, what did we learn about Blood? You write down what your code needs, and the compiler checks it. The browser gets a small program only where something moves, and every other page sends no code at all. [pause] And the price is that you do more by hand, like the addresses and hot reload. [pause]
+
 That's the whole Blood store. One server, one wall, and no Java Script from us. Now we do it all again. [pause]
 ```
 
@@ -60,7 +62,8 @@ One row for each paragraph above. The times are estimates until the voice is rec
 | 4 | 0:39 | "And here, I lost" | VS Code: `blood/wasm/dev/entry.blood`. The word "dispatch" |
 | 5 | 0:55 | "We have new packages," | Terminal: `blood pkg lock && ./dev.sh`. The watcher starts, and the address of the store appears |
 | 6 | 1:04 | "I change one word," | **Checkpoint.** Change a word in the wall and save. The open page shows the new word |
-| 7 | 1:09 | "That's the whole Blood" | The finished Blood store: one server, one wall. It slides to the left, and an empty place opens on the right |
+| 7 | 1:09 | "So, what did we" | Three short lines appear: "say what you need", "send nothing by default", "more by hand" |
+| 8 | 1:27 | "That's the whole Blood" | The finished Blood store: one server, one wall. It slides to the left, and an empty place opens on the right |
 
 ## Facts behind every line
 

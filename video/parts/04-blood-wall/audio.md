@@ -12,10 +12,10 @@ Only the ` ```text ` block below is spoken. Everything else is notes for the edi
 | Project | Blood vs Next.js: 04 Blood, the wall |
 | Voice | Noor – OrbitX natural |
 | Style | Calm, clear teacher in one even tone from the first line to the last. No delivery cues |
-| Target length | About 2:34 of voice (460 words at 205 a minute, plus the pauses) |
+| Target length | About 2:57 of voice (530 words at 205 a minute, plus the pauses) |
 | Audience | React and Next.js developers. No knowledge of Blood is needed |
 | Goal | Draw a hundred boxes that react when you touch them, without writing JavaScript |
-| Must mention | the browser's package may do nothing · props, state, message, draw · radio buttons · the small door to the browser · one transaction for the page · mount · Buy leads nowhere yet |
+| Must mention | what Web Assembly is · the browser's package may do nothing · props, state, message, draw · radio buttons · the small door to the browser · one transaction for the page · mount · Buy leads nowhere yet |
 | Must not | part numbers · a new welcome or introduction · addresses, file paths or symbols read aloud · "card", "cart", "rider", "writer" (the voice says them wrong) · a speed winner without a measurement |
 | Generate | Only when asked: `node video/tools/voice.ts 4`. It makes `video/parts/04-blood-wall/audio.mp3` |
 
@@ -34,6 +34,8 @@ Only the ` ```text ` block below is spoken. Everything else is notes for the edi
 
 ```text
 Now the interesting part. A hundred boxes that react when you touch them. And we still write no Java Script. [pause]
+
+For that, we need one idea, and it's called Web Assembly. Your browser can run two kinds of programs. One is Java Script. The other one is a small, finished program that was written in another language. [pause] Every big browser has had this for years. But such a program can't touch the page by itself. So a little Java Script from the framework stands in between, and does that part. [pause]
 
 This gets its own package, called U I. And its list of capabilities is empty again. The code that runs in your visitor's browser can't even ask for a file. [pause] In the workspace and in the server, we only add the new names. [pause]
 
@@ -67,23 +69,25 @@ One row for each paragraph above. The times are estimates until the voice is rec
 | # | At | First words | On screen |
 | --- | --- | --- | --- |
 | 1 | 0:00 | "Now the interesting part." | A wall of a hundred boxes. A finger touches one column, and it lights up |
-| 2 | 0:07 | "This gets its own" | VS Code: `blood/ui/package.blood`, `blood/workspace.blood`, `blood/server/package.blood`. The empty list of capabilities, and the new names in the other two files |
-| 3 | 0:22 | "Let's go through the" | VS Code: `blood/ui/wall.blood`. `Props` and `State` |
-| 4 | 0:37 | "Then comes the message." | VS Code: `blood/ui/wall.blood`. `Msg`, `on` and `draw` |
-| 5 | 0:51 | "State, message, draw. If" | Three words in a circle: state, message, draw. An arrow runs around them |
-| 6 | 1:00 | "In draw, look at" | VS Code: `blood/ui/wall.blood`. The two loops and the radio button in `draw` |
-| 7 | 1:22 | "This tiny file is" | VS Code: `blood/wasm/wall/package.blood`, `blood/wasm/wall/entry.blood`. The whole files |
-| 8 | 1:31 | "On the server, we" | VS Code: `blood/server/db.blood`. `load_drop` |
-| 9 | 1:42 | "And this one line" | VS Code: `blood/server/pages.blood`, `blood/server/main.blood`. The new page, its address, and the line with "mount" |
-| 10 | 1:57 | "Two files from before" | VS Code: `blood/styles.css`, `blood/build.sh`. The new lines only |
-| 11 | 2:08 | "We have a new" | Terminal: `blood pkg lock && ./build.sh && ./dist/hundred`. The build also makes wall.wasm now |
-| 12 | 2:15 | "Open a shoe, and" | **Checkpoint.** Open the Switchback page and pick two sizes. The picked column turns lime, and the mark moves to the second one |
-| 13 | 2:26 | "If you press buy" | The product page. Buy is pressed, and the page says "not found" |
+| 2 | 0:07 | "For that, we need" | A browser with two doors. Through one comes JavaScript, through the other a small, closed box called WebAssembly. A small helper carries its wishes to the page |
+| 3 | 0:30 | "This gets its own" | VS Code: `blood/ui/package.blood`, `blood/workspace.blood`, `blood/server/package.blood`. The empty list of capabilities, and the new names in the other two files |
+| 4 | 0:45 | "Let's go through the" | VS Code: `blood/ui/wall.blood`. `Props` and `State` |
+| 5 | 1:00 | "Then comes the message." | VS Code: `blood/ui/wall.blood`. `Msg`, `on` and `draw` |
+| 6 | 1:14 | "State, message, draw. If" | Three words in a circle: state, message, draw. An arrow runs around them |
+| 7 | 1:23 | "In draw, look at" | VS Code: `blood/ui/wall.blood`. The two loops and the radio button in `draw` |
+| 8 | 1:45 | "This tiny file is" | VS Code: `blood/wasm/wall/package.blood`, `blood/wasm/wall/entry.blood`. The whole files |
+| 9 | 1:53 | "On the server, we" | VS Code: `blood/server/db.blood`. `load_drop` |
+| 10 | 2:05 | "And this one line" | VS Code: `blood/server/pages.blood`, `blood/server/main.blood`. The new page, its address, and the line with "mount" |
+| 11 | 2:20 | "Two files from before" | VS Code: `blood/styles.css`, `blood/build.sh`. The new lines only |
+| 12 | 2:30 | "We have a new" | Terminal: `blood pkg lock && ./build.sh && ./dist/hundred`. The build also makes wall.wasm now |
+| 13 | 2:38 | "Open a shoe, and" | **Checkpoint.** Open the Switchback page and pick two sizes. The picked column turns lime, and the mark moves to the second one |
+| 14 | 2:48 | "If you press buy" | The product page. Buy is pressed, and the page says "not found" |
 
 ## Facts behind every line
 
 | The narration says | Where it is true |
 | --- | --- |
+| WebAssembly runs in all big browsers and has no direct access to the page | developer.mozilla.org/docs/WebAssembly, and webassembly.org |
 | The ui package may do nothing | blood/ui/package.blood, `caps` |
 | The server draws the wall with the real stock | tests/pages.spec.ts, "you can buy, see your pair, and come back to it", without JavaScript |
 | Buy has no address yet in this step | video/tools/steps.ts, b-wall |
